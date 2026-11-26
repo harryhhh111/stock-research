@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "topic:ai-bubble",
+  "snapshot_id": "2026-11-26",
+  "default_issuer_id": "company:softbank-group",
+  "issuers": [
+    {
+      "issuer_id": "company:softbank-group",
+      "name": "软银集团",
+      "legal_name": "SoftBank Group Corp.",
+      "security": {"market": "JP", "mic": "XTKS", "symbol": "9984"},
+      "report_id": "softbank-group-debt-structure",
+      "report_anchor": "default-risk-triggers",
+      "market_as_of": "2026-11-25",
+      "financial_as_of": "2026-09-30",
+      "market_signal": {"status": "rising", "label": "市场担忧上升"},
+      "liquidity_signal": {"status": "unconfirmed", "label": "实际资金缺口待确认"},
+      "metrics": [
+        {"id": "cds_5y", "label": "五年期违约保障报价", "value": "501", "unit": "bps", "as_of": "2026-11-25", "status": "reported", "source_ids": ["reuters-nov25"]},
+        {"id": "net_debt_to_holdings", "label": "净债务占持仓价值", "value": "15.9", "unit": "percent", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-nav"]},
+        {"id": "guaranteed_openai_financing", "label": "OpenAI 相关担保贷款", "value": "10", "unit": "USD_billion", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-financials"]},
+        {"id": "parent_term_loan", "label": "母公司定期贷款原借款额", "value": "11.87", "unit": "USD_billion", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-financials"]},
+        {"id": "current_available_cash", "label": "监测时点实际可动用现金", "value": null, "unit": "JPY_trillion", "as_of": null, "status": "unknown", "source_ids": []}
+      ],
+      "cds_observations": [
+        {"as_of": "2026-11-06", "value_bps": "466", "quote_type": "intraday_high", "source_ids": ["reuters-nov06"]},
+        {"as_of": "2026-11-25", "value_bps": "501", "quote_type": "reported_quote", "source_ids": ["reuters-nov25"]}
+      ],
+      "liquidity_scenario": {
+        "status": "partial_scenario",
+        "unit": "JPY_trillion",
+        "opening_as_of": "2026-09-30",
+        "opening_headroom": "4.4591",
+        "known_outflows": [
+          {"id": "openai_payment", "label": "已付 OpenAI 投资款", "value": "1.5796", "payment_date": "2026-10-01", "source_ids": ["softbank-openai-payment"]},
+          {"id": "bond_redemptions", "label": "未来一年披露的债券赎回", "value": "0.5802", "window_start": "2026-10-01", "window_end": "2027-09-30", "source_ids": ["softbank-briefing"]}
+        ],
+        "conditional_undrawn_credit": "0.5114",
+        "source_ids": ["softbank-briefing"],
+        "coverage_note": "以期末披露为起点，仅扣两项已知支出，假设无其他净流入且不预留最低运营现金。是否仍能动用额度有待确认。",
+        "missing": ["监测时点实际可动用现金", "逐笔银行本金和利息", "实际追保阈值及可能加速到期的付款"]
+      },
+      "watch_items": [
+        {"id": "openai_collateral_call", "label": "有无现金追保或提前还款", "detail": "核实母公司担保的 OpenAI 相关贷款是否触发现金抵押或提前还款要求。", "source_ids": ["softbank-financials"]},
+        {"id": "next_parent_payment", "label": "母公司下一笔还本", "detail": "定期贷款最晚于 2028 年 9 月全数偿还，下一笔分期日期仍待核对。", "source_ids": ["softbank-financials"]}
+      ],
+      "sources": {
+        "reuters-nov06": {"label": "路透 11 月 6 日引述 Markit", "url": "https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222", "published_at": "2026-11-06"},
+        "reuters-nov25": {"label": "路透 11 月 25 日引述 Markit", "url": "https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html", "published_at": "2026-11-25"},
+        "softbank-nav": {"label": "软银 9 月末 NAV 与 LTV", "url": "https://group.softbank/en/ir/stock/sotp", "as_of": "2026-09-30"},
+        "softbank-financials": {"label": "软银半年度财报，第 32、67–68 页", "url": "https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
+        "softbank-briefing": {"label": "软银财报说明 Finance 25–26 页", "url": "https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
+        "softbank-openai-payment": {"label": "软银 10 月 1 日 OpenAI 付款公告", "url": "https://group.softbank/en/news/press/20261001", "published_at": "2026-10-01"}
+      }
+    }
+  ]
+}

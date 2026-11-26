@@ -1,0 +1,315 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>软银集团｜Arm并表与债务结构</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#192b31;font:17px/1.8 system-ui,-apple-system,sans-serif}main{max-width:1020px;margin:auto;padding:36px 24px 64px}header{border-bottom:2px solid #26675d;padding-bottom:20px}h1{font-size:clamp(30px,5vw,49px);line-height:1.25}h2{font-size:25px;margin-top:34px}a{color:#176154;text-underline-offset:3px}a:focus-visible{outline:3px solid #ba681e;outline-offset:4px}.meta,small{color:#52656b;font-size:14px}.lead{font-size:21px}.card,figure{display:block;background:white;border:1px solid #becdc5;padding:20px;border-radius:10px;margin:20px 0}.card{text-decoration:none}.card strong{display:block;font-size:23px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;background:white}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #d4ded9}th{background:#e4ede8}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bar{display:block;height:16px;background:#2f7465;margin:5px 0 14px}.note{border-left:4px solid #a97228;padding-left:16px}footer{margin-top:30px;border-top:1px solid #bdcec5;padding-top:15px}@media(max-width:480px){main{padding:20px 16px}body{font-size:16px}}@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}.scroll{overflow:visible}table{min-width:0;font-size:9pt}tr,figure,.card{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
+#default-risk-triggers .risk-chart{padding:clamp(14px,3vw,26px);margin:22px 0}
+#default-risk-triggers .risk-chart h3{margin:0;font-size:clamp(20px,3vw,25px);line-height:1.35}
+#default-risk-triggers .risk-chart figcaption{font-size:.88em;color:#41575d;margin-top:12px;line-height:1.55}
+#default-risk-triggers .risk-note{margin:8px 0 16px;font-size:.92em}
+#default-risk-triggers .risk-row{margin:12px 0}
+#default-risk-triggers .risk-label{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;font-size:.9em;line-height:1.42}
+#default-risk-triggers .risk-label strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+#default-risk-triggers .risk-track{height:12px;position:relative;border-left:1px solid #52656b;background:#ecf1ee;margin-top:6px}
+#default-risk-triggers .risk-track span{position:absolute;inset-block:0;left:calc(var(--start,0) * 100% / var(--max));width:calc(var(--length) * 100% / var(--max));background:#2f7465}
+#default-risk-triggers .risk-track .risk-muted{background:#6c8881}
+#default-risk-triggers .risk-track .risk-out{background:#92592b}
+#default-risk-triggers .risk-track .risk-conditional{background:#e7f1ec;border:1px dashed #2f7465}
+#default-risk-triggers .risk-scale{display:grid;grid-template-columns:repeat(3,1fr);color:#41575d;font-size:.78em}
+#default-risk-triggers .risk-scale span:nth-child(2){text-align:center}
+#default-risk-triggers .risk-scale span:last-child{text-align:right}
+#default-risk-triggers .risk-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin:14px 0}
+#default-risk-triggers .risk-step{padding:12px;background:#edf3ef;border-left:3px solid #2f7465;font-size:.9em;line-height:1.45}
+#default-risk-triggers .risk-step strong{display:block;margin-bottom:4px}
+#default-risk-triggers .risk-arrow{text-align:center;color:#52656b}
+#default-risk-triggers .risk-detail{margin:18px 0}
+#default-risk-triggers .risk-detail summary{cursor:pointer;font-weight:600;color:#176154}
+@media(max-width:650px){#default-risk-triggers .risk-flow{grid-template-columns:1fr;gap:4px}#default-risk-triggers .risk-arrow{transform:rotate(90deg);justify-self:center}}
+@media print{#default-risk-triggers .risk-chart{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}#default-risk-triggers details:not([open])::details-content{content-visibility:visible}}
+
+#default-risk-triggers{margin:28px 0 44px}
+#default-risk-triggers .risk-dashboard-head{background:#152d33;color:#f7faf9;border-radius:14px;padding:clamp(20px,4.5vw,40px);border-top:4px solid #548677;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#default-risk-triggers .risk-kicker,#default-risk-triggers .risk-dates{font-size:.83em;color:#c2d7d4;margin:0}
+#default-risk-triggers #risk-dashboard-title{font-size:clamp(32px,5vw,52px);margin:6px 0 4px;line-height:1.16;letter-spacing:-.035em}
+#default-risk-triggers .risk-headline{font-size:clamp(18px,3vw,26px);font-weight:650;line-height:1.4;margin:8px 0}
+#default-risk-triggers .risk-hero-grid,#default-risk-triggers .risk-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#default-risk-triggers .risk-hero-grid{margin-top:22px}
+#default-risk-triggers .risk-hero-metric{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid #4b686a;border-radius:9px;text-decoration:none;color:#f7faf9;background:#1e3b42;line-height:1.42}
+#default-risk-triggers .risk-hero-metric:hover{border-color:#b9d6d0}
+#default-risk-triggers .risk-metric-label{font-weight:650;font-size:.91em}
+#default-risk-triggers .risk-dot{display:inline-block;border:1.5px solid #c2d7d4;width:.61em;height:.61em;border-radius:50%;margin-right:7px}
+#default-risk-triggers .risk-dot-amber{background:#ffd291;border-color:#ffd291}
+#default-risk-triggers .risk-hero-value{font-size:clamp(27px,4vw,46px);line-height:1.08;font-weight:760;letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+#default-risk-triggers .risk-hero-value small{font-size:.38em;color:#e2efeb;white-space:nowrap}
+#default-risk-triggers .risk-hero-sub{font-size:.81em;color:#d0e2df}
+#default-risk-triggers .risk-watch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+#default-risk-triggers .risk-signal{background:white;border:1px solid #becdc5;border-top:3px solid #916437;border-radius:9px;padding:14px;min-width:0}
+#default-risk-triggers .risk-signal-known{border-top-color:#2f7465}
+#default-risk-triggers .risk-signal p,#default-risk-triggers .risk-signal h3{margin:0 0 6px;line-height:1.45}
+#default-risk-triggers .risk-signal p,#default-risk-triggers .risk-signal a{font-size:.82em}
+#default-risk-triggers .risk-signal h3{font-size:1em}
+#default-risk-triggers .risk-signal .risk-signal-status{color:#694623;font-weight:650}
+#default-risk-triggers .risk-signal-known .risk-signal-status{color:#176154}
+#default-risk-triggers .risk-signal .risk-signal-value{font-size:1.62em;font-weight:740;font-variant-numeric:tabular-nums}
+#default-risk-triggers .risk-signal-value small{font-size:.5em}
+#default-risk-triggers .risk-chart-grid .risk-chart{margin:0;min-width:0}
+#default-risk-triggers .risk-stress:not([hidden]){display:grid;grid-template-columns:1.3fr .85fr;gap:14px;align-items:stretch}
+#default-risk-triggers .risk-input-group,#default-risk-triggers .risk-stress-result{padding:14px;background:#edf3ef;border-radius:8px;min-width:0}
+#default-risk-triggers .risk-input-group label:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 8px;font-weight:650}
+#default-risk-triggers input[type=range]{display:block;width:100%;margin:12px 0 0;accent-color:#176154}
+#default-risk-triggers .risk-credit-toggle{display:block;margin-top:10px;font-size:.9em}
+#default-risk-triggers .risk-stress-result{display:grid;align-content:center;line-height:1.38}
+#default-risk-triggers .risk-stress-result output{font-size:1.32em;font-weight:750;font-variant-numeric:tabular-nums}
+#default-risk-triggers .risk-stress-result[data-state=shortfall]{background:#f8e9d9;color:#694623}
+#default-risk-triggers #risk-result-limit{font-size:.81em;margin-top:5px}
+@media(max-width:680px){#default-risk-triggers .risk-watch-grid,#default-risk-triggers .risk-chart-grid,#default-risk-triggers .risk-stress:not([hidden]){grid-template-columns:1fr}#default-risk-triggers .risk-hero-grid{gap:8px}#default-risk-triggers .risk-hero-metric{padding:10px}}
+@media(max-width:365px){#default-risk-triggers .risk-hero-grid{grid-template-columns:1fr}}
+@media print{#default-risk-triggers .risk-dashboard-head,#default-risk-triggers .risk-signal{break-inside:avoid}#default-risk-triggers input{display:none!important}}
+</style></head><body><main><header><p class="meta">更新 2026-11-26 · 债务快照 2026-09-30 · CDS 观察 2026-11-25<br>SoftBank Group Corp. · XTKS:9984 · 并表、债务结构及信用风险专题</p><h1>Arm 为什么并表？软银的钱向谁借？</h1><p class="lead">控制权决定并表，借款人、担保与抵押条款决定偿还责任。两者必须分开看。</p><a href="main.html">返回研究首页</a></header><section id="default-risk-triggers" aria-labelledby="risk-dashboard-title">
+<div class="risk-dashboard-head">
+  <p class="risk-kicker">软银集团母公司 · XTKS:9984</p>
+  <h2 id="risk-dashboard-title">债务风险看板</h2>
+  <p class="risk-headline">市场警报升温，实际资金缺口待确认</p>
+  <p class="risk-dates">市场报价 2026-11-25 · 财务快照 2026-09-30 · 已计入 10 月 1 日 OpenAI 付款</p>
+  <div class="risk-hero-grid">
+    <a class="risk-hero-metric" href="#risk-market-chart">
+      <span class="risk-metric-label"><span class="risk-dot risk-dot-amber"></span>市场担忧上升</span>
+      <span class="risk-hero-value">501 <small>基点</small></span>
+      <span class="risk-hero-sub">五年期违约保障报价 · 较 11 月 6 日高 35 基点</span>
+    </a>
+    <a class="risk-hero-metric" href="#risk-cash-chart">
+      <span class="risk-metric-label"><span class="risk-dot"></span>当前偿付能力待核实</span>
+      <span class="risk-hero-value">2.30–2.81 <small>万亿日元</small></span>
+      <span class="risk-hero-sub">只扣两项已知支出后的情景余量</span>
+    </a>
+  </div>
+</div>
+<div class="risk-watch-grid" aria-label="关键预警指标">
+  <article class="risk-signal risk-signal-known">
+   <p class="risk-signal-status">● 期末低于公司目标线</p><h3>净债务占持仓价值多少？</h3>
+   <p class="risk-signal-value">15.9<small>%</small></p>
+   <p>9 月末净债务占持仓价值。公司正常市况目标低于 25%。</p>
+   <a href="https://group.softbank/en/ir/stock/sotp">软银期末披露</a> · <a href="https://group.softbank/en/ir/investors/management_policy">财务政策</a>
+  </article>
+  <article class="risk-signal">
+   <p class="risk-signal-status">○ 补款触发价待披露</p><h3>OpenAI 担保贷款</h3>
+   <p class="risk-signal-value">100 <small>亿美元</small></p>
+   <p>贷款总额。若触发条款，可能要补现金抵押或提前还款。</p>
+   <a href="#risk-trigger-chart">看偿付风险如何升级</a>
+  </article>
+  <article class="risk-signal">
+   <p class="risk-signal-status">○ 下一笔还本日待核对</p><h3>母公司定期贷款</h3>
+   <p class="risk-signal-value">118.7 <small>亿美元</small></p>
+   <p>最晚 2028 年 9 月全数偿还。分期付款日仍待核对。</p>
+   <a href="#cds-credit-review">看贷款与债务明细</a>
+  </article>
+</div>
+<div class="risk-chart-grid">
+<figure class="risk-chart" id="risk-market-chart" aria-labelledby="risk-market-title">
+<h3 id="risk-market-title">市场更担心了吗？</h3>
+<p class="risk-note">给软银债务买五年期违约保障，市场报价提高了 <strong>35 个基点</strong>。基点是利率单位，100 个基点等于 1 个百分点。</p>
+<div style="--max:600">
+  <div class="risk-row"><div class="risk-label"><span>11 月 6 日盘中高点</span><strong>466 基点</strong></div><div class="risk-track" aria-hidden="true"><span class="risk-muted" style="--length:466"></span></div></div>
+  <div class="risk-row"><div class="risk-label"><span>11 月 25 日报道报价</span><strong>501 基点</strong></div><div class="risk-track" aria-hidden="true"><span style="--length:501"></span></div></div>
+  <div class="risk-scale" aria-hidden="true"><span>0</span><span>300</span><span>600 基点</span></div>
+</div>
+<figcaption>两次报价均为 2026 年路透引述 Markit。保障报价反映市场担忧，实际违约概率需要另外估计。<br><a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">11 月 6 日报价</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">11 月 25 日报价</a></figcaption>
+</figure>
+
+<figure class="risk-chart" id="risk-cash-chart" aria-labelledby="risk-cash-title">
+<h3 id="risk-cash-title">扣掉两项已知支出，还剩多少？</h3>
+<p class="risk-note">从 2026 年 9 月末头寸起算。棕色段是扣掉的金额，虚线段是仍需确认能否动用的额度。</p>
+<div style="--max:5">
+  <div class="risk-row"><div class="risk-label"><span>9 月末有效资金头寸</span><strong>4.4591</strong></div><div class="risk-track" aria-hidden="true"><span class="risk-muted" style="--length:4.4591"></span></div></div>
+  <div class="risk-row"><div class="risk-label"><span>10 月 1 日已付 OpenAI</span><strong>−1.5796</strong></div><div class="risk-track" aria-hidden="true"><span class="risk-out" style="--start:2.8795;--length:1.5796"></span></div></div>
+  <div class="risk-row"><div class="risk-label"><span>未来一年披露的债券赎回</span><strong>−0.5802</strong></div><div class="risk-track" aria-hidden="true"><span class="risk-out" style="--start:2.2993;--length:0.5802"></span></div></div>
+  <div class="risk-row"><div class="risk-label"><span>扣除上述两项后</span><strong>2.2993</strong></div><div class="risk-track" aria-hidden="true"><span style="--length:2.2993"></span></div></div>
+  <div class="risk-row"><div class="risk-label"><span>若未提款额度仍能全数动用</span><strong>2.8107</strong></div><div class="risk-track" aria-hidden="true"><span style="--length:2.2993"></span><span class="risk-conditional" style="--start:2.2993;--length:0.5114"></span></div></div>
+  <div class="risk-scale" aria-hidden="true"><span>0</span><span>2.5</span><span>5 万亿日元</span></div>
+</div>
+<figcaption><strong>单位为万亿日元。</strong> 这是从期末披露出发的简化测算。银行还本、利息、追保、其他现金流和最低运营现金待补齐，因此不能把图上的余额当作今天能花的钱。债券窗口为 2026 年 10 月至 2027 年 9 月。<br><a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">OpenAI 付款公告</a></figcaption>
+</figure>
+
+</div>
+<figure class="risk-chart" id="risk-stress-chart" aria-labelledby="risk-stress-title">
+  <h3 id="risk-stress-title">如果冒出新的付款，缓冲够吗？</h3>
+  <p class="risk-note">以图中的简化账本试算。拖动滑杆，看看新增净支出达到多少时，这本账开始出现缺口。</p>
+  <div class="risk-stress" hidden>
+    <div class="risk-input-group">
+      <label for="risk-extra-payment">假设新增净支出 <output id="risk-extra-value" for="risk-extra-payment">2.50 万亿日元</output></label>
+      <input id="risk-extra-payment" type="range" min="0" max="4" step="0.01" value="2.50">
+      <div class="risk-scale" aria-hidden="true"><span>0</span><span>2</span><span>4 万亿日元</span></div>
+      <label class="risk-credit-toggle"><input type="checkbox" id="risk-credit-line"> 假设未提款额度可全数动用</label>
+    </div>
+    <div class="risk-stress-result" data-state="shortfall" aria-live="polite">
+      <span id="risk-result-state">情景缺口</span>
+      <output id="risk-result-value">0.2007 万亿日元</output>
+      <span id="risk-result-limit">账本归零点 2.2993 万亿日元</span>
+    </div>
+  </div>
+  <figcaption>用情景余量减去假设新增净支出。实际现金、银行还本付息和追保条件仍待核实。</figcaption>
+</figure>
+<figure class="risk-chart" id="risk-trigger-chart" aria-labelledby="risk-trigger-title">
+<h3 id="risk-trigger-title">什么情况下要提高预警？</h3>
+<div class="risk-flow">
+  <div class="risk-step"><strong>确定有一笔钱要付</strong>例如贷款到期，或银行正式要求补现金抵押。</div>
+  <span class="risk-arrow" aria-hidden="true">→</span>
+  <div class="risk-step"><strong>到期前筹不到足够的钱</strong>现有资金、已落实的融资和及时到账的售产款加起来仍有缺口。</div>
+  <span class="risk-arrow" aria-hidden="true">→</span>
+  <div class="risk-step"><strong>预警上调</strong>付款日临近，缺口又无法通过延期等安排解决，偿付风险明显上升。</div>
+</div>
+<figcaption>对软银，优先看母公司担保的 OpenAI 相关贷款是否被要求补现金，以及母公司定期贷款下一笔本金何时到期。118.7 亿美元定期贷款最晚在 2028 年 9 月还清，分期日期仍待核对。Arm 这笔贷款对母公司无追索，只有确认另有义务或软银选择出钱支持时，才把相应款项计入母公司情景。<br><a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年报第 32、67–68 页</a></figcaption>
+</figure>
+
+<details class="risk-detail"><summary>展开计算细节与概率表</summary>
+<p>假设违约后回收 40% 且各年违约强度相同，五年累计市场隐含概率由 32.18% 升至 34.13%，增加 1.95 个百分点。</p>
+<div class="scroll" role="region" tabindex="0" aria-label="CDS 回收率敏感性表"><table><caption>平坦违约强度近似下的风险中性概率</caption><thead><tr><th scope="col">假设回收率</th><th scope="col">466 基点<br>五年累计</th><th scope="col">501 基点<br>五年累计</th><th scope="col">501 基点<br>一年外推</th></tr></thead><tbody>
+<tr><th scope="row">20%</th><td>25.27%</td><td>26.88%</td><td>6.07%</td></tr>
+<tr><th scope="row">40%</th><td>32.18%</td><td>34.13%</td><td>8.01%</td></tr>
+<tr><th scope="row">60%</th><td>44.15%</td><td>46.54%</td><td>11.77%</td></tr>
+</tbody></table></div>
+<p>复算公式为 1 − exp[−(CDS 基点 ÷ 10,000) × 年数 ÷ (1 − 回收率)]。一年值从五年报价外推，假定每年违约强度相同。市场报价含风险溢价，并可能受交易流动性影响。缺少可比的一年期及其他期限报价和实际违约校准。<a href="https://www.federalreserve.gov/pubs/feds/2007/200729/">美联储研究对市场隐含概率的说明</a></p>
+<p>资金口径复算为 4.4591 − 1.5796 − 0.5802 = 2.2993；若全数动用额度，再加 0.5114 = 2.8107。该情景假设无其他净流入、不预留运营现金。</p>
+<p>核验记录。两次 CDS 报价、回收率敏感性、10 月付款、已披露债券窗口和两档归零门槛已核对并复算。11 月实际可动用现金、母公司逐笔银行还本与利息、追保触发线、融资及承诺变化尚未补齐，因此完整 30、90、180、365 天覆盖和实际违约概率仍待证据。</p>
+
+</details>
+</section>
+<section id="cds-credit-review">
+<h2>软银五年期 CDS 为什么扩大？</h2>
+<p class="meta">2026-11-25核对 · 财务快照2026-09-30 · CDS观察2026-11-25</p>
+<p><strong>我的判断是，市场提高了对软银母公司再融资和现金调度风险的定价。</strong> 路透转述Markit的五年期CDS从11月6日盘中高点466基点，升到11月25日报道时501基点，当日约扩大24基点，为2022年10月以来最高。同日的报道记录了多家AI相关企业信用利差承压，无法定量分解行业因素和软银自身因素。CDS是信用保护的市场报价，换算违约概率还需回收率、期限结构等假设。<a href="https://www.fidelity.com/news/article/company-news/202611052214RTRSNEWSCOMBINED_L6N46N079_1">路透11月6日</a> · <a href="https://www.thestar.com.my/tech/tech-news/2026/11/25/ai-credit-default-swap-spreads-widen-on-unease-over-cash-flow">路透11月25日</a></p>
+<div class="scroll"><table><thead><tr><th>信用指标</th><th>已核数据</th><th>如何解读</th></tr></thead><tbody>
+<tr><td>资产价值及集中度</td><td>合并总资产69.39万亿日元。控股层调整后持股价值71.14万亿，净债务11.30万亿，NAV 59.84万亿。</td><td>Arm和SVF2合占调整后持股价值81.9%。公司用11月9日部分股价和汇率试算NAV约44.7万亿，比9月底低约25.3%。保留9月底资产及负债构成。</td></tr>
+<tr><td>债务与母公司追索</td><td>有息债务及租赁集团口径33.72万亿，控股层23.95万亿，后者较3月底17.79万亿增34.6%。</td><td>公司Finance 28页将17.46万亿归为未标注对母公司无追索的部分，另外6.49万亿标为无追索。3.90万亿Arm融资已含在无追索部分。上轮直接银行、债券及明确担保贷款16.47万亿为筛选子集。</td></tr>
+<tr><td>现金及偿还</td><td>9月底控股层有效头寸4.4591万亿，未提款额度0.5114万亿。债券未来12个月0.5802万亿，24个月累计1.5912万亿。</td><td>4.9705÷1.5912约为3.12倍，仅是期末头寸及额度对披露债券偿还安排的比值。银行还本、利息、追保及投资另计。10月1日已付OpenAI最后一笔100亿美元。</td></tr>
+<tr><td>损益及现金压力</td><td>4–9月归母净亏损0.768万亿，合并经营现金净流出0.527万亿，付息0.735万亿，上年同期付息0.335万亿。</td><td>现金利息约为上年同期2.20倍。付息已包含在合并经营现金流中。合并现金流不可直接代替母公司可支配现金，半年度实绩也不代表全年。</td></tr>
+</tbody></table></div>
+<p>来源与日期。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">财务说明Finance 10、16、20、26、28、37、48页</a> · <a href="https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">合并半年报第3、39、49、67页</a> · <a href="https://group.softbank/en/news/press/20261001">10月1日追加投资及过桥融资公告</a></p>
+<p>9月已还清400亿美元过桥授信中实际提取的300亿美元，其余100亿美元额度取消。再融资包括118.7亿美元母公司无抵押定期贷款，按合同最晚2028年9月全数偿还。8月签订的100亿美元OpenAI相关贷款期限约两年，母公司担保，重大估值下降等情形可触发现金抵押或提前还款。两笔已包含于上列余额。同期软银仍能发债，但9月美元新债票息8.625%–9.75%。已完成的过桥替换缓和近期到期压力，未来仍须关注银行及担保融资的偿还安排。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">财务说明Finance 16、20页</a> · <a href="https://group.softbank/en/news/press/20260924">新债条款</a></p>
+<p>Arm单笔贷款9月底的简单抵押率约11.1%且对母公司无追索。它对母公司信用的主要传导是持股下跌削弱变现与融资能力。OpenAI持股的退出时间不确定，且软银对另一笔参考OpenAI优先股价值的贷款提供担保。资产变现慢、融资变贵和付款集中若同时发生，债权人承担的风险就会上升。S&amp;P于9月将拟发优先无担保债评为BB+，并指出Arm和AI相关资产集中度仍高。<a href="https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3630245">S&amp;P评级说明</a></p>
+<p>本轮验收覆盖报价时点、债务范围、贷款期限和现金覆盖边界。81.9%、34.6%、25.3%、3.12倍及2.20倍已复算。公开资料仍不足以确认11月25日实际母公司可用头寸、逐笔追保触发线及全口径付款日历。因而可以判断风险溢价显著上升，距离实际流动性缺口仍无法量化。</p></section><section id="single-loan-conclusion"><h2>单看Arm抵押贷款：不足以推出母公司破产</h2><p>【我的判断】9月末约11.1%的简单抵押率不支持把这笔贷款本身描述成高抵押率融资。按前文使用的2026-11-23收盘176.67美元再减半至88.335美元，假设股数和250亿美元满额借款不变，质押股票市值约679.32亿美元，简单比例36.8%，仍高于本金的资产市值约429.32亿美元。股价减半并不自动意味着抵押资产不足偿债。</p><p>仅按该屏幕价格卖出约2.8301亿股，可取得250亿美元毛款；这是假设无价格冲击、无税费、能够按期成交的算术示意，不是实际可执行卖出方案或已知银行处置要求。追保门槛可能先于资产不足发生，且大额售股可能压价。</p><p>公司披露Arm融资对软银母公司无追索。因此，若融资主体不能履约，直接后果可能是其违约、抵押股权被处置以及软银股东损失；不能仅凭此推导母公司必须无限补钱或破产。“单笔不足以推导母公司破产”也不同于“该笔无风险”或“集团绝不破产”。此前资金情景A选择保Arm属于母公司决策假设；B包含其他独立义务，不能当作Arm单笔风险的证据。</p></section><section id="combined-debt"><h2>其他债务怎样叠加到母公司风险？</h2>
+<p class="meta">本轮核对2026-11-24；融资余额2026-09-30。这里分析实际融资结构，不把下方假设现金缺口当已发生事实。</p>
+<p><strong>【我的判断】软银有大量Arm之外的融资。风险叠加在同一时间的现金需求、融资渠道和资产价格相关性；不能仅因债务笔数或余额增加，就认定母公司会违约，也不能把全集团债务都算成对Arm股票的抵押借款。</strong></p>
+<p>公司控股层融资口径总额23.9491万亿日元，已含Arm股票支持融资3.8969；扣除Arm这一项仍约<strong>20.0522万亿</strong>。下表单位万亿日元，账面金额，四类互斥且合计20.0522；“控股层”包含融资子公司，不等于单一母公司法人全部直接借款。</p>
+<div class="scroll"><table><thead><tr><th>Arm以外的融资</th><th class="num">余额</th><th>如何形成风险</th></tr></thead><tbody>
+<tr><td>SBG银行借款及混合贷款</td><td class="num">3.5403</td><td>依合同付息还本或续借；混合融资须看递延与次级条款</td></tr>
+<tr><td>SBG债券与商业票据</td><td class="num">11.3868</td><td>依赖母公司信用与偿债资金；不同期限分散，不能都当作今天到期</td></tr>
+<tr><td>OpenAI相关、母公司担保贷款</td><td class="num">1.5437</td><td>有母公司担保与参考OpenAI优先股价值的追保机制，可能直接占用母公司资金</td></tr>
+<tr><td>其他融资安排及租赁</td><td class="num">3.5814</td><td>包括通信股支持融资、预付远期、Northstar等及租赁；逐项看借款人与追索权，不能统一当作母公司无限担保</td></tr>
+<tr><th>Arm以外合计</th><th class="num">20.0522</th><td>加回Arm3.8969后为控股层23.9491</td></tr></tbody></table></div>
+<p>其中前面三项“母公司银行/债券直接融资＋明确担保的OpenAI贷款”合计<strong>16.4708万亿</strong>，是识别母公司资金义务的一个重要子集，并非已完成逐笔法律追索认定的总额。来源：<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">Finance 20、28页</a>；复算见factcheck/combined-debt-audit.json。</p>
+<h3>三种实际需要检验的叠加</h3>
+<ol><li><strong>到期或追保撞在一起：</strong>债券、银行本金、利息及担保贷款的现金要求在相近时点发生，而同一母公司可用资金不能重复覆盖每项支出。</li><li><strong>融资与资产同时受压：</strong>若AI回报不及预期，Arm市值、OpenAI估值和银行/债券市场融资意愿可能一起下降，使卖资产与借新钱两条渠道同时变窄。这是条件推演，非当前已发生的完整事实链。</li><li><strong>资产和现金不能自由调拨：</strong>已质押资产卖出可能先要归还相关融资；子公司经营资产和现金不能全部当成母公司自由现金。母公司支持无追索借款主体是额外决策，不能预设为法律义务。</li></ol>
+<p>其他债务也对应其他资产和资金来源，因此不能只把债务加到同一批Arm股票上，再宣布高杠杆。反过来，持股NAV已经扣了相关融资，不能再把16.4708从NAV重复减一遍。</p>
+<h3>现在的证据支持多强的结论？</h3>
+<p>支持“存在需要跟踪的融资风险”：控股层融资从3月末17.7920升至9月末23.9491，且新增100亿美元债票息为8.625%–9.75%；利息与偿债日不会因为持股回报延期而自动延期。<a href="https://group.softbank/en/news/press/20260924">新债期限、票息和资金用途</a>。</p>
+<p>不支持仅据此宣布危机临近：9月末约5万亿有效头寸及额度，相对未来两年约1.6万亿债券偿还提供一定缓冲，但该比较只覆盖债券，并不涵盖全部银行和担保现金要求，也不是当前余额。要升级到偿债危机判断，需要确认实际到期、追保或续借失败造成的缺口超过可动用资金及可落实的融资。</p>
+<p>本轮尚未取得所有合同的交叉违约、担保例外与加速到期条款，不能声称Arm融资主体违约会自动让所有母公司债务提前到期。余额加总、责任区分和风险机制已核；最新完整偿债时间表与现金覆盖仍未完成，不给无依据的违约概率。</p></section><nav aria-label="专题目录"><p><a href="#forced-financing">本轮：被迫卖资产或增发的资金模型</a> · <a href="#crisis-thesis">原危机逻辑</a> · <a href="#lenders">债务与担保</a></p></nav><section id="forced-financing"><h2>本轮推演：何时不得不卖资产或增发？</h2>
+<p class="meta">核对2026-11-24。下面是研究者设定的前瞻资金压力情景，不是公司实际现金余额、合同触发预测或违约概率。原危机逻辑和债务资料保留在下方。</p>
+<p><strong>【我的判断】当付款日前的硬性现金需求，超过可动用资金和可落实的非股权融资，且延付、削减投资及增加合格抵押品都无法补齐差额，软银就需要卖资产、引入股权资金，或接受相关资产被处置/债务违约。银行通常要求补钱或还款，不直接指定必须增发。</strong></p>
+<p>可以更早发生“经济上的被迫”：公司为保住评级、融资渠道或控制权，在现金归零前主动卖资产或融资。需要分清“保留缓冲的资金需求”与“即使用光缓冲仍付不出钱”。</p>
+<h3>先固定窗口与可用资金</h3><p>以2026-09-30为资金起点，观察到2027-09-30；假设期间未发生其他未列示现金流，资产价格冲击发生在相应付款日前。已核事实：有效头寸4.4591万亿日元，加未提款额度0.5114，合计4.9705；10月1日已付OpenAI投资1.5796。仅扣这笔已知付款后，模型起点为<strong>3.3909万亿日元</strong>。不是2026-11-24真实余额，不假装已更新所有期后现金流。</p>
+<p>头寸按可动用、额度可提取处理，已经是有利假设；现实受限、资产变现折扣或提款条件不满足会降低可用金额。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">头寸与债券来源，Finance 26页</a> · <a href="https://group.softbank/en/news/press/20261001">10月付款金额和资金来源</a>。</p>
+<h3>先核对9月末实际起点：简单抵押率约11.1%</h3><p>✅ 7.69029亿股×289.66美元=2227.5694亿美元抵押股票市值。9月末借款账面3.896940万亿日元，按157.35折算约247.6606亿美元，占抵押市值11.12%；即使用250亿美元满额度算也只有11.22%。若股价从9月末对半下降、债务与股数不变，账面借款/市值约22.24%。因此，事实起点显示这笔贷款具有较厚市值缓冲，不能用下面人为设定的30%/20%条款证明当时已接近追保。</p><p>约11%指贷款/抵押股票市值，不是银行授信使用率；247.66亿美元账面折算额/250亿美元授信约99.1%，只是账面金额和额度的近似比较，借款本金与费用口径可能有差异。前文18.4%使用11月23日股价176.67美元及满额度，属于不同价格时点。核对见crisis-risk-audit.json中的september_baseline。</p><h3>假设冲击：Arm到100美元</h3><p>真实输入为9月末已质押769,029,000股和250亿美元贷款额度。研究假设是额度全额借出、Arm到100美元、银行在简单LTV超过30%时要求恢复到20%。<strong>30%/20%均为演示假设，未取得实际合同门槛。</strong></p>
+<p>✅ 抵押股市值=769,029,000×100=769.029亿美元；借款/市值=250/769.029=32.51%。按假设触发条款后，需要偿还250−769.029×20%=96.1942亿美元；固定157.35日元/美元，约<strong>1.5136万亿日元</strong>。若真实合同触发线是40%，此价格下就不会因这一比例触发。不能将示例写成“Arm跌到100美元一定追保”。</p>
+<p>若可以补入合格证券而不付现金，则需求会改变。Arm融资对母公司无追索，因此母公司也可选择不援助融资主体并承担质押股权处置后果。下面A是假设选择保住该项资产，B专门检验不援助Arm是否仍可能有母公司资金缺口。</p>
+<h3>两条可能迫使筹资的路径</h3><p>单位：万亿日元；2026-10至2027-09模型窗口。债券0.5802是9月末披露的未来12个月安排，其他未来金额都是研究假设。必要其他净支出1.00是假设的利息、税费及不可撤回付款，已扣非卖资产的日常现金流入；不含下表单列本金/追保、已付OpenAI款，不再叠加集团CFO，也不包含可撤回的新投资。</p>
+<div class="scroll"><table id="forced-financing-scenarios"><thead><tr><th>项目</th><th class="num">A：保Arm＋OpenAI补抵押</th><th class="num">B：不保Arm＋母公司担保压力</th></tr></thead><tbody>
+<tr><td>已知付款后模型可用资金</td><td class="num">3.3909</td><td class="num">3.3909</td></tr>
+<tr><td>未来12个月债券偿还（已披露）</td><td class="num">0.5802</td><td class="num">0.5802</td></tr>
+<tr><td>其他必要净支出（假设）</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
+<tr><td>援助Arm融资主体偿还款（假设）</td><td class="num">1.5136</td><td class="num">0.0000</td></tr>
+<tr><td>OpenAI相关贷款现金要求（假设）</td><td class="num">0.5000</td><td class="num">1.5735</td></tr>
+<tr><td>其他银行本金无法续借（假设）</td><td class="num">0.0000</td><td class="num">0.5000</td></tr>
+<tr><th>现金用途合计</th><th class="num">3.5938</th><th class="num">3.6537</th></tr>
+<tr><th>即使用光缓冲仍缺钱</th><th class="num">0.2029</th><th class="num">0.2628</th></tr>
+<tr><td>若还要留0.75最低缓冲，需筹资</td><td class="num">0.9529</td><td class="num">1.0128</td></tr></tbody></table></div>
+<p>A中OpenAI的0.50现金抵押是纯假设；B中假设该100亿美元母公司担保贷款依合同触发全额提前还款，按固定汇率为1.5735，<strong>不再叠加A的0.50</strong>，并假设没有可抵用的既有现金抵押；若有，应从净还款需求扣减。两种贷款都在真实披露中有触发机制，实际触发条件未取得，不能断言会在这个窗口发生。缓冲0.75也是研究假设，不是公司规定。额外OpenAI融资需求不自动等于软银有付款义务。</p>
+<p>✅ A硬缺口=0.5802+1+1.513615737+0.5−3.3909=0.202915737；保留缓冲需再加0.75，得0.952915737。B硬缺口=0.5802+1+1.5735+0.5−3.3909=0.2628；保留缓冲需1.0128。原始假设和复算在factcheck/data/forced-financing-scenarios-2026-11-24.json与verify_forced_financing.py、forced-financing-audit.json。</p>
+<h3>什么时候才算“被迫”？</h3><p>上述算式还不足以自动判定被迫卖资产。需要同时假设：没有可落实的新债或续借，债权人不接受延期，无法补入合格的非现金抵押品，已停止可撤回投资，其他可用现金和非卖资产流入都已计入。如果新增借款、获得延期或减少支出，就可能补上缺口。</p>
+<p>B说明母公司危机不必以救Arm为前提；有母公司担保的义务与无法续借的直接银行贷款也可能迫使筹资。A中若选择不援助Arm，1.5136的现金支出可以消失，不能将其误当成母公司的自动法定义务，但会冒失去核心股权和控制权的风险。</p>
+<h3>卖资产和增发分别意味着什么？</h3><p>卖资产需要在付款日前完成，并以实际净到账资金填缺口：净到账=卖价−须随出售偿还的债务−税费。不能将已质押股份的整笔卖价当作自由现金；未上市资产还需考虑转让约束及买方交割时间。</p>
+<p>若不愿出售核心资产且普通借款渠道受限，但股权市场仍有承接能力，可以增发、引入战略投资者或发行其他股权性工具。普通股增发会稀释原股东：新股东比例=新发股数/(原有股数+新发股数)，须按实际发行价和净募集额计算。股权融资同样不保证能成功；若资产和股权都无法及时变现，结果可能变成延期、重组或违约。</p>
+<p>【本轮结论】一条可量化的路径是：Arm/AI估值下跌触发融资收缩或现金要求，叠加固定付款，而回报与变现没有及时到来。示例A需约0.95万亿、B约1.01万亿才能保留假设缓冲；两者即使把缓冲全部花光仍有硬缺口。成立依赖上述显式假设，不是断言软银目前已缺这些钱。</p>
+<p><a href="#crisis-thesis">阅读原危机逻辑检验</a> · <a href="#debt-scopes">核对债务口径</a></p></section>
+<h2 id="control">1. Arm 已上市，为什么仍属于软银？</h2><p>软银2016年收购Arm，2023年将部分股份上市后仍保有控制权。Arm年报披露，截至2026-05-21，软银持有922,733,999股，约86.4%已发行股本及多数普通股投票权。2026-09-30软银财务材料仍列约923百万股持股。86.4%是5月时点数据，不能视作11月精确持股比例。<a href="https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm">Arm年报，controlled company及主要股东章节</a>；<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">Finance 38页</a>。</p>
+<p><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/">IFRS 10</a>以控制为合并基础：能主导相关活动、分享可变回报，并能用权力影响回报。上市不消除大股东控制。软银保有绝大多数投票权，因此Arm是合并子公司。</p>
+<p>并表是把Arm的全部资产、负债、收入和费用纳入集团口径，再抵消集团内部交易并作必要会计调整；净资产和最终利润再区分归属母公司与非控股股东部分。不能只按持股比例纳入营收，也不能把Arm的股市市值直接当成集团账面资产。</p>
+<p class="note">并表不等于法律上所有债务都由母公司担保，也不等于母公司能随意拿走子公司的现金。相反，拿Arm股票作抵押融资，借款人可以是软银的融资子公司，而不是Arm经营主体。</p>
+<h2 id="debt-scopes">2. 先看三个不同的债务口径</h2><p>下表金额为万亿日元，期末2026-09-30。原始出处：<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">Finance 28、41–42、48页</a>。</p>
+<div class="scroll"><table><thead><tr><th>口径</th><th class="num">金额</th><th>包括什么</th></tr></thead><tbody>
+<tr><td>集团合并计息债务及租赁</td><td class="num">33.72</td><td>集团各借款主体对外融资；不含银行客户存款</td></tr>
+<tr><td>其中：控股层融资口径</td><td class="num">23.95</td><td>公司称SBG stand-alone；包括部分融资子公司及SBG担保的OpenAI相关借款，不等于单一法人直接负债</td></tr>
+<tr><td>集团合并净债务</td><td class="num">25.04</td><td>33.7193−8.6842广义现金头寸；现金头寸含短期投资及债券投资，非仅现金等价物</td></tr>
+<tr><td>控股层调整后净债务</td><td class="num">11.30</td><td>NAV/LTV使用；扣除自融资主体净债务和融资等调整，不是集团全部债务</td></tr></tbody></table></div>
+<p>✅ 勾稽：控股层23.9491−现金头寸5.3934=18.5557；再按公司定义扣混合融资调整约0.76及资产支持融资调整约6.49，对应披露11.30；直接使用舍入输入得11.3057，差0.0057，符合两项调整保留两位小数的舍入界限。Arm等融资在持股价值一侧同步扣减，防止重复扣债；“调整掉”不代表债权人放弃追偿。其他子公司仍有自己的偿债风险。</p>
+<h2 id="lenders">3. 控股层23.95万亿日元是怎样构成的？</h2><p>下表是同一控股层口径的互斥组成，2026-09-30，万亿日元，账面值；借款余额与额度、面值分开。</p>
+<div class="scroll"><table><thead><tr><th>融资类别</th><th class="num">金额</th><th>风险落在哪里</th></tr></thead><tbody>
+<tr><td>SBG银行借款和混合贷款</td><td class="num">3.5403</td><td>其中普通银行借款3.3546、混合贷款0.1857</td></tr>
+<tr><td>SBG债券与商业票据CP</td><td class="num">11.3868</td><td>含日本普通债、次级/混合债、外币债和短期票据；CP是企业短期融资工具</td></tr>
+<tr><td>SBG租赁</td><td class="num">0.0058</td><td>单独列租赁，避免与银行借款混淆</td></tr>
+<tr><td>融资子公司等其他融资</td><td class="num">7.4725</td><td>Arm股票支持借款3.8969、通信公司股票支持借款1.1975、预付远期融资1.3994、Northstar融资0.9343及其他0.0444</td></tr>
+<tr><td>OpenAI相关、SBG担保贷款</td><td class="num">1.5437</td><td>借款主体在SVF2下；由SBG担保，因此纳入控股层分析口径</td></tr>
+<tr><th>合计</th><th class="num">23.9491</th><td>各项已勾稽，不与集团33.72再次相加</td></tr></tbody></table></div>
+<p>Arm股票贷款总额度250亿美元，9月协议期限2年、可延长1年；Finance 43页说明主要股票抵押融资对SBG无追索，跌破约定门槛须补抵押或提前还款。Arm股票融资并非Arm经营公司的借款，风险会落到质押股权及控制权。未取得逐笔触发价，不能判定已追保。</p>
+<p>OpenAI相关融资安排为100亿美元、期限2年；与Arm结构不同，SBG提供担保。公司披露没有质押OpenAI股票，而是设现金抵押账户，并以OpenAI优先股价值设置追保机制。不能概括成所有融资都无追索，也不能说都是股票已质押。证据：Finance 17、20、43页。</p>
+<h2 id="trend">4. 债务最近增长多快？</h2><p>下表为已核最近五个季末快照，万亿日元；含租赁，采用同一融资材料口径，非三年完整历史。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">Finance 48页</a>。</p>
+<div class="scroll"><table><thead><tr><th>期末</th><th class="num">集团合并</th><th class="num">控股层</th></tr></thead><tbody><tr><td>2025-09-30</td><td class="num">20.12</td><td class="num">12.61</td></tr><tr><td>2025-12-31</td><td class="num">24.25</td><td class="num">16.34</td></tr><tr><td>2026-03-31</td><td class="num">25.66</td><td class="num">17.79</td></tr><tr><td>2026-06-30</td><td class="num">27.79</td><td class="num">18.77</td></tr><tr><td>2026-09-30</td><td class="num">33.72</td><td class="num">23.95</td></tr></tbody></table></div>
+<p>✅ 集团计息融资及租赁从3月末25.6636升至9月末33.7193，增加8.0557万亿日元，增幅31.39%。借款增长反映融资、投资及合并范围等因素，不能全部归于OpenAI。原400亿美元过桥额度不再是未偿债务：已提款部分9月全数偿还、剩余100亿美元未提款额度9月末取消；偿还过桥贷款不代表总债务下降。</p>
+<h2 id="maturity">5. 什么时候要还，利息贵不贵？</h2><figure><figcaption>公司披露的未来四个滚动年度债券偿还安排（含混合债首次赎回假设），万亿日元。共同横轴0–2万亿；基准2026-09-30，Finance 26页。</figcaption><div>2026-10至2027-09：0.5802 万亿日元<span class="bar" style="width:29.01%"></span></div><div>2027-10至2028-09：1.0110 万亿日元<span class="bar" style="width:50.55%"></span></div><div>2028-10至2029-09：1.0604 万亿日元<span class="bar" style="width:53.02%"></span></div><div>2029-10至2030-09：1.6622 万亿日元<span class="bar" style="width:83.11%"></span></div></figure>
+<p>未来两年债券偿还合计0.5802+1.0110=1.5912万亿；公司有效现金头寸4.4591加未提款承诺额度0.5114，合计约4.9705万亿，披露约5.0万亿。有效头寸已扣Northstar相关融资以免重复计算，并非5万亿银行活期现金。覆盖比较只针对债券，不包括全部银行、追保、经营及投资义务；10月1日OpenAI末笔100亿美元投资在此快照之后支付。</p>
+<p>另一张Finance 31页按日本财年展示的债券到期图，已扣除10月提前赎回债券，FY2026余下为零；与滚动两年1.6万亿的期间和调整口径不同。混合债首次赎回是公司假设，不等于最终法定到期。</p>
+<p>新增融资有明显成本：2026-09-24公告的美元普通债为10亿、45亿和45亿美元，票息8.625%、9.25%、9.75%，分别2030/2032/2034年到期。✅ 按本金复算加权票息9.4125%，每年约9.4125亿美元名义票息，未计费用、对冲及税；不是集团全部债务平均利率。<a href="https://group.softbank/en/news/press/20260924">发行条款与OpenAI末笔付款用途</a>。<a href="https://group.softbank/en/ir/stock/bond">完整债券清单</a>另列日元、欧元和混合融资。</p>
+<h2 id="judgment">6. 怎样判断风险？</h2><p>【我的推演】软银用债务和可交易资产支持长期科技投资。高控制权不会消除利息与到期压力；Arm股票价格下跌会削弱抵押缓冲与卖股融资能力。真正需要持续比较的是借款到期、可动用资金、投资义务及抵押条款，而不是用合并净利润代替偿债现金。</p>
+<h2 id="crisis-thesis">追问：抵押Arm、加码OpenAI，软银会崩吗？</h2>
+<p class="meta">核对2026-11-24；最新已取得完整债务快照2026-09-30；报价参照2026-11-23。</p>
+<p><strong>【我的判断】这是成立的流动性风险假说。现有事实支持“持股融资加大AI集中风险”，但不足以证明已接近母公司违约。Arm单笔抵押率是否高、质押股数是否多，以及集团整体风险是三个问题。</strong></p>
+<h3>逐项检验用户提出的链条</h3>
+<div class="scroll"><table><thead><tr><th>命题</th><th>核验</th><th>含义</th></tr></thead><tbody>
+<tr><td>抵押Arm参与OpenAI投资融资</td><td>✅ 有直接证据</td><td>半年报PDF6页：9月Arm贷款增加50亿美元，用于偿还主要支持OpenAI追加投资的过桥融资。10月末笔100亿美元则来自外币债发行，不能把全部646亿美元投入都归为Arm抵押借款。</td></tr>
+<tr><td>Arm单笔已经高杠杆</td><td>⚠️ 不能仅由质押规模认定</td><td>下方简单市值比例约18.4%，不是合同追保比例。集团还有其他债务和或有资金义务。</td></tr>
+<tr><td>可能出现下跌、追保、被迫卖股循环</td><td>✅ 合同机制支持这种可能性</td><td>触发条款后须补资金或还款，若处置股票规模超过市场承接力，可能进一步压价。不是已发生事实。</td></tr>
+<tr><td>所以软银很快破产</td><td>⚠️ 证据不足</td><td>还需证明到期或追保现金缺口超过可动用资金、售产与再融资能力；股价崩、NAV缩水与母公司违约分别判断。</td></tr></tbody></table></div>
+<p>以上资金用途与合同证据：<a href="https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">2026半年报PDF6、69–70页，借款附注5</a>；<a href="https://group.softbank/en/news/press/20261001">10月1日投资完成公告</a>。风险概括是研究推演，非公司预测。</p>
+<p>“追高OpenAI”还需要独立证明：累计投入646亿美元说明资金规模，不等于入场估值不合理。本轮未对OpenAI开展完整估值，不能把集中加码直接写成已证实的高价买入。</p><h3>新证据：实际质押范围可以核对到9月末</h3>
+<p>半年报借款附注5披露，借款人为Kronos I (UK) Limited，抵押包括769,029,000股Arm及该借款主体除合同排除项外的资产；9月末长期借款账面值3.896940万亿日元，期限延至2028年9月，对软银母公司无追索。这补充了前一轮抵押范围待核项；精确追保门槛仍未取得。不能用集团全部Arm持股代替已质押股数。</p>
+<p>【我的敏感性测算】以250亿美元额度全额借出为假设，固定9月末质押769,029,000股，用11月23日176.67美元报价，抵押股票市值约1358.6亿美元，简单借款/市值比例为18.4%。</p>
+<div class="scroll"><table><thead><tr><th>场景</th><th class="num">Arm价格（美元）</th><th class="num">抵押股市值（十亿美元）</th><th class="num">简单比例</th></tr></thead><tbody>
+<tr><td>9月末原始基准（满额度）</td><td class="num">289.66</td><td class="num">222.76</td><td class="num">11.2%</td></tr><tr><td>11月23日报价参照</td><td class="num">176.67</td><td class="num">135.86</td><td class="num">18.4%</td></tr>
+<tr><td>从该报价再跌50%</td><td class="num">88.34</td><td class="num">67.93</td><td class="num">36.8%</td></tr></tbody></table></div>
+<p>✅ 复算：250亿美元/(769,029,000股×价格)。“从该报价再跌50%”一行是未来压力情景，不是已经发生的半年跌幅。合同可能使用不同估值、折扣和现金抵押要求；18.4%不等于银行认可的LTV，36.8%也不是已知追保门槛。报价存在已记录的0.13美元跨供应商差异，不影响量级结论。计算输入及复算见factcheck/data/crisis-risk-2026-11-24.json与verify_crisis_risk.py。</p>
+<h3>怎样从风险变成危机？</h3>
+<ol><li>Arm下跌、OpenAI商业化或融资受挫，同时压低资产价值与变现能力。</li><li>Arm或参考OpenAI价值的融资触发追保，或贷款到期无法续借，需要在确定日期交付现金。</li><li>投资已占用资金，新增义务、利息及偿债支出超过可动用资金。9月末约5万亿头寸含未提款额度；10月1日又支付100亿美元，不能把旧头寸当作当前余额。</li><li>只能折价卖资产、暂停投资或增发股权；若仍不足以履约，才上升到相关借款主体或母公司违约。卖资产、稀释与暂停投资也可能使股东严重受损，而未发生母公司破产。</li></ol>
+<p>OpenAI相关100亿美元融资有母公司担保及参考其优先股价值的追保安排；非上市不等于没有追保风险。Arm融资无追索削弱自动向母公司传染的直接路径，但处置质押股权仍会损害软银。两类安排不能合并视为同一种责任。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">Finance 20、43页</a>。</p>
+<p><a href="https://group.softbank/en/ir/investors/management_policy/risk_factor">公司11月12日风险披露</a>说明OpenAI回报延迟、IPO或融资不确定、出售资产受流动性和合同限制等风险。本文据此推演：危机并不需要OpenAI先破产，只要回报或变现晚于偿债期限，并叠加融资收缩，就可能造成现金压力；OpenAI新增融资需求不等于软银自动负有全部追加投资义务，须另核合同。</p>
+<h3>用什么证据升级或推翻判断？</h3>
+<p>升级风险的证据：已发生的追保/提前还款、未续借成功、可用现金减少且新增义务增加、核心资产折价出售。缓和风险的证据：偿债和投资义务获长期资金覆盖、抵押缓冲提高、OpenAI出现软银可实际收取的分配或变现。单看账面投资收益、集团合并利润或旧的25%财务政策线，都不能证明短期安全。</p>
+<p>本轮结论：仅凭Arm单笔融资不足推导母公司破产；9月末简单抵押率约11.1%，不能称为高抵押率融资；追保和违约是条件风险，尚无接近触发的证据，不给无依据的概率。最新实际合同测试、资金缺口尚未重建；页面顶部已补显式假设的资金压力情景，不将敏感性表冒充最新偿债测算。</p><h2 id="validation">本轮核验记录</h2><p>2026-11-24，范围为控制/并表解释、债务结构快照及危机逻辑检验；已核Arm年报、IFRS10、9月末融资原表和期后公告。控制、并表与追索权已区分；金额加总、净债务、两年到期、票息和债务增幅计算通过，证据在factcheck/data/debt-2026-09-30.json、build_debt.py及debt-audit.json。</p>
+<p>来源核对截止：9月末债务，10月1日OpenAI付款、10月23日欧元债提前赎回；已查公司IR新闻至核对日。本轮不重建CFO/CapEx/FCF、现金桥或估值；对应技能检查不适用，完整资本配置模块尚未完成。本轮新增的是前瞻资金压力模型，非历史现金流量表现金桥，未以假设补写CFO/CapEx/FCF，因此现金流底表技能检查不适用。三年余额历史、全集团全部借款及租赁逐笔到期、逐笔抵押触发价、11月最新资产负债和全面对冲成本属于研究尚未完成，影响当前偿债安全程度的定量判断，不将两年债券覆盖当作全面安全结论。</p>
+<p>其他融资复核：排除Arm后的20.0522万亿、直接银行/债券加明确OpenAI担保子集16.4708万亿及其他3.5814万亿已勾稽；未把集团总额、母公司义务和抵押分母混用，未推定自动交叉违约。单笔范围复核：11月23日报价减半后的抵押值、简单比例及按屏幕价全额还款需卖股数已复算；无追索主体与母公司、股权损失与破产、单笔与其他义务分别判断。同类口径复核：9月末同一时点抵押率11.12%、满额度11.22%及授信近似使用率99.1%已复算；11月静态敏感性与9月末实际基准区分；首页与事实/压力情景结论同步。新增资金情景：事实与假设分列、费用与本金去重、Arm无追索支援选择和OpenAI两种互斥现金要求已检查；硬缺口与保留缓冲的筹资额分别复算通过。文件与原锚点存在，页面顶部新增目录和全文模型；对外本地文件链接采用不带片段的路径。新增危机检验：质押股数及资金用途核原始附注，简单抵押率敏感性复算通过；未把历史比例或情景当合同触发。结构与本地导航通过；Chrome桌面、390px窄屏和A4打印另留验收记录。报告保留partial状态，明确未完成范围。</p><footer><a href="main.html">返回研究首页</a> · <a href="industry-position.html#arm-price-impact">Arm下跌压力测算及限制</a></footer></main><script>
+(() => {
+  const stress = document.querySelector('#risk-stress-chart');
+  const controls = stress.querySelector('.risk-stress');
+  const payment = stress.querySelector('#risk-extra-payment');
+  const credit = stress.querySelector('#risk-credit-line');
+  const paymentValue = stress.querySelector('#risk-extra-value');
+  const result = stress.querySelector('.risk-stress-result');
+  const state = stress.querySelector('#risk-result-state');
+  const value = stress.querySelector('#risk-result-value');
+  const limit = stress.querySelector('#risk-result-limit');
+  const currency = amount => `${(amount / 10000).toFixed(4)} 万亿日元`;
+
+  function updateStress() {
+    const headroom = credit.checked ? 28107 : 22993;
+    const extra = Math.round(payment.valueAsNumber * 10000);
+    const balance = headroom - extra;
+    paymentValue.textContent = `${payment.valueAsNumber.toFixed(2)} 万亿日元`;
+    payment.setAttribute('aria-valuetext', paymentValue.textContent);
+    result.dataset.state = balance < 0 ? 'shortfall' : 'covered';
+    state.textContent = balance < 0 ? '情景缺口' : '情景余量';
+    value.textContent = currency(Math.abs(balance));
+    limit.textContent = `账本归零点 ${currency(headroom)}`;
+  }
+
+  payment.addEventListener('input', updateStress);
+  credit.addEventListener('change', updateStress);
+  updateStress();
+  controls.hidden = false;
+})();
+</script></body></html>

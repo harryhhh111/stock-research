@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 泡沫｜信用风险跟踪</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e34;background:#f3f6f4;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:clamp(14px,4vw,42px)}
+header{padding:clamp(20px,4vw,36px);background:#173339;color:#f5faf8;border-radius:14px}
+header h1{font-size:clamp(36px,6vw,64px);line-height:1.15;margin:0}
+header p{margin:8px 0 0;color:#e0ebe8}
+.issuer{margin:28px 0}.issuer-title,.entry{display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;align-items:baseline}
+.issuer-title h2,.issuer-title p{margin:0}.issuer-title h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.panel{padding:16px;background:white;border:1px solid #bfccc6;border-radius:10px}
+.panel h3{margin:3px 0 8px}.status{margin:0;color:#79511b;font-weight:700}.unknown{color:#45605f}
+.entry{margin-top:8px}.entry strong{font-variant-numeric:tabular-nums}.track{background:#e9f1ed;height:9px;margin-top:4px}
+.track span{display:block;height:100%;background:#337962}.meta{font-size:.88em;color:#476269}
+a,summary{color:#176154}summary{cursor:pointer;font-weight:650}a:focus-visible,summary:focus-visible{outline:2px solid #985f19;outline-offset:3px}
+code{overflow-wrap:anywhere}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><h1>AI 泡沫</h1><p>从信用市场和偿付压力观察 AI 投融资风险</p>
+<p>当前覆盖 1 家发行人 · 研究快照 2026-11-26 · 行业结论待更多证据</p></header>
+
+<section class="issuer">
+  <div class="issuer-title">
+    <div><p class="meta">XTKS:9984</p><h2>软银集团</h2></div>
+    <a href="../../SOFTBANK/reports/debt-structure.html#default-risk-triggers">打开软银集团完整风险看板 →</a>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <p class="status">市场担忧上升</p>
+      <h3>市场更担心了吗？</h3>
+      <div class="entry"><span>2026-11-06 · 盘中高点</span><strong>466 基点</strong></div><div class="track" aria-hidden="true"><span style="width:93.01%"></span></div><div class="entry"><span>2026-11-25 · 报道报价</span><strong>501 基点</strong></div><div class="track" aria-hidden="true"><span style="width:100.00%"></span></div>
+      <p class="meta">软银集团五年期 CDS · 报价截止 2026-11-25</p>
+    </section>
+    <section class="panel">
+      <p class="status unknown">实际资金缺口待确认</p>
+      <h3>扣除已知支出后的资金余量</h3>
+      <div class="entry"><span>按已披露期末头寸</span><strong>2.2993 万亿日元</strong></div>
+      <div class="entry"><span>若授信仍可全数动用</span><strong>2.8107 万亿日元</strong></div>
+      <p class="meta">以期末披露为起点，仅扣两项已知支出，假设无其他净流入且不预留最低运营现金。是否仍能动用额度有待确认。</p>
+      <p class="meta">财务快照 2026-09-30</p>
+    </section>
+  </div>
+  <h3>需要确认的下一步</h3>
+  <ul><li><strong>有无现金追保或提前还款</strong> 核实母公司担保的 OpenAI 相关贷款是否触发现金抵押或提前还款要求。</li><li><strong>母公司下一笔还本</strong> 定期贷款最晚于 2028 年 9 月全数偿还，下一笔分期日期仍待核对。</li></ul>
+  <details><summary>来源与口径</summary><p><a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">路透 11 月 6 日引述 Markit</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">路透 11 月 25 日引述 Markit</a> · <a href="https://group.softbank/en/ir/stock/sotp">软银 9 月末 NAV 与 LTV</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年度财报，第 32、67–68 页</a> · <a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">软银 10 月 1 日 OpenAI 付款公告</a></p></details>
+</section>
+<details><summary>数据接入说明</summary>
+<p>HTML 报告索引标识为 <code>ai-bubble-overview</code>。从同一个获准的仓库快照读取 HTML 索引及登记资产。<a href="assets/dashboard.json" type="application/json">读取 JSON 快照</a></p>
+<p><code>schema_version</code> 控制契约版本，<code>default_issuer_id</code> 指向默认发行人。公司按 <code>issuer_id</code> 匹配，完整报告以 <code>report_id</code> 和 <code>report_anchor</code> 从 HTML 索引定位。<code>source_ids</code> 引用所在发行人的 <code>sources</code>。金额使用带单位的十进制字符串，未知写 <code>null</code>。市场日及财务日分别显示。</p>
+<p>试算公式为期初头寸减已知支出，再按情景加入未提款授信。新增净支出从已算余量扣减。数据文件和页面同批更新，使用本项目的 <code>factcheck/build_dashboard.py</code> 复建并校验。</p>
+</details>
+<p class="meta">核验范围为主题入口、软银来源、金额复算与跨页链接。完整偿付时间表及实际违约概率仍待验证。报告已登记至 HTML 索引，HTML 尚未接入旧 Markdown 章节提取。</p>
+</main></body></html>
