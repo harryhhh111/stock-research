@@ -1,13 +1,77 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "topic_id": "topic:ai-bubble",
-  "snapshot_id": "2026-11-26",
-  "default_issuer_id": "company:softbank-group",
+  "snapshot_id": "2026-11-27",
+  "overview": {
+    "headline": "信用市场开始为 AI 投融资风险定价，行业性偿付危机尚未得到证实",
+    "summary": "本专题从投资承诺、资产估值、抵押融资和现金偿付跟踪 AI 投融资风险。当前首个观察对象是软银集团：其信用担忧上升已有市场报价支持，但单个发行人的 CDS 变化不能证明实际资金缺口，更不能直接外推为整个 AI 行业的泡沫结论。",
+    "observations": [
+      {
+        "id": "credit-repricing",
+        "title": "信用担忧上升，但报价口径需要分开看",
+        "detail": "软银集团五年期 CDS 在 11 月 6 日的报道盘中高点为 466 基点，11 月 25 日的报道报价为 501 基点。两个点位支持市场担忧上升，但报价类型不同，不应拼接成连续可交易序列，也不能据此计算违约概率。",
+        "source_ids": ["reuters-nov06", "reuters-nov25"]
+      },
+      {
+        "id": "liquidity-verification",
+        "title": "市场定价不等于实际资金缺口",
+        "detail": "资金余量情景以 2026 年 9 月末披露头寸为起点，只扣除已付 OpenAI 投资款和未来一年披露的债券赎回；它不是监测时点的实际现金，也未覆盖全部流入、流出和最低运营现金需求。实际追保、提前还款和授信可用性仍需逐项确认。",
+        "source_ids": ["softbank-briefing", "softbank-openai-payment"]
+      },
+      {
+        "id": "coverage-limit",
+        "title": "当前覆盖范围不足以形成行业结论",
+        "detail": "目前仅建立软银集团一个分析模块，尚未形成跨公司、跨融资工具的可比样本。因此本页不输出 AI 泡沫指数、综合崩盘评分或行业违约概率，后续模块用于检验当前风险链是否具有共性。",
+        "source_ids": []
+      }
+    ],
+    "risk_chain": [
+      {
+        "id": "investment-commitments",
+        "title": "AI 投资承诺",
+        "detail": "先核对投资、担保和资本配置的规模、付款主体与时间，区分已经支付的现金、未来义务和附条件承诺。",
+        "source_ids": ["softbank-financials"]
+      },
+      {
+        "id": "asset-valuation",
+        "title": "资产估值与 NAV",
+        "detail": "观察 Arm 等持仓估值变化如何影响资产净值和贷款价值比；持仓市值下跌本身不等于母公司已经发生现金流出。",
+        "source_ids": ["softbank-nav"]
+      },
+      {
+        "id": "secured-financing",
+        "title": "抵押融资与现金需求",
+        "detail": "继续核对担保贷款、抵押品和还款安排，确认估值或信用条件变化是否会转化为追保、提前还款或其他真实现金需求。",
+        "source_ids": ["softbank-financials"]
+      },
+      {
+        "id": "credit-and-liquidity",
+        "title": "信用定价与偿付验证",
+        "detail": "CDS 用于观察市场如何定价风险，实际偿付能力则必须回到现金、授信、债务期限和经营或资产处置流入验证，两类证据不能相互替代。",
+        "source_ids": ["reuters-nov25", "softbank-briefing"]
+      }
+    ],
+    "methodology": "以发行人披露、正式公告和注明报价类型的信用市场报道为证据，分别记录事实、派生情景与未确认事项。金额保留十进制字符串和原始单位；主题判断必须说明覆盖范围，单个模块只作为检验风险链的入口。",
+    "limitations": [
+      "当前仅覆盖软银集团，不能据此代表整个 AI 行业。",
+      "CDS 观察包含不同报价类型，不构成连续可交易序列或违约概率。",
+      "完整偿付时间表、监测时点实际可动用现金及潜在追保条件仍待核对。"
+    ],
+    "sources": {
+      "reuters-nov06": {"label": "路透 11 月 6 日引述 Markit", "url": "https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222", "published_at": "2026-11-06"},
+      "reuters-nov25": {"label": "路透 11 月 25 日引述 Markit", "url": "https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html", "published_at": "2026-11-25"},
+      "softbank-nav": {"label": "软银 9 月末 NAV 与 LTV", "url": "https://group.softbank/en/ir/stock/sotp", "as_of": "2026-09-30"},
+      "softbank-financials": {"label": "软银半年度财报，第 32、67–68 页", "url": "https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
+      "softbank-briefing": {"label": "软银财报说明 Finance 25–26 页", "url": "https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
+      "softbank-openai-payment": {"label": "软银 10 月 1 日 OpenAI 付款公告", "url": "https://group.softbank/en/news/press/20261001", "published_at": "2026-10-01"}
+    }
+  },
   "issuers": [
     {
       "issuer_id": "company:softbank-group",
       "name": "软银集团",
       "legal_name": "SoftBank Group Corp.",
+      "summary": "以母公司为观察对象，跟踪 OpenAI 投资承诺、Arm 等资产估值、抵押融资与现金偿付之间的传导。",
       "security": {"market": "JP", "mic": "XTKS", "symbol": "9984"},
       "report_id": "softbank-group-debt-structure",
       "report_anchor": "default-risk-triggers",

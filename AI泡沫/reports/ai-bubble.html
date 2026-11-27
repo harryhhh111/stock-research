@@ -17,8 +17,13 @@ header p{margin:8px 0 0;color:#e0ebe8}
 a,summary{color:#176154}summary{cursor:pointer;font-weight:650}a:focus-visible,summary:focus-visible{outline:2px solid #985f19;outline-offset:3px}
 code{overflow-wrap:anywhere}@media(max-width:640px){.grid{grid-template-columns:1fr}}
 </style></head><body><main>
-<header><h1>AI 泡沫</h1><p>从信用市场和偿付压力观察 AI 投融资风险</p>
-<p>当前覆盖 1 家发行人 · 研究快照 2026-11-26 · 行业结论待更多证据</p></header>
+
+<header><h1>AI 泡沫</h1><p>信用市场开始为 AI 投融资风险定价，行业性偿付危机尚未得到证实</p><p>本专题从投资承诺、资产估值、抵押融资和现金偿付跟踪 AI 投融资风险。当前首个观察对象是软银集团：其信用担忧上升已有市场报价支持，但单个发行人的 CDS 变化不能证明实际资金缺口，更不能直接外推为整个 AI 行业的泡沫结论。</p></header>
+<section class="issuer"><h2>主题级关键观察</h2><div class="grid"><section class="panel"><h3>信用担忧上升，但报价口径需要分开看</h3><p>软银集团五年期 CDS 在 11 月 6 日的报道盘中高点为 466 基点，11 月 25 日的报道报价为 501 基点。两个点位支持市场担忧上升，但报价类型不同，不应拼接成连续可交易序列，也不能据此计算违约概率。</p></section><section class="panel"><h3>市场定价不等于实际资金缺口</h3><p>资金余量情景以 2026 年 9 月末披露头寸为起点，只扣除已付 OpenAI 投资款和未来一年披露的债券赎回；它不是监测时点的实际现金，也未覆盖全部流入、流出和最低运营现金需求。实际追保、提前还款和授信可用性仍需逐项确认。</p></section><section class="panel"><h3>当前覆盖范围不足以形成行业结论</h3><p>目前仅建立软银集团一个分析模块，尚未形成跨公司、跨融资工具的可比样本。因此本页不输出 AI 泡沫指数、综合崩盘评分或行业违约概率，后续模块用于检验当前风险链是否具有共性。</p></section></div></section>
+<section class="issuer"><h2>风险传导链</h2><ol><li><strong>AI 投资承诺</strong><p>先核对投资、担保和资本配置的规模、付款主体与时间，区分已经支付的现金、未来义务和附条件承诺。</p></li><li><strong>资产估值与 NAV</strong><p>观察 Arm 等持仓估值变化如何影响资产净值和贷款价值比；持仓市值下跌本身不等于母公司已经发生现金流出。</p></li><li><strong>抵押融资与现金需求</strong><p>继续核对担保贷款、抵押品和还款安排，确认估值或信用条件变化是否会转化为追保、提前还款或其他真实现金需求。</p></li><li><strong>信用定价与偿付验证</strong><p>CDS 用于观察市场如何定价风险，实际偿付能力则必须回到现金、授信、债务期限和经营或资产处置流入验证，两类证据不能相互替代。</p></li></ol></section>
+<details><summary>研究口径、来源与局限</summary><p>以发行人披露、正式公告和注明报价类型的信用市场报道为证据，分别记录事实、派生情景与未确认事项。金额保留十进制字符串和原始单位；主题判断必须说明覆盖范围，单个模块只作为检验风险链的入口。</p><ul><li>当前仅覆盖软银集团，不能据此代表整个 AI 行业。</li><li>CDS 观察包含不同报价类型，不构成连续可交易序列或违约概率。</li><li>完整偿付时间表、监测时点实际可动用现金及潜在追保条件仍待核对。</li></ul><p><a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">路透 11 月 6 日引述 Markit</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">路透 11 月 25 日引述 Markit</a> · <a href="https://group.softbank/en/ir/stock/sotp">软银 9 月末 NAV 与 LTV</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年度财报，第 32、67–68 页</a> · <a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">软银 10 月 1 日 OpenAI 付款公告</a></p></details>
+
+<p class="meta">当前覆盖 1 家发行人 · 研究快照 2026-11-27 · 行业结论待更多证据</p>
 
 <section class="issuer">
   <div class="issuer-title">
@@ -47,7 +52,7 @@ code{overflow-wrap:anywhere}@media(max-width:640px){.grid{grid-template-columns:
 </section>
 <details><summary>数据接入说明</summary>
 <p>HTML 报告索引标识为 <code>ai-bubble-overview</code>。从同一个获准的仓库快照读取 HTML 索引及登记资产。<a href="assets/dashboard.json" type="application/json">读取 JSON 快照</a></p>
-<p><code>schema_version</code> 控制契约版本，<code>default_issuer_id</code> 指向默认发行人。公司按 <code>issuer_id</code> 匹配，完整报告以 <code>report_id</code> 和 <code>report_anchor</code> 从 HTML 索引定位。<code>source_ids</code> 引用所在发行人的 <code>sources</code>。金额使用带单位的十进制字符串，未知写 <code>null</code>。市场日及财务日分别显示。</p>
+<p><code>schema_version</code> 控制契约版本，<code>overview</code> 提供主题级判断、观察、风险链、来源和局限。公司按 <code>issuer_id</code> 匹配，模块摘要由 <code>summary</code> 提供，完整报告以 <code>report_id</code> 和 <code>report_anchor</code> 从 HTML 索引定位。<code>source_ids</code> 引用所属主题或发行人的 <code>sources</code>。金额使用带单位的十进制字符串，未知写 <code>null</code>。市场日及财务日分别显示。</p>
 <p>试算公式为期初头寸减已知支出，再按情景加入未提款授信。新增净支出从已算余量扣减。数据文件和页面同批更新，使用本项目的 <code>factcheck/build_dashboard.py</code> 复建并校验。</p>
 </details>
 <p class="meta">核验范围为主题入口、软银来源、金额复算与跨页链接。完整偿付时间表及实际违约概率仍待验证。报告已登记至 HTML 索引，HTML 尚未接入旧 Markdown 章节提取。</p>

@@ -763,7 +763,7 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-11-26",
+      "document_updated_at": "2026-11-27",
       "financial_as_of": "2026-09-30",
       "market_as_of": "2026-11-25",
       "assets": [
@@ -771,7 +771,7 @@
       ],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "6d6cf955c9202b9a2b0371f2721ca00732c470c0ce3c831e2cac20a088a5c41e"
+      "content_sha256": "13fbd49bce59d29848674d1ce571de51e90a897205ec9c50ff56a12352507206"
     }
   ],
   "redirects": []

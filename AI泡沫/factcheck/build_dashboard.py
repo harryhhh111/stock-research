@@ -112,17 +112,46 @@ def render_issuer(issuer, reports):
 </section>'''
 
 
+def render_overview(overview):
+    sources = overview["sources"]
+    for source in sources.values():
+        url = urlsplit(source["url"])
+        require(url.scheme == "https" and url.hostname and not url.username,
+                f"Invalid source URL: {source['url']}")
+    for item in [*overview["observations"], *overview["risk_chain"]]:
+        require(set(item["source_ids"]) <= sources.keys(), "Unknown overview source reference")
+    observations = "".join(
+        f'<section class="panel"><h3>{escape(item["title"])}</h3><p>{escape(item["detail"])}</p></section>'
+        for item in overview["observations"]
+    )
+    chain = "".join(
+        f'<li><strong>{escape(item["title"])}</strong><p>{escape(item["detail"])}</p></li>'
+        for item in overview["risk_chain"]
+    )
+    limitations = "".join(f'<li>{escape(item)}</li>' for item in overview["limitations"])
+    links = " · ".join(
+        f'<a href="{escape(source["url"], quote=True)}">{escape(source["label"])}</a>'
+        for source in sources.values()
+    )
+    return f'''
+<header><h1>AI 泡沫</h1><p>{escape(overview["headline"])}</p><p>{escape(overview["summary"])}</p></header>
+<section class="issuer"><h2>主题级关键观察</h2><div class="grid">{observations}</div></section>
+<section class="issuer"><h2>风险传导链</h2><ol>{chain}</ol></section>
+<details><summary>研究口径、来源与局限</summary><p>{escape(overview["methodology"])}</p><ul>{limitations}</ul><p>{links}</p></details>
+'''
+
+
 def build():
     data = json.loads(SNAPSHOT.read_text())
-    require(data["schema_version"] == 1 and data["topic_id"] == "topic:ai-bubble",
+    require(data["schema_version"] == 2 and data["topic_id"] == "topic:ai-bubble",
             "Unsupported dashboard identity or schema")
     issuers = data["issuers"]
     ids = {issuer["issuer_id"] for issuer in issuers}
-    require(len(ids) == len(issuers) and data["default_issuer_id"] in ids,
-            "Duplicate issuer ID or missing default issuer")
+    require(len(ids) == len(issuers), "Duplicate issuer ID")
     index = json.loads(INDEX.read_text())
     reports = {row["report_id"]: row for row in index["reports"]}
     cards = "".join(render_issuer(issuer, reports) for issuer in issuers)
+    overview = render_overview(data["overview"])
     date = escape(data["snapshot_id"])
     count = len(issuers)
     return f'''<!doctype html>
@@ -144,12 +173,12 @@ header p{{margin:8px 0 0;color:#e0ebe8}}
 a,summary{{color:#176154}}summary{{cursor:pointer;font-weight:650}}a:focus-visible,summary:focus-visible{{outline:2px solid #985f19;outline-offset:3px}}
 code{{overflow-wrap:anywhere}}@media(max-width:640px){{.grid{{grid-template-columns:1fr}}}}
 </style></head><body><main>
-<header><h1>AI 泡沫</h1><p>从信用市场和偿付压力观察 AI 投融资风险</p>
-<p>当前覆盖 {count} 家发行人 · 研究快照 {date} · 行业结论待更多证据</p></header>
+{overview}
+<p class="meta">当前覆盖 {count} 家发行人 · 研究快照 {date} · 行业结论待更多证据</p>
 {cards}
 <details><summary>数据接入说明</summary>
 <p>HTML 报告索引标识为 <code>ai-bubble-overview</code>。从同一个获准的仓库快照读取 HTML 索引及登记资产。<a href="assets/dashboard.json" type="application/json">读取 JSON 快照</a></p>
-<p><code>schema_version</code> 控制契约版本，<code>default_issuer_id</code> 指向默认发行人。公司按 <code>issuer_id</code> 匹配，完整报告以 <code>report_id</code> 和 <code>report_anchor</code> 从 HTML 索引定位。<code>source_ids</code> 引用所在发行人的 <code>sources</code>。金额使用带单位的十进制字符串，未知写 <code>null</code>。市场日及财务日分别显示。</p>
+<p><code>schema_version</code> 控制契约版本，<code>overview</code> 提供主题级判断、观察、风险链、来源和局限。公司按 <code>issuer_id</code> 匹配，模块摘要由 <code>summary</code> 提供，完整报告以 <code>report_id</code> 和 <code>report_anchor</code> 从 HTML 索引定位。<code>source_ids</code> 引用所属主题或发行人的 <code>sources</code>。金额使用带单位的十进制字符串，未知写 <code>null</code>。市场日及财务日分别显示。</p>
 <p>试算公式为期初头寸减已知支出，再按情景加入未提款授信。新增净支出从已算余量扣减。数据文件和页面同批更新，使用本项目的 <code>factcheck/build_dashboard.py</code> 复建并校验。</p>
 </details>
 <p class="meta">核验范围为主题入口、软银来源、金额复算与跨页链接。完整偿付时间表及实际违约概率仍待验证。报告已登记至 HTML 索引，HTML 尚未接入旧 Markdown 章节提取。</p>
