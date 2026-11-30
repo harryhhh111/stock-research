@@ -81,10 +81,16 @@
       "anchors": [
         "transaction-bridge",
         "deal-return",
-        "governance"
+        "governance",
+        "founder-track-record",
+        "jacobs-career",
+        "jacobs-results",
+        "jacobs-xpo-returns",
+        "jacobs-governance-record",
+        "jacobs-qxo-tests"
       ],
-      "verified": "核对2024注资、投票权、后续募资、三笔并购会计对价及资金来源。核对当前激励、相关事项与最新财务主管交接公告。",
-      "open": "89.7%为2024记录日投票权，35.8%为2026年3月披露的实益持股；据此无法推算今天的准确投票权。三交易尚缺可归属普通股的完整回报资料。"
+      "verified": "核对2024注资、投票权、后续募资、三笔并购会计对价及资金来源。核对当前激励、相关事项与最新财务主管交接公告。 创始人履历补验覆盖六阶段任职与交易、两段XPO股东总回报、United Rentals重述及公司和解、XPO继任和奖励修订、QXO运营负责人及CKX交易条件。",
+      "open": "89.7%为2024记录日投票权，35.8%为2026年3月披露的实益持股；据此无法推算今天的准确投票权。三交易尚缺可归属普通股的完整回报资料。 United Waste和XPO全任期或逐笔投资回报未独立重构；历史执行不能量化为QXO的协同净回报。"
     },
     "valuation": {
       "path": "QXO/reports/valuation.html",
@@ -121,8 +127,8 @@
     "browser": {
       "home": {
         "desktop": {
-          "width": 1425,
-          "scrollWidth": 1425,
+          "width": 1440,
+          "scrollWidth": 1440,
           "heading": "QXO 公司研究",
           "cards": [
             "reports/industry-position.html",
@@ -143,8 +149,8 @@
           "flows": []
         },
         "mobile": {
-          "width": 375,
-          "scrollWidth": 375,
+          "width": 390,
+          "scrollWidth": 390,
           "heading": "QXO 公司研究",
           "cards": [
             "reports/industry-position.html",
@@ -157,8 +163,8 @@
           "flows": []
         },
         "printPreview": {
-          "width": 779,
-          "scrollWidth": 779,
+          "width": 794,
+          "scrollWidth": 794,
           "heading": "QXO 公司研究",
           "cards": [
             "reports/industry-position.html",
@@ -170,8 +176,8 @@
           ],
           "flows": []
         },
-        "print_pdf_page_count": 3,
-        "html_sha256": "a374c099219e91131af9e3c9808b7aecfaf43baf4e01577d8c4a3796ac06b10d"
+        "print_pdf_page_count": 4,
+        "html_sha256": "b435519e843416e37df49fb39465c0f77aca9bff54aade97a60cbd44e9fd7b91"
       },
       "industry-position": {
         "desktop": {
@@ -305,28 +311,28 @@
       },
       "governance": {
         "desktop": {
-          "width": 1425,
-          "scrollWidth": 1425,
+          "width": 1440,
+          "scrollWidth": 1440,
           "heading": "QXO｜主体沿革与治理",
           "cards": [],
           "flows": []
         },
         "mobile": {
-          "width": 375,
-          "scrollWidth": 375,
+          "width": 390,
+          "scrollWidth": 390,
           "heading": "QXO｜主体沿革与治理",
           "cards": [],
           "flows": []
         },
         "printPreview": {
-          "width": 779,
-          "scrollWidth": 779,
+          "width": 794,
+          "scrollWidth": 794,
           "heading": "QXO｜主体沿革与治理",
           "cards": [],
           "flows": []
         },
-        "print_pdf_page_count": 3,
-        "html_sha256": "b7571d4db9f3c91214a8534d3b5011616dcb8ff4c3411de17e8f79ca3d8cf53b"
+        "print_pdf_page_count": 4,
+        "html_sha256": "2364296480f3661ed043d4c319b754a0d566a25c523b8ea37da56d02fc64f4bd"
       },
       "valuation": {
         "desktop": {
@@ -424,5 +430,89 @@
     },
     "index_errors": [],
     "outstanding": "当前的独立、同地区同产品份额、地区净报价与对手分品类规模仍缺。收入增长或下滑不足以独立推出份额变化。"
+  },
+  "founder_track_record_follow_up": {
+    "date": "2026-11-20",
+    "scope": "QXO治理模块创始人履历、首页治理摘要及核验。财务与行情截止沿用本轮完整研究。",
+    "source_home_anchors": [
+      "src-35",
+      "src-36",
+      "src-37",
+      "src-38",
+      "src-39",
+      "src-40",
+      "src-41",
+      "src-42",
+      "src-43",
+      "src-44",
+      "src-45"
+    ],
+    "numerical_reconstruction": {
+      "xpo_stockholder_total_return": [
+        {
+          "start": "2014-12-31",
+          "end": "2019-12-31",
+          "source_home_anchor": "src-41",
+          "index_start": 100,
+          "ending_values": {
+            "XPO": 194.96,
+            "S&P 400 MidCap": 154.07,
+            "DJTA": 128.39
+          },
+          "calculated_total_return_pct": {
+            "XPO": 94.96,
+            "S&P 400 MidCap": 54.07,
+            "DJTA": 28.39
+          },
+          "calculation": "期末值 / 100 - 1，再转为百分比。"
+        },
+        {
+          "start": "2017-12-31",
+          "end": "2022-12-31",
+          "source_home_anchor": "src-42",
+          "index_start": 100,
+          "ending_values": {
+            "XPO": 100.98,
+            "S&P 400 MidCap": 138.34,
+            "DJTA": 135.56
+          },
+          "calculated_total_return_pct": {
+            "XPO": 0.98,
+            "S&P 400 MidCap": 38.34,
+            "DJTA": 35.56
+          },
+          "calculation": "期末值 / 100 - 1，再转为百分比。"
+        }
+      ],
+      "xpo_consolidated_operating_margin_basis": "FY2019 10-K Item 6；收入与经营利润单位百万美元。",
+      "xpo_operating_margin": {
+        "2015": {
+          "consolidated_sales_musd": 7623,
+          "operating_income_musd": -29,
+          "operating_margin_pct": -0.38
+        },
+        "2016": {
+          "consolidated_sales_musd": 14619,
+          "operating_income_musd": 464,
+          "operating_margin_pct": 3.17
+        },
+        "2019": {
+          "consolidated_sales_musd": 16648,
+          "operating_income_musd": 821,
+          "operating_margin_pct": 4.93
+        }
+      },
+      "express_1_closed_cash_musd": 75,
+      "express_1_max_cash_including_future_warrants_musd": 150
+    },
+    "judgment_boundaries": [
+      "Hamilton 创办日期的早期访谈与交易材料表述不一，正文写1980年代赴英创办。",
+      "United Waste交割日由买方招股文件确认，含债交易金额来自Jacobs回顾，收购数量来自随交易资料提交的媒体报道。",
+      "United Rentals财务重述与企业和解按公司文件、SEC和解公告核验。区分任期内治理记录、被告实体及公告点名人员。",
+      "两次拆分属于XPO资本配置，五年区间有重叠，后段计入拆分分派再投资且含Jacobs卸任XPO CEO后的两个月。",
+      "XPO和United Waste的全任期股东回报及逐笔回报未复算。QXO当前关键缺口为交易后现金回收及普通股每股结果，CKX仍有交割条件。"
+    ],
+    "visual": "治理页与首页离线检查桌面、390px窄屏、打印样式及A4输出；页首锚点、履历表、回报表与来源可达。",
+    "index_errors": []
   }
 }

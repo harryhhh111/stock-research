@@ -108,7 +108,7 @@
         "factcheck/data/BLDR-2026Q3.html": "网站附件发布范围尚未审核；本轮仅登记报告，不自动公开证据。",
         "factcheck/data/IBP-2026Q3-release.html": "网站附件发布范围尚未审核；本轮仅登记报告，不自动公开证据。"
       },
-      "content_sha256": "a374c099219e91131af9e3c9808b7aecfaf43baf4e01577d8c4a3796ac06b10d"
+      "content_sha256": "b435519e843416e37df49fb39465c0f77aca9bff54aade97a60cbd44e9fd7b91"
     },
     {
       "report_id": "ai-berkshire-msft-experiment",
@@ -681,7 +681,7 @@
       "assets": [],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "b7571d4db9f3c91214a8534d3b5011616dcb8ff4c3411de17e8f79ca3d8cf53b"
+      "content_sha256": "2364296480f3661ed043d4c319b754a0d566a25c523b8ea37da56d02fc64f4bd"
     },
     {
       "report_id": "qxo-valuation",

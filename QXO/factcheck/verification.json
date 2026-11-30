@@ -1465,8 +1465,8 @@
     },
     {
       "check": "QXO.html unique HTML ids",
-      "actual": 60,
-      "expected": 60,
+      "actual": 71,
+      "expected": 71,
       "tolerance": 1e-06,
       "passed": true
     },
@@ -1486,8 +1486,8 @@
     },
     {
       "check": "governance.html unique HTML ids",
-      "actual": 3,
-      "expected": 3,
+      "actual": 9,
+      "expected": 9,
       "tolerance": 1e-06,
       "passed": true
     },
