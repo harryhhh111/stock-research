@@ -98,9 +98,11 @@
         "valuation",
         "risks",
         "tracking",
-        "gaps"
+        "gaps",
+        "scenario-results",
+        "investment-decision"
       ],
-      "verified": "已检查 implied-valuation 的正利润及PE适用性，采用企业现金流与终值按10%条件折现的替代模型。核对11月19日收盘价、当前索取权求解、按期兑现/两年延迟/倍数压缩及跟踪指标。",
+      "verified": "已检查 implied-valuation 的正利润及PE适用性，采用企业现金流与终值按10%条件折现的替代模型。核对11月19日收盘价、当前索取权求解、按期兑现/两年延迟/倍数压缩及跟踪指标。 2026-11-30 按投资决策条款补验当前动作、行情基准、现金证据、可重复验证的复评条件及首页直达。更新基准行情至2026-11-27。",
       "open": "以债务本金及融资租赁计算净债务，资本工具以条款和内在价值近似。分期优先股分配、转股路径和权证时间价值未完整定价，不能精确估算普通股价值。"
     }
   },
@@ -127,8 +129,8 @@
     "browser": {
       "home": {
         "desktop": {
-          "width": 1440,
-          "scrollWidth": 1440,
+          "width": 1425,
+          "scrollWidth": 1425,
           "heading": "QXO 公司研究",
           "cards": [
             "reports/industry-position.html",
@@ -138,6 +140,7 @@
             "reports/governance.html",
             "reports/valuation.html"
           ],
+          "decisionLink": "reports/valuation.html#investment-decision",
           "keyboard": [
             "reports/industry-position.html",
             "reports/business-model.html",
@@ -146,11 +149,12 @@
             "reports/governance.html",
             "reports/valuation.html"
           ],
-          "flows": []
+          "flows": [],
+          "decisionTarget": "投资决策"
         },
         "mobile": {
-          "width": 390,
-          "scrollWidth": 390,
+          "width": 375,
+          "scrollWidth": 375,
           "heading": "QXO 公司研究",
           "cards": [
             "reports/industry-position.html",
@@ -163,8 +167,8 @@
           "flows": []
         },
         "printPreview": {
-          "width": 794,
-          "scrollWidth": 794,
+          "width": 779,
+          "scrollWidth": 779,
           "heading": "QXO 公司研究",
           "cards": [
             "reports/industry-position.html",
@@ -177,7 +181,7 @@
           "flows": []
         },
         "print_pdf_page_count": 4,
-        "html_sha256": "b435519e843416e37df49fb39465c0f77aca9bff54aade97a60cbd44e9fd7b91"
+        "html_sha256": "712f19046ab364e74e651e08764546ab7358a8996adc010ad00387fdb6eb9d2d"
       },
       "industry-position": {
         "desktop": {
@@ -356,8 +360,8 @@
           "cards": [],
           "flows": []
         },
-        "print_pdf_page_count": 5,
-        "html_sha256": "b2fa46cc097d6d5cb09bfec24df2e40aba6fe5e2578374066303632ee4520767"
+        "print_pdf_page_count": 6,
+        "html_sha256": "a0f92e87f2d711a30bebd319d2e83710f9a7a6920acedf7a43f6909db1b7b76b"
       }
     }
   },
@@ -370,7 +374,7 @@
     "primary_filings": "../QXO.html#src-1"
   },
   "mechanical_checks": {
-    "arithmetic_and_local_structure": 281,
+    "arithmetic_and_local_structure": 302,
     "files_indexed_without_errors": 38,
     "known_partial_status_kept": true
   },
@@ -514,5 +518,48 @@
     ],
     "visual": "治理页与首页离线检查桌面、390px窄屏、打印样式及A4输出；页首锚点、履历表、回报表与来源可达。",
     "index_errors": []
+  },
+  "investment_decision_follow_up": {
+    "date": "2026-11-30",
+    "scope": "首页投资决策摘要、估值与反证末尾正式小节及相关估值和跟踪数据。",
+    "home_link": "reports/valuation.html#investment-decision",
+    "action": "继续跟踪，暂缓进入建仓评估",
+    "market_close": "2026-11-27 13:00 EST",
+    "market_price_usd": 12.17,
+    "market_source_file": "market-close-2026-11-27.json",
+    "financial_as_of": "2026-09-30",
+    "share_count_as_of": "2026-11-06",
+    "model_file": "valuation-2026-11-27.json",
+    "model_inputs_scope": "沿用各情景的经营、期末折现和资本工具估值假设，更新基准价。归属普通股亏损且资本结构复杂，PE型 implied-valuation Skill 不适用。",
+    "required_2030_ebitda_musd": 3647.7261910152574,
+    "scenario_differences": [
+      {
+        "scenario": "既有业务延续",
+        "per_share_value_usd": 7.631749353031898,
+        "relative_to_close": -0.3729047368092113
+      },
+      {
+        "scenario": "整合目标兑现",
+        "per_share_value_usd": 14.149474623457373,
+        "relative_to_close": 0.16265198220685062
+      },
+      {
+        "scenario": "延迟两年且投入增加",
+        "per_share_value_usd": 11.637473491236449,
+        "relative_to_close": -0.043757313785008356
+      },
+      {
+        "scenario": "兑现但终值压至8倍",
+        "per_share_value_usd": 10.602333072092911,
+        "relative_to_close": -0.1288140450211248
+      }
+    ],
+    "cash_flow_source": "FY2025 10-K 与 2026Q3 10-Q 的现金流量表，2026Q3含可比前九个月。",
+    "ttm_preferred_cash_distributions_musd": 180.8,
+    "ttm_fcf_after_preferred_cash_distributions_musd": -278.6,
+    "reevaluation": "可比业务止跌、滚动十二个月扣优先分配后现金转正且净债务降低时，按最新经营、资金来源、股本和价格复算。价格变化先触发假设复查。",
+    "visual": "离线复核桌面、390px 窄屏、打印样式及A4输出。实际点击首页决策链接，确认落到投资决策小节，键盘检查原模块卡片顺序。",
+    "report_index_errors": [],
+    "remaining": "权证时间价值、优先股转换和分配路径尚未完整定价，经营整合后的可持续每股现金仍待财报验证。"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-11-30",
   "historical_content_audit_matches_current_checklist": false,
   "scope": "financial arithmetic, provenance, valuation reconstruction and HTML local structure only",
   "all_passed": true,
@@ -422,15 +422,15 @@
     },
     {
       "check": "model price matches cash-session close",
-      "actual": 11.02,
-      "expected": 11.02,
+      "actual": 12.17,
+      "expected": 12.17,
       "tolerance": 1e-06,
       "passed": true
     },
     {
       "check": "current claims reverse price",
-      "actual": 11.02,
-      "expected": 11.02,
+      "actual": 12.169999999999998,
+      "expected": 12.17,
       "tolerance": 1e-06,
       "passed": true
     },
@@ -471,8 +471,8 @@
     },
     {
       "check": "required EBITDA price reconstruction",
-      "actual": 11.02,
-      "expected": 11.02,
+      "actual": 12.170000000000002,
+      "expected": 12.17,
       "tolerance": 1e-06,
       "passed": true
     },
@@ -491,6 +491,13 @@
       "passed": true
     },
     {
+      "check": "既有业务延续 value difference to benchmark",
+      "actual": -0.3729047368092113,
+      "expected": -0.3729047368092113,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
       "check": "整合目标兑现 EV",
       "actual": 32611.37085069325,
       "expected": 32611.37085069325,
@@ -501,6 +508,13 @@
       "check": "整合目标兑现 capital claims",
       "actual": 32611.37085069325,
       "expected": 32611.37085069325,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "整合目标兑现 value difference to benchmark",
+      "actual": 0.16265198220685062,
+      "expected": 0.16265198220685062,
       "tolerance": 1e-06,
       "passed": true
     },
@@ -519,6 +533,13 @@
       "passed": true
     },
     {
+      "check": "延迟两年且投入增加 value difference to benchmark",
+      "actual": -0.043757313785008356,
+      "expected": -0.043757313785008356,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
       "check": "兑现但终值压至8倍 EV",
       "actual": 27147.263207772685,
       "expected": 27147.263207772685,
@@ -529,6 +550,13 @@
       "check": "兑现但终值压至8倍 capital claims",
       "actual": 27147.26320777269,
       "expected": 27147.263207772685,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "兑现但终值压至8倍 value difference to benchmark",
+      "actual": -0.1288140450211248,
+      "expected": -0.1288140450211248,
       "tolerance": 1e-06,
       "passed": true
     },
@@ -1465,8 +1493,8 @@
     },
     {
       "check": "QXO.html unique HTML ids",
-      "actual": 71,
-      "expected": 71,
+      "actual": 72,
+      "expected": 72,
       "tolerance": 1e-06,
       "passed": true
     },
@@ -1507,8 +1535,127 @@
     },
     {
       "check": "valuation.html unique HTML ids",
-      "actual": 4,
-      "expected": 4,
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "home decision link",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision text 投资决策",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision text 继续跟踪，暂缓进入建仓评估",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision text 为什么现在这样做",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision text 什么会改变决定",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision text 12.17",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision text 36.48",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision scenario 14.15",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision scenario 16.3%",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision scenario 11.64",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision scenario 4.4%",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "TTM preferred cash distribution FY2025",
+      "actual": 104.8,
+      "expected": 104.8,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "TTM preferred cash distribution 2026 9M",
+      "actual": 150.0,
+      "expected": 150,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "TTM preferred cash distribution 2025 9M",
+      "actual": 74.0,
+      "expected": 74,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "TTM preferred cash distribution",
+      "actual": 180.8,
+      "expected": 180.8,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "TTM FCF after preferred cash distribution",
+      "actual": -278.6,
+      "expected": -278.6,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "decision shows TTM post-preferred cash",
+      "actual": 1,
+      "expected": 1,
       "tolerance": 1e-06,
       "passed": true
     },

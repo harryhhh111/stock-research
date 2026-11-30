@@ -48,20 +48,25 @@ try {
         throw Error(name+' '+mode+' overflow '+JSON.stringify({metrics:m,overflowing}));
       }
       if(name==='home'&&mode==='desktop') {
+        const decisionHref = await evalJS('document.querySelector("#judgment a")?.getAttribute("href")');
+        if (decisionHref !== 'reports/valuation.html#investment-decision') throw Error('Missing home decision link');
+        const expected = [decisionHref,...m.cards];
         const focus=[];
-        for(let i=0;i<6;i++) {
+        for (const href of expected) {
           await cmd('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
           await cmd('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
-          focus.push(await evalJS('document.activeElement.getAttribute("href")'));
+          const actual = await evalJS('document.activeElement.getAttribute("href")');
+          if (actual !== href) throw Error('Keyboard order: expected '+href+', focused '+actual);
+          focus.push(actual);
         }
-        if (focus.join(',')!==m.cards.join(',')) throw Error('Keyboard card order '+focus.join(','));
-        m.keyboard=focus;
+        m.decisionLink=focus[0];
+        m.keyboard=focus.slice(1);
       }
       const positions = {
         'revenue-profit':['income-flow','guidance-overview'],
         'cash-capital':['cash-full-flow','quarter-cash-flow'],
         'governance':['transaction-bridge'],
-        'valuation':['valuation']
+        'valuation':['valuation','scenario-results','investment-decision']
       };
       const capture = async (suffix) => {
         const shot=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
@@ -84,6 +89,18 @@ try {
     }
     const print = await cmd('Page.printToPDF',{preferCSSPageSize:true,printBackground:true});
     await fs.writeFile(path.join(output,name+'-print.pdf'),Buffer.from(print.data,'base64'));
+    if (name==='home') {
+      await evalJS('document.querySelector("#judgment a").click()');
+      for (let i=0;i<20;i++) {
+        await new Promise(resolve=>setTimeout(resolve,100));
+        const target = await evalJS('location.pathname.endsWith("/reports/valuation.html") && location.hash==="#investment-decision" && document.querySelector("#investment-decision h2")?.textContent');
+        if (target==='投资决策') {
+          results.desktop.decisionTarget=target;
+          break;
+        }
+      }
+      if (!results.desktop.decisionTarget) throw Error('The home decision link did not open the section');
+    }
     all[name]=results;
   }
   await fs.writeFile(path.join(output,'browser-check.json'),JSON.stringify(all,null,2)+'\n');

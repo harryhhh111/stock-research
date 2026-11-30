@@ -1,8 +1,10 @@
 from pathlib import Path
 from html import escape as e
 import json,re
+from valuation import REPORT_MARKET_DATE
 P=Path(__file__).resolve().parent;ROOT=P.parent
-D=json.loads((P/'financials.json').read_text());V=json.loads((P/'valuation-2026-11-19.json').read_text())
+D=json.loads((P/'financials.json').read_text());V=json.loads((P/f'valuation-{REPORT_MARKET_DATE}.json').read_text())
+benchmark_label = f"${V['price']:.2f}"
 A=D['annual'];Q=D['quarters'];R=D['products'];C=D['cumulative']
 def num(v,n=1):return '—' if v is None else f'{v:,.{n}f}'
 def pct(v,n=1):return num(v,n)+'%'
@@ -118,16 +120,16 @@ blocks['capital-allocation']=table(['期间','现金CapEx','FCF','普通股现�
 rows=[]
 for s in V['scenarios']:
  last=s['rows'][-1];rows.append([s['name'],str(last['year']),num(last['revenue']),num(last['ebitda']),pct(last['margin']*100),f"{s['multiple']:.0f}× / {s['r']:.0%}",f"${s['price']:.2f}",pct(s['upside']*100),pct(s['terminal_weight']*100)])
-blocks['scenarios']=table(['【我的推演】','目标年','收入','调整后EBITDA','对应利润率','终值倍数/折现率','每股现值（美元/股）','相对$11.02','终值现值占比'],rows,'单位：收入与调整后EBITDA为M美元，每股现值为美元/股，倍数为倍，比例为%。条件估值；现金流与终值均折现，资本结构按下述内在价值近似。不是预测或目标价。')
+blocks['scenarios']=table(['【我的推演】','目标年','收入','调整后EBITDA','对应利润率','终值倍数/折现率','每股现值（美元/股）',f'相对{benchmark_label}','终值现值占比'],rows,'收入与调整后EBITDA为M美元，每股现值为美元/股，比例为%。现金流与终值均折现，资本工具按内在价值近似。')
 rows=[]
 for r in [.08,.10,.12]:rows.append([pct(r*100)]+[num(next(x['required_2030_ebitda'] for x in V['sensitivity'] if x['r']==r and x['multiple']==m)) for m in [8,10,12]])
-blocks['sensitivity']=table(['折现率 / 2030终值倍数','8倍','10倍','12倍'],rows,'支撑$11.02所需2030年调整后EBITDA（M美元）；固定收入路径及EBITDA爬坡比例，其余输入见模型。')
+blocks['sensitivity']=table(['折现率 / 2030终值倍数','8倍','10倍','12倍'],rows,f'支撑{benchmark_label}所需的2030年调整后EBITDA（M美元）。固定收入路径及EBITDA爬坡比例，其余输入见模型。')
 rows=[]
 for s in V['scenarios']:
  for x in s['rows']:rows.append([s['name'],x['year'],num(x['revenue']),num(x['ebitda']),num(x['sbc']),num(x['integration']),num(x['dep']),num(x['capex']),num(x['dwc']),num(x['fcff']),num(x['pv'])])
 blocks['forecast-inputs']=table(['路径','财年','收入','EBITDA','SBC经济成本','整合现金费','实物折旧','现金CapEx','新增营运资金','企业现金流','折现值'],rows,'【我的推演】全部为M美元；分路径逐年输入与输出。保留负营运资金变动，表示释放现金。')
 rows=[['仅普通股市值',num(V['basic_marketcap'])],['简式EV=普通股市值＋债务本金−现金',num(V['basic_EV'])],['经济索取权口径EV（含融资租赁）',num(V['economic_EV_required'])],['调整后的净债务（含融资租赁）',num(V['net_debt_including_finance_leases'])],['支撑现价所需2030调整后EBITDA（10倍、10%）',num(V['required_2030_ebitda'])]]
-blocks['valuation-snapshot']=table(['指标','M美元'],rows,'单位：表内金额为M美元；股价为美元/股，股数为百万股。行情2026-11-19常规收盘$11.02；普通股1,039.958653百万股，截至2026-11-06；资产负债截至2026-09-30。')+source(5,26)
+blocks['valuation-snapshot']=table(['指标','M美元'],rows,f'金额为M美元，股价为美元/股，股数为百万股。{REPORT_MARKET_DATE}常规收盘{benchmark_label}。普通股1,039.958653百万股，截至2026-11-06。资产负债截至2026-09-30。')+source(5,46)
 def cash_table(table_id, data, keys, labels, caption):
  rows=[[label]+[num(data[key][metric],3) for key in keys] for metric,label in cash_labels.items()]
  return table(['指标']+labels,rows,caption).replace('<table>',f'<table id="{table_id}">',1)

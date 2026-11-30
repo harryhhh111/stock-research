@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import json
 P=Path(__file__).resolve().parent
+REPORT_MARKET_DATE = '2026-11-27'
 price=12.01
 capital={'common':1039.958653,'prefunded':42.,'existing_awards':33.4,'A_conversion':219.,'A_floor':1000.,'B_shares_low':34.84845,'B_shares_high':28.44755,'B_stated':575.,'C_conversion':3000/23.25,'C_floor':3000.,'debt_principal':9100.,'finance_leases':192.,'cash':528.,'warrants':[(109.5,4.566),(54.75,6.849),(54.75,13.698)]}
 # Intrinsic-value approximation to capital claims. B's future settlement price is approximated by model price.

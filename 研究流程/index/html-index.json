@@ -79,9 +79,9 @@
       "report_type": "company_research",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-11-20",
+      "document_updated_at": "2026-11-30",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-11-19",
+      "market_as_of": "2026-11-27",
       "layout": "legacy",
       "assets": [],
       "unpublished_links": {
@@ -108,7 +108,7 @@
         "factcheck/data/BLDR-2026Q3.html": "网站附件发布范围尚未审核；本轮仅登记报告，不自动公开证据。",
         "factcheck/data/IBP-2026Q3-release.html": "网站附件发布范围尚未审核；本轮仅登记报告，不自动公开证据。"
       },
-      "content_sha256": "b435519e843416e37df49fb39465c0f77aca9bff54aade97a60cbd44e9fd7b91"
+      "content_sha256": "712f19046ab364e74e651e08764546ab7358a8996adc010ad00387fdb6eb9d2d"
     },
     {
       "report_id": "ai-berkshire-msft-experiment",
@@ -692,16 +692,16 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-11-20",
+      "document_updated_at": "2026-11-30",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-11-19",
+      "market_as_of": "2026-11-27",
       "assets": [],
       "unpublished_links": {
         "../factcheck/valuation.py": "本地核验证据，网站附件访问范围尚未审核。",
-        "../factcheck/valuation-2026-11-19.json": "本地核验证据，网站附件访问范围尚未审核。"
+        "../factcheck/valuation-2026-11-27.json": "本地核验证据，网站附件访问范围尚未审核。"
       },
       "layout": "standard",
-      "content_sha256": "b2fa46cc097d6d5cb09bfec24df2e40aba6fe5e2578374066303632ee4520767"
+      "content_sha256": "a0f92e87f2d711a30bebd319d2e83710f9a7a6920acedf7a43f6909db1b7b76b"
     },
     {
       "report_id": "softbank-group-main",
