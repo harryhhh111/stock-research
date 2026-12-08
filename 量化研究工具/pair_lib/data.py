@@ -11,6 +11,7 @@ carry 事件流：
 - stock_borrow_events  ：借券费按日历日精确计提（相邻交易日间隔含周末），rate=短腿年化借券费
 """
 import importlib.util
+from contextlib import nullcontext
 import json
 import csv
 import datetime as dt
@@ -49,9 +50,10 @@ def crypto_funding_events(tok):
 
 
 def load_stock_bars(csv_path):
-    """Polygon CSV（日线或 1h，列须含 t_ms/close）→ (t_ms, close)。"""
+    """Parse Polygon CSV from a path or an open text stream."""
     t, c = [], []
-    with open(csv_path) as f:
+    source = nullcontext(csv_path) if hasattr(csv_path, 'read') else open(csv_path)
+    with source as f:
         for row in csv.DictReader(f):
             if not row.get('t_ms'):
                 continue

@@ -4,7 +4,7 @@
 
 ## 数据与口径（三类信息标注）
 
-- **行情来源**：Polygon.io 免费 API（日线，原始 CSV 存 `CRWV/factcheck/data/2026-10-21-{nbis,crwv,qqq}-1d.csv`，脚本 `sync_stock_daily.py` 可重复拉取）。【自己复算】
+- **行情来源**：Polygon.io 免费 API 日线，三份原始 CSV 和实际覆盖日期见[固定快照清单](factcheck/data/backtests/nbis-crwv/2026-10-21/manifest.json)。【自己复算】
 - **回测口径**：日线收盘、等名义多空（每腿单位名义）、对数收益线性累计（非复利）、日度回等名义；佣金 2bp/边；借券费按日历日间隔计提于短腿（0/3/5/10% 年化四档）。【自己复算】
 - **免费档含 1h aggregates**（2026-10-21 实测 status=OK），初版按约定用日线；要升粒度改同步脚本 INTERVAL 即可。
 
@@ -173,10 +173,10 @@
 
 ```
 cd CRWV/factcheck
-python3 nbis_crwv_pair.py --snapshot 2026-10-21  # 需 NumPy；输出以运行日期命名
+python3 nbis_crwv_pair.py --snapshot 2026-10-21
 ```
 
-固定快照已随仓库保存；同步脚本用于下载新行情，不用于替代历史输入。
+复算使用随仓库保存的三份 CSV，需 NumPy，可离线运行。试跑结果覆盖写入 `factcheck/cache/backtests/nbis-crwv/result.json`，本次原始结果见[归档 JSON](factcheck/results/backtests/nbis-crwv/2026-10-21.json)。滚动行情通过 `sync_stock_daily.py` 更新，省略 `--snapshot` 时使用最近一次完整日线批次。
 
 回测基于共享库 `量化研究工具/pair_lib/`（用 HYPE/BTC 一年归档数据回归验证，10 项指标 Δ0.0000pp）。
 

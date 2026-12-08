@@ -1,0 +1,28 @@
+{
+  "provider": "Polygon.io",
+  "frequency": "1d",
+  "adjusted": true,
+  "requested_from": "2025-10-21",
+  "requested_to": null,
+  "snapshot_id": "2026-10-21",
+  "files": {
+    "NBIS": {
+      "rows": 250,
+      "first_utc_date": "2025-10-21",
+      "last_utc_date": "2026-10-19",
+      "sha256": "fb78a18425ae62ef145db184a12253558cdb73db9fcaa22b231fd0a8c8f722d5"
+    },
+    "CRWV": {
+      "rows": 250,
+      "first_utc_date": "2025-10-21",
+      "last_utc_date": "2026-10-19",
+      "sha256": "125b5c461ff6fd62a777d24f39a372016d993e4d5a0373d411db7daa0471455d"
+    },
+    "QQQ": {
+      "rows": 250,
+      "first_utc_date": "2025-10-21",
+      "last_utc_date": "2026-10-19",
+      "sha256": "e1d11b81b53abbba806fd86271baed88d8f6f7bd1310ed2365316150af9018c8"
+    }
+  }
+}

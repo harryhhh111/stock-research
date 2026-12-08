@@ -1,40 +1,30 @@
 """NBIS/CRWV 常驻 pair 回测（pair_lib 的首个股票用例）。
 
-数据：data/{日期}-{nbis|crwv|qqq}-1d.csv（sync_stock_daily.py 产出；Polygon 免费档，原始保留）
+数据：默认使用 Polygon 滚动日线缓存，--snapshot 读取固定复算输入。
 口径：日线收盘、等名义多空、对数收益线性累计（非复利）、日度回等名义
 成本：佣金 fee_side=2bp/边；借券费 4 档场景（0/3/5/10% 年化，按日历日间隔计提于短腿）
 基准：QQQ（IR/beta/corr，日频）
-输出：{运行日}-nbis-crwv-pair-结果.json
+输出：cache/backtests/nbis-crwv/result.json
 """
 import argparse
 import datetime as dt
+from io import StringIO
 import json
 import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
+from stock_price_batches import MARKET_CACHE, SNAPSHOTS, TICKERS, TRIAL_RESULT, read_daily_batch
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parents[1] / '量化研究工具'))
 import pair_lib as pl
 from pair_lib import ANN_STOCK, curve_stats, metrics, relative_metrics
 
-DATA = BASE / 'data'
 FEE_SIDE = 2e-4                      # 美股佣金 2bp/边（近似，不含冲击）
 BORROW_SCENARIOS = (0.0, 0.03, 0.05, 0.10)
 DIRECTIONS = [('NBIS', 'CRWV'), ('CRWV', 'NBIS')]
-
-
-def newest(sym):
-    fs = sorted(DATA.glob(f'*-{sym}-1d.csv'))
-    if not fs:
-        sys.exit(f'缺少 *-{sym}-1d.csv：先运行 sync_stock_daily.py（需 Polygon 免费 key，见脚本头说明）')
-    return fs[-1]
-
-
-def load(sym, snapshot):
-    path = DATA / f"{snapshot}-{sym.lower()}-1d.csv" if snapshot else newest(sym)
-    return pl.load_stock_bars(path)
 
 
 def day_reduce(r, dk):
@@ -61,9 +51,15 @@ def main():
     parser.add_argument("--snapshot", type=dt.date.fromisoformat, help="固定 CSV 快照日期（YYYY-MM-DD）")
     args = parser.parse_args()
     run_date = dt.date.today().isoformat()
-    t_a, c_a = load('nbis', args.snapshot)
-    t_b, c_b = load('crwv', args.snapshot)
-    t_q, c_q = load('qqq', args.snapshot)
+    directory = SNAPSHOTS / args.snapshot.isoformat() if args.snapshot else MARKET_CACHE / '1d'
+    try:
+        batch, raw = read_daily_batch(directory)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        hint = '' if args.snapshot else '。请运行 sync_stock_daily.py，或用 --snapshot 2026-10-21 复算历史'
+        parser.exit(1, f'行情读取失败：{exc}{hint}\n')
+    (t_a, c_a), (t_b, c_b), (t_q, c_q) = (
+        pl.load_stock_bars(StringIO(raw[ticker].decode('utf-8'))) for ticker in TICKERS
+    )
     t, pa, pb = pl.align_pair(t_a, c_a, t_b, c_b)
     r_a = np.r_[0.0, np.log(pa[1:] / pa[:-1])]
     r_b = np.r_[0.0, np.log(pb[1:] / pb[:-1])]
@@ -81,6 +77,8 @@ def main():
                   granularity='1d', fee_side=FEE_SIDE, ann_factor='sqrt(252)',
                   n_days=int(len(labels)),
                   months=labels, directions={})
+    result['input'] = batch
+    result['data_window'] = {'from': d0.date().isoformat(), 'through': d1.date().isoformat()}
     for (long, short) in DIRECTIONS:
         r_long, r_short = (r_a, r_b) if long == 'NBIS' else (r_b, r_a)
         dir_res = {}
@@ -172,9 +170,16 @@ def main():
         print('  滚动182自然日: min=%+.1f%% 中位=%+.1f%% max=%+.1f%% (n=%d)' % (
             roll['min'], roll['median'], roll['max'], roll['n']))
 
-    out = BASE / f'{run_date}-nbis-crwv-pair-结果.json'
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
-    print('已写出', out.name)
+    TRIAL_RESULT.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode='w', encoding='utf-8', dir=TRIAL_RESULT.parent, delete=False) as file:
+        temp = Path(file.name)
+        try:
+            file.write(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+            file.flush()
+            temp.replace(TRIAL_RESULT)
+        finally:
+            temp.unlink(missing_ok=True)
+    print('已写出', TRIAL_RESULT)
 
 
 if __name__ == '__main__':

@@ -19,6 +19,8 @@ venv/
 
 # Generated report QA only. Keep check scripts and summaries outside this directory.
 **/factcheck/visual/
+# Rolling downloads, temporary processing and trial results belong here.
+**/factcheck/cache/
 
 # This is an independently versioned reference repository.
 # Keep it available in the workspace, but do not stage it as a nested Git repo.
@@ -50,17 +52,6 @@ venv/
 
 # Large derived curves can be regenerated; retain compact results and ledgers.
 /HYPE/factcheck/*-pair净值曲线.json
-
-# Rolling Polygon downloads stay local; keep the three fixed inputs for the published pair run.
-/CRWV/factcheck/data/*-nbis-1d.csv
-/CRWV/factcheck/data/*-crwv-1d.csv
-/CRWV/factcheck/data/*-qqq-1d.csv
-/CRWV/factcheck/data/*-nbis-1h.csv
-/CRWV/factcheck/data/*-crwv-1h.csv
-/CRWV/factcheck/data/*-qqq-1h.csv
-!/CRWV/factcheck/data/2026-10-21-nbis-1d.csv
-!/CRWV/factcheck/data/2026-10-21-crwv-1d.csv
-!/CRWV/factcheck/data/2026-10-21-qqq-1d.csv
 
 # Independent AI Berkshire reference checkouts; not part of this repository.
 /AI_BERKSHIRE/repo/
