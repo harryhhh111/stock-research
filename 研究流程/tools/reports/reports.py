@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+from string import Template
 import subprocess
 import sys
 import tempfile
@@ -33,10 +34,41 @@ LEGACY_PATHS = {
 EXCLUDED_PARTS = {'.git', '.venv', 'venv', '__pycache__', 'node_modules', 'factcheck', 'assets', 'skills', '参考库'}
 EXCLUDED_ROOTS = {'研究流程', 'docs', '.github'}
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
-COMPANY_MODULE_CARD_ORDER = (
-    'industry-position.html', 'business-model.html', 'revenue-profit.html',
-    'cash-capital.html', 'governance.html', 'valuation.html',
-)
+COMPANY_TEMPLATES = Path(__file__).resolve().parent / 'templates'
+COMPANY_MODULES = {
+    'industry-position.html': ('行业与竞争', '公司站在哪个环节，行业景气怎样，跟谁可比？', (
+        ('market-position', '行业地位、生态位与市场份额'),
+        ('industry', '行业景气与公司暴露'),
+        ('competition', '同行基准与限制'),
+    )),
+    'business-model.html': ('业务模式与客户', '公司做什么，谁付钱，怎样赚钱？', (
+        ('business', '谁付钱，为什么付'),
+        ('customers', '客户、订单与回款'),
+        ('moat', '竞争优势的证据'),
+    )),
+    'revenue-profit.html': ('营收与盈利质量', '增长从哪来，利润质量如何？', (
+        ('revenue', '最新实绩、增长来源与指引'),
+        ('financials', '历史营收与利润底表'),
+        ('profit-bridge', '利润变化与异常解释'),
+    )),
+    'cash-capital.html': ('现金、融资与资本配置', '投入花到哪里，现金能否覆盖？', (
+        ('cash-capital', '现金来源、用途和余额'),
+        ('financing', '融资、偿债与股本变化'),
+        ('cash-base', '现金底表与期间对照'),
+    )),
+    'governance.html': ('主体沿革与治理', '谁控制、承担风险、分享回报？', (
+        ('transaction-bridge', '主体及重大交易沿革'),
+        ('governance', '控制、激励与监督'),
+    )),
+    'valuation.html': ('估值与反证', '现价要求哪项业务在哪几年兑现？', (
+        ('valuation', '价格、净债务与资本工具'),
+        ('scenarios', '估值情景与敏感性'),
+        ('risks', '主要风险'),
+        ('tracking', '跟踪指标'),
+        ('gaps', '待验证问题与交付边界'),
+    )),
+}
+COMPANY_MODULE_CARD_ORDER = tuple(COMPANY_MODULES)
 SCHEMA_VALIDATOR = Draft202012Validator(json.loads(SCHEMA.read_text()), format_checker=FormatChecker())
 Draft202012Validator.check_schema(SCHEMA_VALIDATOR.schema)
 
@@ -170,6 +202,68 @@ def resolve_ref(root, entry, url):
             raise ReportError(f'链接使用符号链接：{url}')
         cursor = cursor.parent
     return rel, unquote(u.fragment), 'local'
+
+
+class DecisionHeadings(HTMLParser):
+    """Read peer headings and identify the one tied to the decision anchor."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.headings = []
+        self.decision_index = None
+        self.section_depth = 0
+        self.heading = None
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        anchor = dict(attrs).get('id') == 'investment-decision'
+        if tag == 'section' and (anchor or self.section_depth):
+            self.section_depth += 1
+        if tag == 'h2':
+            self.heading = []
+            if anchor or (self.section_depth and self.decision_index is None):
+                self.decision_index = len(self.headings)
+
+    def handle_data(self, data):
+        if self.heading is not None:
+            self.heading.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'h2' and self.heading is not None:
+            self.headings.append(' '.join(''.join(self.heading).split()))
+            self.heading = None
+        if tag == 'section' and self.section_depth:
+            self.section_depth -= 1
+
+
+def check_company_delivery(root, index, report_id):
+    """Check the decision structure of a selected modular company report."""
+    main = next((r for r in index['reports'] if r['report_id'] == report_id
+                 and r['report_type'] == 'company_research' and r['status'] != 'archived'), None)
+    if not main:
+        return [f'{report_id}: 请选择有效且未归档的公司首页 ID']
+
+    entry = main['entry_path']
+    valuation = f"{main['project_dir']}/reports/valuation.html"
+    if not any(r['entry_path'] == valuation and r['entity_id'] == main['entity_id']
+               and r['report_type'] == 'topic' and r['status'] != 'archived' for r in index['reports']):
+        return [f'{report_id}: 未登记同主体的估值与反证模块：{valuation}']
+
+    errors = []
+    decision = DecisionHeadings(repo_path(root, valuation).read_text(encoding='utf-8'))
+    position = decision.decision_index
+    if position is None or position >= len(decision.headings) or decision.headings[position] != '投资决策':
+        errors.append(f'{valuation}: #investment-decision 须对应二级标题「投资决策」')
+    if position is not None and position < len(decision.headings) - 1:
+        errors.append(f'{valuation}: 投资决策须为最后一个二级标题；估值核验放在其前或首页')
+
+    page = Page(repo_path(root, entry).read_text(encoding='utf-8'))
+    links = (resolve_ref(root, entry, url) for kind, url in page.refs
+             if kind == 'link' and unquote(urlsplit(url).fragment) == 'investment-decision')
+    if not any(link == (valuation, 'investment-decision', 'local') for link in links):
+        errors.append(f'{entry}: 首页须直接链接 {valuation}#investment-decision')
+    return errors
 
 
 def validate(root, index, discover=True):
@@ -341,6 +435,74 @@ def conventional_path(project, kind, slug=None, day=None):
     return f'{project}/reports/{slug}.html'
 
 
+def report_scaffold(index, report):
+    """Render one self-contained draft, with links limited to registered pages."""
+    name = PurePosixPath(report['entry_path']).name
+    title = escape(report['title'])
+    entity = report['entity_id']
+    main = report['report_type'] == 'company_research'
+    module = (report['report_type'] == 'topic' and isinstance(entity, str) and entity.startswith('company:')
+              and name in COMPANY_MODULES)
+    if not (main or module):
+        return ('<!doctype html>\n<html lang="zh-CN"><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<title>{title}</title><h1>{title}</h1>'
+                '<p data-report-scaffold>草稿：尚未开展内容核验，不作为完整研究交付。</p></html>\n')
+
+    tags = '<div class="tags"><span>研究草稿</span>'
+    for field, label in [('document_updated_at', '文档更新'),
+                         ('financial_as_of', '财报期末'), ('market_as_of', '行情截止')]:
+        if report[field]:
+            tags += f'<span>{label} {escape(str(report[field]))}</span>'
+    slots = {'title': title, 'tags': tags + '</div>',
+             'styles': (COMPANY_TEMPLATES / 'company.css').read_text(encoding='utf-8').rstrip()}
+    entries = [r for r in index['reports'] if r['entity_id'] == entity and r['status'] != 'archived']
+    directory = str(PurePosixPath(report['entry_path']).parent)
+
+    if main:
+        prefix = f"{report['project_dir']}/reports/"
+        ready = {r['entry_path'].removeprefix(prefix) for r in entries
+                 if r['status'] == 'ready' and r['report_type'] == 'topic'
+                 and r['entry_path'].startswith(prefix)}
+        industry_ready = COMPANY_MODULE_CARD_ORDER[0] in ready
+        cards = []
+        for slug, (label, question, _) in COMPANY_MODULES.items():
+            content = f'<strong>{label}</strong><span class="question">{question}</span>'
+            if industry_ready and slug in ready:
+                cards.append(f'    <a class="card" href="{slug}">{content}<span>阅读本模块</span></a>')
+            else:
+                status = '待接入首页' if slug in ready else '待研究'
+                cards.append(f'    <div class="card">{content}<span>{status}</span></div>')
+        slots['cards'] = '\n'.join(cards)
+        template = 'company-home.html'
+    else:
+        _, question, sections = COMPANY_MODULES[name]
+        homepage = next((r for r in entries if r['report_type'] == 'company_research'), None)
+        home_link = ''
+        if homepage:
+            href = quote(os.path.relpath(homepage['entry_path'], directory).replace(os.sep, '/'))
+            home_link = f'<p class="hero-links"><a href="{href}">返回公司研究首页</a></p>'
+        opening = {
+            'industry-position.html': '先说明公司在产业链中的位置。',
+            'business-model.html': '先用具体场景说明公司现在主要做什么。',
+        }.get(name, '先填写本模块的判断。')
+        body = '\n'.join(f'  <section id="{anchor}">\n    <h2>{heading}</h2>\n'
+                         '    <!-- 在此填正文与可核对的证据。 -->\n  </section>'
+                         for anchor, heading in sections)
+        decision = ''
+        if name == 'valuation.html':
+            decision = ('  <section id="investment-decision">\n'
+                        '    <h2>投资决策</h2>\n'
+                        '    <p><strong>现在怎么做？</strong> 待研究。</p>\n'
+                        '    <p><strong>为什么是现在？</strong> 待填写经营证据与价格基准。</p>\n'
+                        '    <p><strong>什么会改变决定？</strong> 待填写可验证的复评条件。</p>\n'
+                        '  </section>')
+        slots.update(question=question, opening=opening, sections=body, home_link=home_link, decision=decision)
+        template = 'company-module.html'
+
+    return Template((COMPANY_TEMPLATES / template).read_text(encoding='utf-8')).substitute(slots)
+
+
 def add_report(root, index, r, create=False):
     if any(x['report_id'] == r['report_id'] for x in index['reports']):
         raise ReportError('report_id已存在，请更新原报告元数据而非重复登记')
@@ -350,11 +512,10 @@ def add_report(root, index, r, create=False):
     new = deepcopy(index)
     new['reports'].append(r)
     if create:
+        content = report_scaffold(index, r)
         p.parent.mkdir(parents=True, exist_ok=True)
         with p.open('x', encoding='utf-8') as f:
-            f.write('<!doctype html>\n<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-                    f'<title>{escape(r["title"])}</title><h1>{escape(r["title"])}</h1>'
-                    '<p data-report-scaffold>草稿：尚未开展内容核验，不作为完整研究交付。</p></html>\n')
+            f.write(content)
     try:
         save(root, new)
     except Exception:
@@ -457,6 +618,7 @@ def main(argv=None):
     p.add_argument('--root',type=Path,default=DEFAULT_ROOT)
     sub=p.add_subparsers(dest='command',required=True)
     check=sub.add_parser('check');check.add_argument('--base-ref',default='HEAD')
+    check.add_argument('--full-company', metavar='ID', help='附加检查指定模块化公司报告的投资决策结构')
     sub.add_parser('list')
     for command in ('create','register'):
         q=sub.add_parser(command)
@@ -478,6 +640,8 @@ def main(argv=None):
         if args.command=='check':
             errors,warnings=validate(root,index)
             if args.base_ref:errors+=check_git_base(root,index,args.base_ref)
+            if args.full_company and not errors:
+                errors += check_company_delivery(root, index, args.full_company)
             print(json.dumps({'reports':len(index['reports']) if isinstance(index,dict) and isinstance(index.get('reports'),list) else 0,'errors':errors,'warnings':warnings},ensure_ascii=False,indent=2))
             return 1 if errors else 0
         if args.command=='list':

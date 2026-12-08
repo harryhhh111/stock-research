@@ -125,14 +125,28 @@ def compare(errors, location, actual, expected, tolerance):
         errors.append(f'{location}：报告 {actual}，预期 {expected}，差额 {difference}（舍入限 {tolerance}）')
 
 
-def check_periods(tables, spec, periods, errors):
+def check_periods(tables, spec, periods, exceptions, errors):
     rows = tables.find(spec['table'])
     headers = [period_key(cell) for cell in rows[0][1:]]
     data = spec['values']
     labels = spec['rows']
     results = {}
     for period in periods:
+        if period in exceptions and period not in data:
+            if headers.count(period) > 1:
+                errors.append(f'{period}：期间重复')
+            elif period in headers:
+                column = headers.index(period) + 1
+                for label in labels.values():
+                    try:
+                        displayed_amount(rows, label, 0, column)
+                    except ValueError:
+                        continue
+                    errors.append(f'{period} {label}：底表已有金额，请核对期间例外说明')
+            continue
         before = len(errors)
+        if period in exceptions:
+            errors.append(f'{period}：已有现金流来源金额，请核对期间例外说明')
         if headers.count(period) != 1:
             errors.append(f'{period}：CFO/现金 CapEx/FCF 缺列或期间重复')
             continue
@@ -214,16 +228,29 @@ def audit(html, inputs):
                    for index in range(latest_quarter - 3, latest_quarter + 1)]
     else:
         interim = [f'{interim_year}H{i}' for i in range(1, int(half) + 1)]
+    exceptions = inputs.get('period_exceptions', {})
+    if not isinstance(exceptions, dict):
+        raise ValueError('期间例外须为以期间为键的对象')
+    for period, detail in exceptions.items():
+        if period not in annual + interim:
+            raise ValueError(f'{period}：例外期间不在预期范围内')
+        if not isinstance(detail, dict) or detail.get('kind') not in ('undisclosed', 'incomparable', 'not_applicable'):
+            raise ValueError(f'{period}：期间例外类型无效')
+        if not all(isinstance(detail.get(field), str) and detail[field].strip()
+                   for field in ('source', 'reason', 'impact')):
+            raise ValueError(f'{period}：期间例外须注明来源、原因及影响')
     tables = Tables(html)
     errors, results = [], {}
     for key, periods in (('annual', annual), ('interim', interim)):
+        if key not in inputs and all(period in exceptions for period in periods):
+            continue
         spec = inputs[key]
         if spec['capex_basis'] != 'cash_paid':
             errors.append(f'{key}：CapEx 必须来自实际现金付款，不得使用资产新增或未付款承诺')
         if not spec['source'].strip():
             errors.append(f'{key}：缺少披露来源定位')
         try:
-            results.update(check_periods(tables, spec, periods, errors))
+            results.update(check_periods(tables, spec, periods, exceptions, errors))
         except ValueError as exc:
             errors.append(f'{key}：{exc}')
     bridge = inputs['bridge']
@@ -234,7 +261,7 @@ def audit(html, inputs):
     except ValueError as exc:
         totals = {}
         errors.append(f'{bridge["period"]} 现金桥：{exc}')
-    return {'expected_periods': annual + interim, 'verified_periods': list(results),
+    return {'expected_periods': annual + interim, 'verified_periods': list(results), 'period_exceptions': exceptions,
             'bridge_period': bridge['period'], 'bridge_totals': totals, 'errors': errors}
 
 

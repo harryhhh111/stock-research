@@ -87,7 +87,7 @@ def period_key(header):
     return re.sub(r'\s+', '', header.upper()).removeprefix('FY')
 
 
-def inspect_table(table, expected):
+def inspect_table(table, expected, exceptions):
     if not table.rows:
         return [], ['表格没有数据行']
     headers = [period_key(cell) for cell in table.rows[0][1:]]
@@ -104,13 +104,14 @@ def inspect_table(table, expected):
         return [], errors + ['须有一行与期间列逐项对应的集团营收金额']
     group_values = group_rows[0][1:]
     actual = [period for period, cell in zip(headers, group_values) if AMOUNT.match(cell)]
-    missing = [period for period in expected if period not in actual]
+    missing = [period for period in expected if period not in actual and period not in exceptions]
     if missing:
         errors.append(f'缺少集团营收金额或期间：{", ".join(missing)}')
     return actual, errors
 
 
-def check_html(html, section_id, annual, interim):
+def check_html(html, section_id, annual, interim, exceptions=None):
+    exceptions = exceptions or {}
     reader = RevenueTables(section_id)
     reader.feed(html)
     reader.close()
@@ -119,12 +120,18 @@ def check_html(html, section_id, annual, interim):
         errors.append('年度营收表须位于单季/半年营收表之前')
     for table_id, expected in zip(TABLE_IDS, (annual, interim)):
         matches = [table for table in reader.tables if table.id == table_id]
+        if not matches and all(period in exceptions for period in expected):
+            actual[table_id] = []
+            continue
         if len(matches) != 1:
             actual[table_id] = []
             errors.append(f'{table_id}：须有且仅有一张营收底表；预期期间 {", ".join(expected)}')
             continue
-        actual[table_id], issues = inspect_table(matches[0], expected)
+        actual[table_id], issues = inspect_table(matches[0], expected, exceptions)
         errors.extend(f'{table_id}：{issue}' for issue in issues)
+    reported = set(actual[TABLE_IDS[0]]) | set(actual[TABLE_IDS[1]])
+    for period in sorted(reported.intersection(exceptions)):
+        errors.append(f'{period}：底表已有集团营收金额，请核对期间例外说明')
     return actual, errors
 
 
@@ -135,6 +142,7 @@ def main():
     parser.add_argument('--latest-period', required=True, help='最新已披露单季或半年，如 2026Q3 或 2026H1')
     parser.add_argument('--annual-count', type=int, default=3)
     parser.add_argument('--section-id', default='revenue')
+    parser.add_argument('--period-exceptions', type=Path, help='逐期缺口及证据 JSON')
     args = parser.parse_args()
     match = re.fullmatch(r'(\d{4})(?:Q([1-4])|H([1-2]))', period_key(args.latest_period))
     if not match or args.annual_count < 3:
@@ -151,14 +159,28 @@ def main():
         interim = [f'{year}H{i}' for i in range(1, int(half) + 1)]
     try:
         raw = args.html.read_bytes()
-        actual, errors = check_html(raw.decode('utf-8'), args.section_id, annual, interim)
-    except (OSError, UnicodeError) as exc:
-        parser.exit(1, f'无法读取报告：{exc}\n')
+        exceptions = {}
+        if args.period_exceptions is not None:
+            exceptions = json.loads(args.period_exceptions.read_text(encoding='utf-8'))
+            if not isinstance(exceptions, dict):
+                raise ValueError('期间例外须为以期间为键的对象')
+            for period, detail in exceptions.items():
+                if period not in annual + interim:
+                    raise ValueError(f'{period}：例外期间不在预期范围内')
+                if not isinstance(detail, dict) or detail.get('kind') not in ('undisclosed', 'incomparable', 'not_applicable'):
+                    raise ValueError(f'{period}：期间例外类型无效')
+                if not all(isinstance(detail.get(field), str) and detail[field].strip()
+                           for field in ('source', 'reason', 'impact')):
+                    raise ValueError(f'{period}：期间例外须注明来源、原因及影响')
+        actual, errors = check_html(raw.decode('utf-8'), args.section_id, annual, interim, exceptions)
+    except (OSError, UnicodeError, ValueError) as exc:
+        parser.exit(1, f'营收核验输入错误：{exc}\n')
     print(json.dumps({
         'report': str(args.html),
         'sha256': hashlib.sha256(raw).hexdigest(),
         'expected': dict(zip(TABLE_IDS, (annual, interim))),
         'actual': actual,
+        'period_exceptions': exceptions,
         'errors': errors,
     }, ensure_ascii=False, indent=2))
     return int(bool(errors))

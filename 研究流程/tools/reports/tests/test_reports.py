@@ -29,6 +29,39 @@ class ReportTests(unittest.TestCase):
  def errors(self):return m.validate(self.root,self.index)[0]
  def test_valid_registered_report(self):
   self.registered();self.assertEqual(self.errors(),[])
+ def test_create_company_uses_shared_template_for_home_and_six_modules(self):
+  main=self.record()
+  main['title']='测试 <公司>'
+  m.add_report(self.root,self.index,main,create=True)
+  home=(self.root/main['entry_path']).read_text()
+  self.assertIn('测试 &lt;公司&gt;',home)
+  self.assertIn('class="hero"',home)
+  self.assertIn('data-report-scaffold',home)
+  self.assertEqual(home.count('<div class="card">'),6)
+  self.assertEqual(m.Page(home).refs,[])
+  for slug in m.COMPANY_MODULE_CARD_ORDER:
+   with self.subTest(slug=slug):
+    r=self.record(path=f'TEST/reports/{slug}',rid=f'test-{Path(slug).stem}',kind='topic')
+    m.add_report(self.root,m.load(self.root/m.INDEX),r,create=True)
+    body=(self.root/r['entry_path']).read_text()
+    self.assertIn('data-report-scaffold',body)
+    self.assertIn('href="main.html"',body)
+    self.assertEqual(home.split('<style>')[1].split('</style>')[0],
+                     body.split('<style>')[1].split('</style>')[0])
+  decision=m.DecisionHeadings((self.root/'TEST/reports/valuation.html').read_text())
+  self.assertEqual(decision.headings[-1],'投资决策')
+  self.assertEqual(decision.decision_index,len(decision.headings)-1)
+  self.assertEqual(m.validate(self.root,m.load(self.root/m.INDEX))[0],[])
+ def test_create_company_home_links_only_delivered_standard_modules(self):
+  industry=self.registered(path='TEST/reports/industry-position.html',rid='test-industry',kind='topic')
+  self.ready(industry)
+  self.registered(path='TEST/reports/business-model.html',rid='test-business',kind='topic')
+  main=self.record()
+  m.add_report(self.root,self.index,main,create=True)
+  home=(self.root/main['entry_path']).read_text()
+  self.assertEqual(m.Page(home).card_links,['industry-position.html'])
+  self.assertNotIn('href="business-model.html"',home)
+  self.assertEqual(m.validate(self.root,m.load(self.root/m.INDEX))[0],[])
  def test_company_cards_support_industry_first_progressive_delivery(self):
   main=self.registered()
   names=['industry-position','business-model','revenue-profit','cash-capital','governance','valuation','notes']
@@ -46,6 +79,23 @@ class ReportTests(unittest.TestCase):
     self.assertTrue(any('公司首页卡片须以行业开始' in error for error in self.errors()))
  def test_unregistered_html_outside_reports_is_detected(self):
   self.file('TEST/forgotten.html');self.assertTrue(any('未登记' in x for x in self.errors()))
+ def test_company_delivery_decision_heading_order_and_link(self):
+  main=self.registered()
+  valuation=self.registered(path='TEST/reports/valuation.html',rid='test-valuation',kind='topic')
+  self.file(main['entry_path'],'<a href="valuation.html#investment-decision">投资决策</a>')
+  self.file(valuation['entry_path'],
+            '<h2 id="investment-decision">研究判断</h2><h2>估值核验</h2>')
+  errors=m.check_company_delivery(self.root,self.index,main['report_id'])
+  self.assertEqual(len(errors),2)
+  self.assertIn('须对应二级标题',errors[0])
+  self.assertIn('最后一个二级标题',errors[1])
+  for decision in ('<h2 id="investment-decision">投资决策</h2>',
+                   '<section id="investment-decision"><h2><span>投资</span>决策</h2></section>'):
+   with self.subTest(decision=decision):
+    self.file(valuation['entry_path'],'<h2>估值核验</h2>'+decision)
+    self.assertEqual(m.check_company_delivery(self.root,self.index,main['report_id']),[])
+  self.file(main['entry_path'],'<a href="valuation.html">估值</a>')
+  self.assertIn('首页须直接链接',m.check_company_delivery(self.root,self.index,main['report_id'])[0])
  def test_raw_templates_and_ignored_checkouts_excluded(self):
   for p in ['TEST/factcheck/data/source.html','TEST/reports/assets/template.html','TEST/skills/pkg/assets/report.html',
             '参考库/test/report.html','AI_BERKSHIRE/repo/report.html']:
