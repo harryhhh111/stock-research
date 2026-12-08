@@ -1,0 +1,1205 @@
+{
+  "dram": {
+    "asp_direction_count": 40,
+    "asp_numeric_count": 40,
+    "bits_covered": 40,
+    "target_count": 38,
+    "historical_onsets": [
+      "2019Q1",
+      "2020Q4",
+      "2022Q1"
+    ],
+    "main": {
+      "n": 21,
+      "positives": 7,
+      "evaluable_onsets": [
+        "2022Q1"
+      ],
+      "methods": {
+        "persistence": {
+          "quarter_hits": 6,
+          "quarter_false_alarms": 4,
+          "quarter_misses": 1,
+          "early_event_hits": [],
+          "early_event_misses": [
+            "2022Q1"
+          ],
+          "false_alarm_quarters": [
+            "2021Q1",
+            "2023Q3",
+            "2023Q4",
+            "2025Q3"
+          ]
+        },
+        "momentum_inventory": {
+          "quarter_hits": 4,
+          "quarter_false_alarms": 2,
+          "quarter_misses": 3,
+          "early_event_hits": [],
+          "early_event_misses": [
+            "2022Q1"
+          ],
+          "false_alarm_quarters": [
+            "2024Q4",
+            "2025Q2"
+          ]
+        },
+        "logistic": {
+          "quarter_hits": 3,
+          "quarter_false_alarms": 3,
+          "quarter_misses": 4,
+          "early_event_hits": [],
+          "early_event_misses": [
+            "2022Q1"
+          ],
+          "false_alarm_quarters": [
+            "2023Q3",
+            "2023Q4",
+            "2025Q3"
+          ]
+        }
+      },
+      "predictions": [
+        {
+          "quarter": "2021Q1",
+          "published": "2021-01-07",
+          "train_n": 13,
+          "training_labels_latest": "2021-01-07",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.289762
+        },
+        {
+          "quarter": "2021Q3",
+          "published": "2021-06-30",
+          "train_n": 15,
+          "training_labels_latest": "2021-06-30",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.056247
+        },
+        {
+          "quarter": "2021Q4",
+          "published": "2021-09-28",
+          "train_n": 15,
+          "training_labels_latest": "2021-06-30",
+          "target": 1,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.195853
+        },
+        {
+          "quarter": "2022Q1",
+          "published": "2021-12-20",
+          "train_n": 16,
+          "training_labels_latest": "2021-12-20",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": false,
+          "logistic_score": 0.483465
+        },
+        {
+          "quarter": "2022Q2",
+          "published": "2022-03-29",
+          "train_n": 17,
+          "training_labels_latest": "2022-03-29",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.519526
+        },
+        {
+          "quarter": "2022Q3",
+          "published": "2022-06-30",
+          "train_n": 18,
+          "training_labels_latest": "2022-06-30",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.225564
+        },
+        {
+          "quarter": "2022Q4",
+          "published": "2022-09-29",
+          "train_n": 19,
+          "training_labels_latest": "2022-09-29",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.942947
+        },
+        {
+          "quarter": "2023Q1",
+          "published": "2022-12-21",
+          "train_n": 20,
+          "training_labels_latest": "2022-12-21",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.995721
+        },
+        {
+          "quarter": "2023Q2",
+          "published": "2023-03-28",
+          "train_n": 21,
+          "training_labels_latest": "2023-03-28",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.056175
+        },
+        {
+          "quarter": "2023Q3",
+          "published": "2023-06-28",
+          "train_n": 22,
+          "training_labels_latest": "2023-06-28",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.520135
+        },
+        {
+          "quarter": "2023Q4",
+          "published": "2023-09-27",
+          "train_n": 23,
+          "training_labels_latest": "2023-09-27",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.568962
+        },
+        {
+          "quarter": "2024Q1",
+          "published": "2023-12-20",
+          "train_n": 24,
+          "training_labels_latest": "2023-12-20",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.200749
+        },
+        {
+          "quarter": "2024Q2",
+          "published": "2024-03-20",
+          "train_n": 25,
+          "training_labels_latest": "2024-03-20",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.040557
+        },
+        {
+          "quarter": "2024Q3",
+          "published": "2024-06-26",
+          "train_n": 26,
+          "training_labels_latest": "2024-06-26",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.110055
+        },
+        {
+          "quarter": "2024Q4",
+          "published": "2024-09-25",
+          "train_n": 27,
+          "training_labels_latest": "2024-09-25",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": true,
+          "logistic": false,
+          "logistic_score": 0.265227
+        },
+        {
+          "quarter": "2025Q1",
+          "published": "2024-12-18",
+          "train_n": 28,
+          "training_labels_latest": "2024-12-18",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.395802
+        },
+        {
+          "quarter": "2025Q2",
+          "published": "2025-03-20",
+          "train_n": 29,
+          "training_labels_latest": "2025-03-20",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": true,
+          "logistic": false,
+          "logistic_score": 0.343944
+        },
+        {
+          "quarter": "2025Q3",
+          "published": "2025-06-25",
+          "train_n": 30,
+          "training_labels_latest": "2025-06-25",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.512139
+        },
+        {
+          "quarter": "2025Q4",
+          "published": "2025-09-23",
+          "train_n": 31,
+          "training_labels_latest": "2025-09-23",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.042954
+        },
+        {
+          "quarter": "2026Q1",
+          "published": "2025-12-17",
+          "train_n": 32,
+          "training_labels_latest": "2025-12-17",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.037543
+        },
+        {
+          "quarter": "2026Q2",
+          "published": "2026-03-18",
+          "train_n": 33,
+          "training_labels_latest": "2026-03-18",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 2.9e-05
+        },
+        {
+          "quarter": "2026Q3",
+          "published": "2026-06-24",
+          "train_n": 34,
+          "training_labels_latest": "2026-06-24",
+          "target": null,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": null
+        },
+        {
+          "quarter": "2026Q4",
+          "published": "2026-09-30",
+          "train_n": 35,
+          "training_labels_latest": "2026-09-30",
+          "target": null,
+          "persistence": false,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": null
+        }
+      ]
+    },
+    "sensitivity": {
+      "2021Q1_exclude_write_downs": {
+        "n": 18,
+        "positives": 6,
+        "evaluable_onsets": [
+          "2022Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 5,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 1,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2021Q1",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 2,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2024Q4",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 0,
+            "quarter_misses": 3,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": []
+          }
+        }
+      },
+      "2020Q1_mid": {
+        "n": 22,
+        "positives": 7,
+        "evaluable_onsets": [
+          "2022Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 6,
+            "quarter_false_alarms": 5,
+            "quarter_misses": 1,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2020Q4",
+              "2021Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 3,
+            "quarter_misses": 3,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2020Q4",
+              "2024Q4",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 3,
+            "quarter_misses": 4,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          }
+        }
+      },
+      "2022Q1_mid": {
+        "n": 18,
+        "positives": 6,
+        "evaluable_onsets": [],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 6,
+            "quarter_false_alarms": 3,
+            "quarter_misses": 0,
+            "early_event_hits": [],
+            "early_event_misses": [],
+            "false_alarm_quarters": [
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 2,
+            "early_event_hits": [],
+            "early_event_misses": [],
+            "false_alarm_quarters": [
+              "2024Q4",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 3,
+            "quarter_misses": 3,
+            "early_event_hits": [],
+            "early_event_misses": [],
+            "false_alarm_quarters": [
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          }
+        }
+      },
+      "2021Q1_low": {
+        "n": 21,
+        "positives": 7,
+        "evaluable_onsets": [
+          "2022Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 6,
+            "quarter_false_alarms": 4,
+            "quarter_misses": 1,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2021Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 3,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2024Q4",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 3,
+            "quarter_misses": 4,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          }
+        }
+      },
+      "2021Q1_high": {
+        "n": 21,
+        "positives": 7,
+        "evaluable_onsets": [
+          "2022Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 6,
+            "quarter_false_alarms": 4,
+            "quarter_misses": 1,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2021Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 3,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2024Q4",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 3,
+            "quarter_misses": 4,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q1"
+            ],
+            "false_alarm_quarters": [
+              "2023Q3",
+              "2023Q4",
+              "2025Q3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nand": {
+    "asp_direction_count": 38,
+    "asp_numeric_count": 37,
+    "bits_covered": 40,
+    "target_count": 37,
+    "historical_onsets": [
+      "2018Q1",
+      "2018Q4",
+      "2020Q4",
+      "2022Q3",
+      "2025Q1"
+    ],
+    "main": {
+      "n": 18,
+      "positives": 7,
+      "evaluable_onsets": [
+        "2022Q3",
+        "2025Q1"
+      ],
+      "methods": {
+        "persistence": {
+          "quarter_hits": 5,
+          "quarter_false_alarms": 5,
+          "quarter_misses": 2,
+          "early_event_hits": [],
+          "early_event_misses": [
+            "2022Q3",
+            "2025Q1"
+          ],
+          "false_alarm_quarters": [
+            "2022Q1",
+            "2023Q3",
+            "2023Q4",
+            "2025Q2",
+            "2025Q3"
+          ]
+        },
+        "momentum_inventory": {
+          "quarter_hits": 3,
+          "quarter_false_alarms": 2,
+          "quarter_misses": 4,
+          "early_event_hits": [
+            "2025Q1"
+          ],
+          "early_event_misses": [
+            "2022Q3"
+          ],
+          "false_alarm_quarters": [
+            "2022Q1",
+            "2025Q2"
+          ]
+        },
+        "logistic": {
+          "quarter_hits": 4,
+          "quarter_false_alarms": 6,
+          "quarter_misses": 3,
+          "early_event_hits": [
+            "2025Q1"
+          ],
+          "early_event_misses": [
+            "2022Q3"
+          ],
+          "false_alarm_quarters": [
+            "2021Q3",
+            "2021Q4",
+            "2022Q1",
+            "2023Q3",
+            "2023Q4",
+            "2025Q2"
+          ]
+        }
+      },
+      "predictions": [
+        {
+          "quarter": "2021Q3",
+          "published": "2021-06-30",
+          "train_n": 13,
+          "training_labels_latest": "2021-06-30",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.521871
+        },
+        {
+          "quarter": "2021Q4",
+          "published": "2021-09-28",
+          "train_n": 13,
+          "training_labels_latest": "2021-06-30",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.56792
+        },
+        {
+          "quarter": "2022Q1",
+          "published": "2021-12-20",
+          "train_n": 14,
+          "training_labels_latest": "2021-12-20",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.638705
+        },
+        {
+          "quarter": "2022Q2",
+          "published": "2022-03-29",
+          "train_n": 15,
+          "training_labels_latest": "2022-03-29",
+          "target": 1,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.489828
+        },
+        {
+          "quarter": "2022Q3",
+          "published": "2022-06-30",
+          "train_n": 16,
+          "training_labels_latest": "2022-06-30",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.401821
+        },
+        {
+          "quarter": "2022Q4",
+          "published": "2022-09-29",
+          "train_n": 17,
+          "training_labels_latest": "2022-09-29",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.767887
+        },
+        {
+          "quarter": "2023Q1",
+          "published": "2022-12-21",
+          "train_n": 18,
+          "training_labels_latest": "2022-12-21",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.942691
+        },
+        {
+          "quarter": "2023Q2",
+          "published": "2023-03-28",
+          "train_n": 19,
+          "training_labels_latest": "2023-03-28",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.032576
+        },
+        {
+          "quarter": "2023Q3",
+          "published": "2023-06-28",
+          "train_n": 20,
+          "training_labels_latest": "2023-06-28",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.53652
+        },
+        {
+          "quarter": "2023Q4",
+          "published": "2023-09-27",
+          "train_n": 21,
+          "training_labels_latest": "2023-09-27",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.605794
+        },
+        {
+          "quarter": "2024Q1",
+          "published": "2023-12-20",
+          "train_n": 22,
+          "training_labels_latest": "2023-12-20",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.233813
+        },
+        {
+          "quarter": "2024Q4",
+          "published": "2024-09-25",
+          "train_n": 24,
+          "training_labels_latest": "2024-06-26",
+          "target": 1,
+          "persistence": false,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.599671
+        },
+        {
+          "quarter": "2025Q1",
+          "published": "2024-12-18",
+          "train_n": 24,
+          "training_labels_latest": "2024-06-26",
+          "target": 1,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": 0.570827
+        },
+        {
+          "quarter": "2025Q2",
+          "published": "2025-03-20",
+          "train_n": 25,
+          "training_labels_latest": "2025-03-20",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": 0.684245
+        },
+        {
+          "quarter": "2025Q3",
+          "published": "2025-06-25",
+          "train_n": 26,
+          "training_labels_latest": "2025-06-25",
+          "target": 0,
+          "persistence": true,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.362999
+        },
+        {
+          "quarter": "2025Q4",
+          "published": "2025-09-23",
+          "train_n": 27,
+          "training_labels_latest": "2025-09-23",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.354265
+        },
+        {
+          "quarter": "2026Q1",
+          "published": "2025-12-17",
+          "train_n": 28,
+          "training_labels_latest": "2025-12-17",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.490005
+        },
+        {
+          "quarter": "2026Q2",
+          "published": "2026-03-18",
+          "train_n": 29,
+          "training_labels_latest": "2026-03-18",
+          "target": 0,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": false,
+          "logistic_score": 0.097803
+        },
+        {
+          "quarter": "2026Q3",
+          "published": "2026-06-24",
+          "train_n": 30,
+          "training_labels_latest": "2026-06-24",
+          "target": null,
+          "persistence": false,
+          "momentum_inventory": false,
+          "logistic": true,
+          "logistic_score": null
+        },
+        {
+          "quarter": "2026Q4",
+          "published": "2026-09-30",
+          "train_n": 31,
+          "training_labels_latest": "2026-09-30",
+          "target": null,
+          "persistence": false,
+          "momentum_inventory": true,
+          "logistic": true,
+          "logistic_score": null
+        }
+      ]
+    },
+    "sensitivity": {
+      "2021Q1_exclude_write_downs": {
+        "n": 15,
+        "positives": 6,
+        "evaluable_onsets": [
+          "2022Q3",
+          "2025Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 3,
+            "quarter_misses": 2,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q3",
+              "2025Q1"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2025Q2",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 3,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 5,
+            "quarter_misses": 3,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2021Q3",
+              "2021Q4",
+              "2022Q1",
+              "2025Q2",
+              "2026Q1"
+            ]
+          }
+        }
+      },
+      "2020Q1_mid": {
+        "n": 18,
+        "positives": 7,
+        "evaluable_onsets": [
+          "2022Q3",
+          "2025Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 5,
+            "quarter_false_alarms": 5,
+            "quarter_misses": 2,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q3",
+              "2025Q1"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 4,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 6,
+            "quarter_misses": 3,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2021Q3",
+              "2021Q4",
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2"
+            ]
+          }
+        }
+      },
+      "2022Q1_mid": {
+        "n": 16,
+        "positives": 7,
+        "evaluable_onsets": [
+          "2022Q3",
+          "2025Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 5,
+            "quarter_false_alarms": 5,
+            "quarter_misses": 2,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q3",
+              "2025Q1"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 4,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 4,
+            "quarter_misses": 3,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2"
+            ]
+          }
+        }
+      },
+      "2021Q1_low": {
+        "n": 18,
+        "positives": 7,
+        "evaluable_onsets": [
+          "2022Q3",
+          "2025Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 5,
+            "quarter_false_alarms": 5,
+            "quarter_misses": 2,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q3",
+              "2025Q1"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 4,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 4,
+            "quarter_false_alarms": 6,
+            "quarter_misses": 3,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2021Q3",
+              "2021Q4",
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2"
+            ]
+          }
+        }
+      },
+      "2021Q1_high": {
+        "n": 18,
+        "positives": 7,
+        "evaluable_onsets": [
+          "2022Q3",
+          "2025Q1"
+        ],
+        "methods": {
+          "persistence": {
+            "quarter_hits": 5,
+            "quarter_false_alarms": 5,
+            "quarter_misses": 2,
+            "early_event_hits": [],
+            "early_event_misses": [
+              "2022Q3",
+              "2025Q1"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2",
+              "2025Q3"
+            ]
+          },
+          "momentum_inventory": {
+            "quarter_hits": 3,
+            "quarter_false_alarms": 2,
+            "quarter_misses": 4,
+            "early_event_hits": [
+              "2025Q1"
+            ],
+            "early_event_misses": [
+              "2022Q3"
+            ],
+            "false_alarm_quarters": [
+              "2022Q1",
+              "2025Q2"
+            ]
+          },
+          "logistic": {
+            "quarter_hits": 5,
+            "quarter_false_alarms": 7,
+            "quarter_misses": 2,
+            "early_event_hits": [
+              "2022Q3",
+              "2025Q1"
+            ],
+            "early_event_misses": [],
+            "false_alarm_quarters": [
+              "2021Q3",
+              "2021Q4",
+              "2022Q1",
+              "2023Q3",
+              "2023Q4",
+              "2025Q2",
+              "2026Q1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "source_cutoff": "2026-09-30",
+  "inventory_days_count": 40,
+  "inventory_days_by_quarter": {
+    "2017Q1": 86.70986819871578,
+    "2017Q2": 88.8671875,
+    "2017Q3": 93.30808251606358,
+    "2017Q4": 93.02990746860543,
+    "2018Q1": 93.54597513089006,
+    "2018Q2": 93.68776371308017,
+    "2018Q3": 96.99463240078073,
+    "2018Q4": 96.3399209486166,
+    "2019Q1": 103.0717101273499,
+    "2019Q2": 126.59138337260183,
+    "2019Q3": 142.87922297297297,
+    "2019Q4": 131.23640287769786,
+    "2020Q1": 121.16874007411329,
+    "2020Q2": 134.18666472980826,
+    "2020Q3": 131.39904761904762,
+    "2020Q4": 135.30290872617852,
+    "2021Q1": 125.42085707208324,
+    "2021Q2": 99.04458251580553,
+    "2021Q3": 98.28677839851024,
+    "2021Q4": 94.12929848693261,
+    "2022Q1": 102.8110140708394,
+    "2022Q2": 113.03041362530415,
+    "2022Q3": 108.75754286954636,
+    "2022Q4": 139.0912708281522,
+    "2023Q1": 214.12938596491227,
+    "2023Q2": 153.13410900183712,
+    "2023Q3": 168.48382352941178,
+    "2023Q4": 170.1771653543307,
+    "2024Q1": 159.2452215921025,
+    "2024Q2": 160.31917808219177,
+    "2024Q3": 154.94125326370758,
+    "2024Q4": 157.811390384999,
+    "2025Q1": 149.20537213206492,
+    "2025Q2": 158.32927308447938,
+    "2025Q3": 139.28827895736234,
+    "2025Q4": 124.13847628174413,
+    "2026Q1": 125.64282141070535,
+    "2026Q2": 122.76429156429157,
+    "2026Q3": 119.67921875,
+    "2026Q4": 129.21345029239768
+  }
+}

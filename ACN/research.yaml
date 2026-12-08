@@ -11,6 +11,7 @@ securities:
   mic: XNYS
   symbol: ACN
 primary_document: ACN.md
+research_scope: "历史笔记截至 2026-08-14，旧入口停更。现行研究覆盖六个模块，见 HTML 索引的 ACN 首页，HTML 未接入旧 Markdown 章节提取。"
 documents: []
 related_entities: []
 sections:

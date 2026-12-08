@@ -1,0 +1,23 @@
+{
+ "checked_at":"2026-11-24",
+ "as_of":"2026-09-30",
+ "holding_source":"https://group.softbank/en/ir/stock/sotp",
+ "holding_unit":"JPY trillion",
+ "holding_values_adjusted":{"Arm":38.16,"SVF2（含OpenAI）":20.07,"其他持股等":5.07,"SVF1":3.45,"SoftBank Corp.":3.42,"拉美基金":0.96,"T-Mobile":0.0},
+ "holding_total_adjusted":71.14,
+ "holding_total_unadjusted_rounded":77.7,
+ "arm_unadjusted":42.06,
+ "sbg_adjusted_net_debt":11.30,
+ "sbg_nav":59.84,
+ "balance_source":"https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf",
+ "balance_location":"PDF27–28 pages, printed25–26",
+ "balance_unit":"JPY million",
+ "balance_total":69387194,
+ "balance_categories":{"愿景基金投资（含OpenAI）":26537958,"现金及现金等价物":7432165,"其他投资证券":5333002,"固定资产":4503906,"商誉":7594860,"无形资产":2516947,"使用权资产":1057999,"贸易及其他应收款":3385439},
+ "remaining_balance_items":{"流动衍生资产":109292,"其他流动金融资产":2127904,"存货":283727,"其他流动资产":832223,"取得合同成本":434589,"权益法投资":920966,"非流动衍生资产":239224,"其他非流动金融资产":4058156,"递延税资产":311152,"其他非流动资产":1707685},
+ "openai_balance_JPY_million_rounded":15671500,
+ "openai_fair_value_USD_billion":99.6,
+ "openai_cumulative_cost_USD_billion_as_of_september":54.6,
+ "intel_balance_JPY_million_rounded":1645100,
+ "limits":"持股价值采用SBG经济权益及融资调整；合并总资产含受控主体全部资产，另有第三方权益及债务，二者不得相加。9月末快照不含10月OpenAI追加100亿美元及随后市场变化。"
+}

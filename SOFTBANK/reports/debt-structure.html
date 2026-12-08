@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>软银集团｜Arm并表与债务结构</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#192b31;font:17px/1.8 system-ui,-apple-system,sans-serif}main{max-width:1020px;margin:auto;padding:36px 24px 64px}header{border-bottom:2px solid #26675d;padding-bottom:20px}h1{font-size:clamp(30px,5vw,49px);line-height:1.25}h2{font-size:25px;margin-top:34px}a{color:#176154;text-underline-offset:3px}a:focus-visible{outline:3px solid #ba681e;outline-offset:4px}.meta,small{color:#52656b;font-size:14px}.lead{font-size:21px}.card,figure{display:block;background:white;border:1px solid #becdc5;padding:20px;border-radius:10px;margin:20px 0}.card{text-decoration:none}.card strong{display:block;font-size:23px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;background:white}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #d4ded9}th{background:#e4ede8}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bar{display:block;height:16px;background:#2f7465;margin:5px 0 14px}.note{border-left:4px solid #a97228;padding-left:16px}footer{margin-top:30px;border-top:1px solid #bdcec5;padding-top:15px}@media(max-width:480px){main{padding:20px 16px}body{font-size:16px}}@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}.scroll{overflow:visible}table{min-width:0;font-size:9pt}tr,figure,.card{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>软银债券承压，再融资压力上升，母公司资金缺口待核实</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#192b31;font:17px/1.8 system-ui,-apple-system,sans-serif}main{overflow-wrap:anywhere;max-width:1020px;margin:auto;padding:36px 24px 64px}header{border-bottom:2px solid #26675d;padding-bottom:20px}h1{font-size:clamp(30px,5vw,49px);line-height:1.25}h2{font-size:25px;margin-top:34px}a{color:#176154;text-underline-offset:3px}a:focus-visible{outline:3px solid #ba681e;outline-offset:4px}.meta,small{color:#52656b;font-size:14px}.lead{font-size:21px}.card,figure{display:block;background:white;border:1px solid #becdc5;padding:20px;border-radius:10px;margin:20px 0}.card{text-decoration:none}.card strong{display:block;font-size:23px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;background:white}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #d4ded9}th{background:#e4ede8}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bar{display:block;height:16px;background:#2f7465;margin:5px 0 14px}.note{border-left:4px solid #a97228;padding-left:16px}footer{margin-top:30px;border-top:1px solid #bdcec5;padding-top:15px}@media(max-width:480px){main{padding:20px 16px}body{font-size:16px}}@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}.scroll{overflow:visible}table{min-width:0;font-size:9pt}tr,figure,.card{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
 #default-risk-triggers .risk-chart{padding:clamp(14px,3vw,26px);margin:22px 0}
 #default-risk-triggers .risk-chart h3{margin:0;font-size:clamp(20px,3vw,25px);line-height:1.35}
 #default-risk-triggers .risk-chart figcaption{font-size:.88em;color:#41575d;margin-top:12px;line-height:1.55}
@@ -29,7 +29,9 @@
 #default-risk-triggers #risk-dashboard-title{font-size:clamp(32px,5vw,52px);margin:6px 0 4px;line-height:1.16;letter-spacing:-.035em}
 #default-risk-triggers .risk-headline{font-size:clamp(18px,3vw,26px);font-weight:650;line-height:1.4;margin:8px 0}
 #default-risk-triggers .risk-hero-grid,#default-risk-triggers .risk-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#default-risk-triggers .risk-hero-grid{margin-top:22px}
+#default-risk-triggers .risk-hero-grid{margin-top:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#default-risk-triggers .risk-bond-table th:first-child{min-width:8em}
+#default-risk-triggers .risk-bond-table p{margin:8px 0}
 #default-risk-triggers .risk-hero-metric{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid #4b686a;border-radius:9px;text-decoration:none;color:#f7faf9;background:#1e3b42;line-height:1.42}
 #default-risk-triggers .risk-hero-metric:hover{border-color:#b9d6d0}
 #default-risk-triggers .risk-metric-label{font-weight:650;font-size:.91em}
@@ -59,19 +61,38 @@
 #default-risk-triggers .risk-stress-result[data-state=shortfall]{background:#f8e9d9;color:#694623}
 #default-risk-triggers #risk-result-limit{font-size:.81em;margin-top:5px}
 @media(max-width:680px){#default-risk-triggers .risk-watch-grid,#default-risk-triggers .risk-chart-grid,#default-risk-triggers .risk-stress:not([hidden]){grid-template-columns:1fr}#default-risk-triggers .risk-hero-grid{gap:8px}#default-risk-triggers .risk-hero-metric{padding:10px}}
-@media(max-width:365px){#default-risk-triggers .risk-hero-grid{grid-template-columns:1fr}}
+@media(max-width:680px){#default-risk-triggers .risk-hero-grid{grid-template-columns:1fr}}
 @media print{#default-risk-triggers .risk-dashboard-head,#default-risk-triggers .risk-signal{break-inside:avoid}#default-risk-triggers input{display:none!important}}
-</style></head><body><main><header><p class="meta">更新 2026-11-26 · 债务快照 2026-09-30 · CDS 观察 2026-11-25<br>SoftBank Group Corp. · XTKS:9984 · 并表、债务结构及信用风险专题</p><h1>Arm 为什么并表？软银的钱向谁借？</h1><p class="lead">控制权决定并表，借款人、担保与抵押条款决定偿还责任。两者必须分开看。</p><a href="main.html">返回研究首页</a></header><section id="default-risk-triggers" aria-labelledby="risk-dashboard-title">
+
+#default-risk-triggers .credit-history{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+#default-risk-triggers .credit-history .risk-chart{min-width:0;margin:0}
+#default-risk-triggers .credit-curve{display:block;width:100%;height:auto}
+#default-risk-triggers .credit-curve text{font-size:23px;fill:#41575d}
+#default-risk-triggers .credit-grid{fill:none;stroke:#dae6e0;vector-effect:non-scaling-stroke}
+#default-risk-triggers .credit-line{fill:none;stroke:currentColor;stroke-width:1.9;vector-effect:non-scaling-stroke}
+#default-risk-triggers .credit-gap{stroke-dasharray:3 3}
+#default-risk-triggers .credit-teal{color:#166757;fill:currentColor}
+#default-risk-triggers .credit-amber{color:#985720;fill:currentColor}
+#default-risk-triggers .credit-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8em;line-height:1.4}
+#default-risk-triggers .credit-key::before{content:"";display:inline-block;width:14px;border-top:2px solid;margin:0 5px 3px 0}
+#default-risk-triggers .credit-dot::before{width:6px;height:6px;background:currentColor;border:0;border-radius:50%;margin-bottom:2px}
+#default-risk-triggers .risk-chart-grid{grid-template-columns:1fr}
+@media(max-width:760px){#default-risk-triggers .credit-history{grid-template-columns:1fr}}
+</style></head><body><main><header><p class="meta">更新 2026-12-07 · 债务快照 2026-09-30 · 现券观察 2026-12-04<br>SoftBank Group Corp. · XTKS:9984 · 并表、债务结构及信用风险专题</p><h1>软银债券承压，再融资压力上升，母公司资金缺口待核实</h1><a href="main.html">返回研究首页</a></header><section id="default-risk-triggers" aria-labelledby="risk-dashboard-title">
 <div class="risk-dashboard-head">
   <p class="risk-kicker">软银集团母公司 · XTKS:9984</p>
   <h2 id="risk-dashboard-title">债务风险看板</h2>
-  <p class="risk-headline">市场警报升温，实际资金缺口待确认</p>
-  <p class="risk-dates">市场报价 2026-11-25 · 财务快照 2026-09-30 · 已计入 10 月 1 日 OpenAI 付款</p>
+  <p class="risk-dates">现券观察至 2026-12-04 · CDS 观察至 2026-12-05 · 财务快照 2026-09-30</p>
   <div class="risk-hero-grid">
     <a class="risk-hero-metric" href="#risk-market-chart">
       <span class="risk-metric-label"><span class="risk-dot risk-dot-amber"></span>市场担忧上升</span>
-      <span class="risk-hero-value">501 <small>基点</small></span>
-      <span class="risk-hero-sub">五年期违约保障报价 · 较 11 月 6 日高 35 基点</span>
+      <span class="risk-hero-value">约 585 <small>基点</small></span>
+      <span class="risk-hero-sub">12 月 5 日五年期 CDS · 12 月 7 日报道</span>
+    </a>
+    <a class="risk-hero-metric" href="#risk-usd-history">
+      <span class="risk-metric-label"><span class="risk-dot risk-dot-amber"></span>美元现券承压</span>
+      <span class="risk-hero-value">11.05<small>%</small></span>
+      <span class="risk-hero-sub">2034 年美元优先债 · 12 月 4 日二级收益率</span>
     </a>
     <a class="risk-hero-metric" href="#risk-cash-chart">
       <span class="risk-metric-label"><span class="risk-dot"></span>当前偿付能力待核实</span>
@@ -80,12 +101,280 @@
     </a>
   </div>
 </div>
+<!-- credit-history:start -->
+<div class="credit-history">
+<figure class="risk-chart" id="risk-market-chart">
+<h3>过去一年 · 五年期 CDS</h3>
+<p class="risk-note">基点 · 大致从 290 升至 585</p>
+<svg class="credit-curve" viewBox="0 0 700 264" role="img" aria-label="五年期 CDS，2025年12月约290基点，2026年11月公司图末端约490，12月5日报道约585。">
+<path class="credit-grid" d="M56 222.0H678"/><text text-anchor="end" x="48" y="227.0">200</text>
+<path class="credit-grid" d="M56 171.0H678"/><text text-anchor="end" x="48" y="176.0">300</text>
+<path class="credit-grid" d="M56 120.0H678"/><text text-anchor="end" x="48" y="125.0">400</text>
+<path class="credit-grid" d="M56 69.0H678"/><text text-anchor="end" x="48" y="74.0">500</text>
+<path class="credit-grid" d="M56 18.0H678"/><text text-anchor="end" x="48" y="23.0">600</text>
+<path class="credit-grid" d="M56.0 18V222"/><text text-anchor="middle" x="56.0" y="250">2025.12</text>
+<path class="credit-grid" d="M199.1 18V222"/><text text-anchor="middle" x="199.1" y="250">2026.03</text>
+<path class="credit-grid" d="M355.9 18V222"/><text text-anchor="middle" x="355.9" y="250">06</text>
+<path class="credit-grid" d="M512.7 18V222"/><text text-anchor="middle" x="512.7" y="250">09</text>
+<path class="credit-grid" d="M678.0 18V222"/><text text-anchor="middle" x="678.0" y="250">12</text>
+<path class="credit-line credit-teal" d="M56.00 176.10L67.93 173.55"/>
+<path class="credit-line credit-teal" d="M67.93 173.55L79.86 173.55"/>
+<path class="credit-line credit-teal" d="M79.86 173.55L91.79 178.65"/>
+<path class="credit-line credit-teal" d="M91.79 178.65L103.72 178.65"/>
+<path class="credit-line credit-teal" d="M103.72 178.65L115.64 178.65"/>
+<path class="credit-line credit-teal" d="M115.64 178.65L127.57 173.55"/>
+<path class="credit-line credit-teal" d="M127.57 173.55L139.50 171.00"/>
+<path class="credit-line credit-teal" d="M139.50 171.00L151.43 168.45"/>
+<path class="credit-line credit-teal" d="M151.43 168.45L163.36 163.35"/>
+<path class="credit-line credit-teal" d="M163.36 163.35L175.29 153.15"/>
+<path class="credit-line credit-teal" d="M175.29 153.15L187.22 160.80"/>
+<path class="credit-line credit-teal" d="M187.22 160.80L199.15 155.70"/>
+<path class="credit-line credit-teal" d="M199.15 155.70L211.07 140.40"/>
+<path class="credit-line credit-teal" d="M211.07 140.40L223.00 142.95"/>
+<path class="credit-line credit-teal" d="M223.00 142.95L234.93 140.40"/>
+<path class="credit-line credit-teal" d="M234.93 140.40L246.86 132.75"/>
+<path class="credit-line credit-teal" d="M246.86 132.75L258.79 142.95"/>
+<path class="credit-line credit-teal" d="M258.79 142.95L270.72 153.15"/>
+<path class="credit-line credit-teal" d="M270.72 153.15L282.65 145.50"/>
+<path class="credit-line credit-teal" d="M282.65 145.50L294.58 142.95"/>
+<path class="credit-line credit-teal" d="M294.58 142.95L306.50 140.40"/>
+<path class="credit-line credit-teal" d="M306.50 140.40L318.43 148.05"/>
+<path class="credit-line credit-teal" d="M318.43 148.05L330.36 145.50"/>
+<path class="credit-line credit-teal" d="M330.36 145.50L342.29 148.05"/>
+<path class="credit-line credit-teal" d="M342.29 148.05L354.22 153.15"/>
+<path class="credit-line credit-teal" d="M354.22 153.15L366.15 163.35"/>
+<path class="credit-line credit-teal" d="M366.15 163.35L378.08 178.65"/>
+<path class="credit-line credit-teal" d="M378.08 178.65L390.01 181.20"/>
+<path class="credit-line credit-teal" d="M390.01 181.20L401.93 173.55"/>
+<path class="credit-line credit-teal" d="M401.93 173.55L413.86 171.00"/>
+<path class="credit-line credit-teal" d="M413.86 171.00L425.79 176.10"/>
+<path class="credit-line credit-teal" d="M425.79 176.10L437.72 160.80"/>
+<path class="credit-line credit-teal" d="M437.72 160.80L449.65 145.50"/>
+<path class="credit-line credit-teal" d="M449.65 145.50L461.58 145.50"/>
+<path class="credit-line credit-teal" d="M461.58 145.50L473.51 142.95"/>
+<path class="credit-line credit-teal" d="M473.51 142.95L485.44 145.50"/>
+<path class="credit-line credit-teal" d="M485.44 145.50L497.36 155.70"/>
+<path class="credit-line credit-teal" d="M497.36 155.70L509.29 150.60"/>
+<path class="credit-line credit-teal" d="M509.29 150.60L521.22 145.50"/>
+<path class="credit-line credit-teal" d="M521.22 145.50L533.15 135.30"/>
+<path class="credit-line credit-teal" d="M533.15 135.30L545.08 132.75"/>
+<path class="credit-line credit-teal" d="M545.08 132.75L557.01 125.10"/>
+<path class="credit-line credit-teal" d="M557.01 125.10L568.94 122.55"/>
+<path class="credit-line credit-teal" d="M568.94 122.55L580.87 122.55"/>
+<path class="credit-line credit-teal" d="M580.87 122.55L592.79 104.70"/>
+<path class="credit-line credit-teal" d="M592.79 104.70L604.72 89.40"/>
+<path class="credit-line credit-teal" d="M604.72 89.40L616.65 99.60"/>
+<path class="credit-line credit-teal" d="M616.65 99.60L628.58 79.20"/>
+<path class="credit-line credit-teal" d="M628.58 79.20L630.28 74.10"/>
+<circle class="credit-amber" cx="625.17" cy="86.34" r="4.3"/>
+<circle class="credit-amber" cx="657.55" cy="68.49" r="4.3"/>
+<circle class="credit-amber" cx="659.25" cy="51.35" r="4.3"/>
+<circle class="credit-amber" cx="674.59" cy="25.65" r="4.3"/>
+</svg>
+<div class="credit-legend"><span class="credit-key credit-teal">软银简报曲线估读</span><span class="credit-key credit-amber credit-dot">媒体观测</span></div>
+<figcaption>2025-12-07 至 2026-12-07。软银简报（Capital IQ）截至 11 月 9 日，按周估读并取整至 5 基点，日期和水平为近似。媒体观测独立标点，11 月 6 日 466、11 月 25 日 501、11 月 26 日 534.6、12 月 5 日约 585 基点，取样时点和数据源有差异。<br><a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf#page=40">软银 Finance 37</a> · <a href="https://in.marketscreener.com/news/investors-see-rising-risk-of-softbank-default-as-pressure-grows-on-ai-bets-ce7851d8df80f321">路透</a> · <a href="https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/">日本时报转述彭博</a></figcaption>
+</figure>
+<figure class="risk-chart" id="risk-usd-history">
+<h3>过去一年 · 美元现券价格</h3>
+<p class="risk-note">每 100 美元面值的报价 · 两只优先债</p>
+<svg class="credit-curve" viewBox="0 0 700 264" role="img" aria-label="美元债每100面值价格，2031债从100.28降到约88.9，2034债从上市后约101降到93.41。">
+<path class="credit-grid" d="M56 222.0H678"/><text text-anchor="end" x="48" y="227.0">85</text>
+<path class="credit-grid" d="M56 171.0H678"/><text text-anchor="end" x="48" y="176.0">90</text>
+<path class="credit-grid" d="M56 120.0H678"/><text text-anchor="end" x="48" y="125.0">95</text>
+<path class="credit-grid" d="M56 69.0H678"/><text text-anchor="end" x="48" y="74.0">100</text>
+<path class="credit-grid" d="M56 18.0H678"/><text text-anchor="end" x="48" y="23.0">105</text>
+<path class="credit-grid" d="M56.0 18V222"/><text text-anchor="middle" x="56.0" y="250">2025.12</text>
+<path class="credit-grid" d="M199.1 18V222"/><text text-anchor="middle" x="199.1" y="250">2026.03</text>
+<path class="credit-grid" d="M355.9 18V222"/><text text-anchor="middle" x="355.9" y="250">06</text>
+<path class="credit-grid" d="M512.7 18V222"/><text text-anchor="middle" x="512.7" y="250">09</text>
+<path class="credit-grid" d="M678.0 18V222"/><text text-anchor="middle" x="678.0" y="250">12</text>
+<path class="credit-line credit-teal credit-gap" d="M96.90 66.14L148.02 70.02"/>
+<path class="credit-line credit-teal" d="M148.02 70.02L149.73 70.02"/>
+<path class="credit-line credit-teal credit-gap" d="M149.73 70.02L195.74 75.83"/>
+<path class="credit-line credit-teal credit-gap" d="M195.74 75.83L250.27 105.82"/>
+<path class="credit-line credit-teal credit-gap" d="M250.27 105.82L301.39 104.70"/>
+<path class="credit-line credit-teal credit-gap" d="M301.39 104.70L350.81 78.18"/>
+<path class="credit-line credit-teal credit-gap" d="M350.81 78.18L383.19 73.79"/>
+<path class="credit-line credit-teal" d="M383.19 73.79L384.89 74.10"/>
+<path class="credit-line credit-teal" d="M384.89 74.10L386.60 74.10"/>
+<path class="credit-line credit-teal" d="M386.60 74.10L391.71 74.00"/>
+<path class="credit-line credit-teal" d="M391.71 74.00L393.41 77.87"/>
+<path class="credit-line credit-teal" d="M393.41 77.87L395.12 75.32"/>
+<path class="credit-line credit-teal" d="M395.12 75.32L396.82 75.02"/>
+<path class="credit-line credit-teal" d="M396.82 75.02L403.64 77.98"/>
+<path class="credit-line credit-teal" d="M403.64 77.98L405.34 78.18"/>
+<path class="credit-line credit-teal" d="M405.34 78.18L407.05 78.59"/>
+<path class="credit-line credit-teal" d="M407.05 78.59L408.75 78.69"/>
+<path class="credit-line credit-teal" d="M408.75 78.69L410.45 78.69"/>
+<path class="credit-line credit-teal" d="M410.45 78.69L415.57 78.49"/>
+<path class="credit-line credit-teal" d="M415.57 78.49L417.27 79.20"/>
+<path class="credit-line credit-teal" d="M417.27 79.20L418.98 79.30"/>
+<path class="credit-line credit-teal" d="M418.98 79.30L420.68 80.42"/>
+<path class="credit-line credit-teal" d="M420.68 80.42L422.38 79.81"/>
+<path class="credit-line credit-teal" d="M422.38 79.81L427.50 81.04"/>
+<path class="credit-line credit-teal" d="M427.50 81.04L429.20 83.99"/>
+<path class="credit-line credit-teal" d="M429.20 83.99L430.90 81.95"/>
+<path class="credit-line credit-teal" d="M430.90 81.95L432.61 83.38"/>
+<path class="credit-line credit-teal" d="M432.61 83.38L434.31 82.97"/>
+<path class="credit-line credit-teal" d="M434.31 82.97L439.42 85.12"/>
+<path class="credit-line credit-teal" d="M439.42 85.12L441.13 85.52"/>
+<path class="credit-line credit-teal" d="M441.13 85.52L442.83 86.85"/>
+<path class="credit-line credit-teal" d="M442.83 86.85L444.54 86.54"/>
+<path class="credit-line credit-teal" d="M444.54 86.54L446.24 95.52"/>
+<path class="credit-line credit-teal" d="M446.24 95.52L451.35 94.50"/>
+<path class="credit-line credit-teal" d="M451.35 94.50L453.06 98.89"/>
+<path class="credit-line credit-teal" d="M453.06 98.89L454.76 98.89"/>
+<path class="credit-line credit-teal" d="M454.76 98.89L456.47 102.97"/>
+<path class="credit-line credit-teal" d="M456.47 102.97L458.17 103.22"/>
+<path class="credit-line credit-teal" d="M458.17 103.22L463.28 97.05"/>
+<path class="credit-line credit-teal" d="M463.28 97.05L464.99 98.27"/>
+<path class="credit-line credit-teal" d="M464.99 98.27L466.69 92.66"/>
+<path class="credit-line credit-teal" d="M466.69 92.66L468.39 98.89"/>
+<path class="credit-line credit-teal" d="M468.39 98.89L470.10 96.44"/>
+<path class="credit-line credit-teal" d="M470.10 96.44L475.21 95.72"/>
+<path class="credit-line credit-teal" d="M475.21 95.72L476.92 95.83"/>
+<path class="credit-line credit-teal" d="M476.92 95.83L478.62 93.99"/>
+<path class="credit-line credit-teal" d="M478.62 93.99L480.32 98.22"/>
+<path class="credit-line credit-teal" d="M480.32 98.22L482.03 95.47"/>
+<path class="credit-line credit-teal" d="M482.03 95.47L487.14 95.47"/>
+<path class="credit-line credit-teal" d="M487.14 95.47L488.84 95.47"/>
+<path class="credit-line credit-teal" d="M488.84 95.47L490.55 95.47"/>
+<path class="credit-line credit-teal" d="M490.55 95.47L492.25 95.47"/>
+<path class="credit-line credit-teal" d="M492.25 95.47L493.96 98.68"/>
+<path class="credit-line credit-teal" d="M493.96 98.68L499.07 98.68"/>
+<path class="credit-line credit-teal" d="M499.07 98.68L500.77 98.68"/>
+<path class="credit-line credit-teal" d="M500.77 98.68L502.48 101.59"/>
+<path class="credit-line credit-teal" d="M502.48 101.59L504.18 110.26"/>
+<path class="credit-line credit-teal" d="M504.18 110.26L505.88 110.26"/>
+<path class="credit-line credit-teal" d="M505.88 110.26L511.00 111.23"/>
+<path class="credit-line credit-teal" d="M511.00 111.23L512.70 111.23"/>
+<path class="credit-line credit-teal" d="M512.70 111.23L514.41 111.23"/>
+<path class="credit-line credit-teal" d="M514.41 111.23L516.11 111.23"/>
+<path class="credit-line credit-teal" d="M516.11 111.23L517.81 112.15"/>
+<path class="credit-line credit-teal" d="M517.81 112.15L522.93 112.71"/>
+<path class="credit-line credit-teal" d="M522.93 112.71L524.63 110.21"/>
+<path class="credit-line credit-teal" d="M524.63 110.21L526.33 110.21"/>
+<path class="credit-line credit-teal" d="M526.33 110.21L528.04 116.43"/>
+<path class="credit-line credit-teal" d="M528.04 116.43L529.74 116.43"/>
+<path class="credit-line credit-teal" d="M529.74 116.43L534.85 121.99"/>
+<path class="credit-line credit-teal" d="M534.85 121.99L536.56 121.99"/>
+<path class="credit-line credit-teal" d="M536.56 121.99L538.26 121.99"/>
+<path class="credit-line credit-teal" d="M538.26 121.99L539.97 121.99"/>
+<path class="credit-line credit-teal" d="M539.97 121.99L541.67 121.99"/>
+<path class="credit-line credit-teal" d="M541.67 121.99L545.08 121.07"/>
+<path class="credit-line credit-teal" d="M545.08 121.07L546.78 124.69"/>
+<path class="credit-line credit-teal" d="M546.78 124.69L548.49 127.65"/>
+<path class="credit-line credit-teal" d="M548.49 127.65L550.19 127.65"/>
+<path class="credit-line credit-teal" d="M550.19 127.65L551.90 127.45"/>
+<path class="credit-line credit-teal" d="M551.90 127.45L553.60 127.34"/>
+<path class="credit-line credit-teal" d="M553.60 127.34L558.71 127.34"/>
+<path class="credit-line credit-teal" d="M558.71 127.34L560.42 127.34"/>
+<path class="credit-line credit-teal" d="M560.42 127.34L562.12 125.10"/>
+<path class="credit-line credit-teal" d="M562.12 125.10L563.82 121.02"/>
+<path class="credit-line credit-teal" d="M563.82 121.02L565.53 122.55"/>
+<path class="credit-line credit-teal" d="M565.53 122.55L570.64 116.33"/>
+<path class="credit-line credit-teal" d="M570.64 116.33L572.35 115.31"/>
+<path class="credit-line credit-teal" d="M572.35 115.31L574.05 115.31"/>
+<path class="credit-line credit-teal" d="M574.05 115.31L577.46 116.74"/>
+<path class="credit-line credit-teal" d="M577.46 116.74L582.57 116.74"/>
+<path class="credit-line credit-teal" d="M582.57 116.74L584.27 116.12"/>
+<path class="credit-line credit-teal" d="M584.27 116.12L585.98 118.16"/>
+<path class="credit-line credit-teal" d="M585.98 118.16L587.68 128.47"/>
+<path class="credit-line credit-teal" d="M587.68 128.47L589.39 130.20"/>
+<path class="credit-line credit-teal" d="M589.39 130.20L594.50 130.51"/>
+<path class="credit-line credit-teal" d="M594.50 130.51L596.20 138.77"/>
+<path class="credit-line credit-teal" d="M596.20 138.77L597.91 144.89"/>
+<path class="credit-line credit-teal" d="M597.91 144.89L599.61 143.92"/>
+<path class="credit-line credit-teal" d="M599.61 143.92L601.32 143.92"/>
+<path class="credit-line credit-teal" d="M601.32 143.92L606.43 147.59"/>
+<path class="credit-line credit-teal" d="M606.43 147.59L608.13 143.87"/>
+<path class="credit-line credit-teal" d="M608.13 143.87L609.84 143.87"/>
+<path class="credit-line credit-teal" d="M609.84 143.87L611.54 143.87"/>
+<path class="credit-line credit-teal" d="M611.54 143.87L613.24 143.87"/>
+<path class="credit-line credit-teal" d="M613.24 143.87L618.36 137.59"/>
+<path class="credit-line credit-teal" d="M618.36 137.59L620.06 137.59"/>
+<path class="credit-line credit-teal" d="M620.06 137.59L621.76 141.17"/>
+<path class="credit-line credit-teal" d="M621.76 141.17L623.47 139.48"/>
+<path class="credit-line credit-teal" d="M623.47 139.48L625.17 139.48"/>
+<path class="credit-line credit-teal" d="M625.17 139.48L630.28 139.48"/>
+<path class="credit-line credit-teal" d="M630.28 139.48L631.99 139.48"/>
+<path class="credit-line credit-teal" d="M631.99 139.48L633.69 154.07"/>
+<path class="credit-line credit-teal" d="M633.69 154.07L635.40 155.55"/>
+<path class="credit-line credit-teal" d="M635.40 155.55L637.10 155.55"/>
+<path class="credit-line credit-teal" d="M637.10 155.55L642.21 155.55"/>
+<path class="credit-line credit-teal" d="M642.21 155.55L643.92 161.77"/>
+<path class="credit-line credit-teal" d="M643.92 161.77L645.62 161.51"/>
+<path class="credit-line credit-teal" d="M645.62 161.51L647.33 159.63"/>
+<path class="credit-line credit-teal" d="M647.33 159.63L649.03 162.18"/>
+<path class="credit-line credit-teal" d="M649.03 162.18L654.14 167.43"/>
+<path class="credit-line credit-teal" d="M654.14 167.43L655.85 165.29"/>
+<path class="credit-line credit-teal" d="M655.85 165.29L657.55 172.28"/>
+<path class="credit-line credit-teal" d="M657.55 172.28L659.25 178.45"/>
+<path class="credit-line credit-teal" d="M659.25 178.45L660.96 178.45"/>
+<path class="credit-line credit-teal" d="M660.96 178.45L666.07 178.45"/>
+<path class="credit-line credit-teal" d="M666.07 178.45L667.78 179.77"/>
+<path class="credit-line credit-teal" d="M667.78 179.77L669.48 179.77"/>
+<path class="credit-line credit-teal" d="M669.48 179.77L671.18 182.27"/>
+<path class="credit-line credit-teal" d="M671.18 182.27L672.89 182.27"/>
+<path class="credit-line credit-amber" d="M562.12 59.31L563.82 56.76"/>
+<path class="credit-line credit-amber" d="M563.82 56.76L565.53 53.90"/>
+<path class="credit-line credit-amber" d="M565.53 53.90L570.64 50.44"/>
+<path class="credit-line credit-amber" d="M570.64 50.44L572.35 44.72"/>
+<path class="credit-line credit-amber" d="M572.35 44.72L574.05 43.40"/>
+<path class="credit-line credit-amber" d="M574.05 43.40L575.75 51.35"/>
+<path class="credit-line credit-amber" d="M575.75 51.35L577.46 56.05"/>
+<path class="credit-line credit-amber" d="M577.46 56.05L582.57 56.05"/>
+<path class="credit-line credit-amber" d="M582.57 56.05L584.27 61.04"/>
+<path class="credit-line credit-amber" d="M584.27 61.04L585.98 65.94"/>
+<path class="credit-line credit-amber" d="M585.98 65.94L587.68 63.59"/>
+<path class="credit-line credit-amber" d="M587.68 63.59L589.39 82.87"/>
+<path class="credit-line credit-amber" d="M589.39 82.87L594.50 82.67"/>
+<path class="credit-line credit-amber" d="M594.50 82.67L596.20 88.48"/>
+<path class="credit-line credit-amber" d="M596.20 88.48L597.91 81.95"/>
+<path class="credit-line credit-amber" d="M597.91 81.95L599.61 92.46"/>
+<path class="credit-line credit-amber" d="M599.61 92.46L601.32 95.32"/>
+<path class="credit-line credit-amber" d="M601.32 95.32L606.43 87.97"/>
+<path class="credit-line credit-amber" d="M606.43 87.97L608.13 68.39"/>
+<path class="credit-line credit-amber" d="M608.13 68.39L609.84 58.29"/>
+<path class="credit-line credit-amber" d="M609.84 58.29L611.54 63.39"/>
+<path class="credit-line credit-amber" d="M611.54 63.39L613.24 82.06"/>
+<path class="credit-line credit-amber" d="M613.24 82.06L614.95 79.92"/>
+<path class="credit-line credit-amber" d="M614.95 79.92L618.36 87.67"/>
+<path class="credit-line credit-amber" d="M618.36 87.67L620.06 81.85"/>
+<path class="credit-line credit-amber" d="M620.06 81.85L621.76 71.75"/>
+<path class="credit-line credit-amber" d="M621.76 71.75L623.47 95.32"/>
+<path class="credit-line credit-amber" d="M623.47 95.32L625.17 118.47"/>
+<path class="credit-line credit-amber" d="M625.17 118.47L630.28 115.00"/>
+<path class="credit-line credit-amber" d="M630.28 115.00L631.99 117.04"/>
+<path class="credit-line credit-amber" d="M631.99 117.04L633.69 102.56"/>
+<path class="credit-line credit-amber" d="M633.69 102.56L635.40 108.27"/>
+<path class="credit-line credit-amber" d="M635.40 108.27L637.10 107.66"/>
+<path class="credit-line credit-amber" d="M637.10 107.66L642.21 113.68"/>
+<path class="credit-line credit-amber" d="M642.21 113.68L643.92 115.10"/>
+<path class="credit-line credit-amber" d="M643.92 115.10L645.62 106.13"/>
+<path class="credit-line credit-amber" d="M645.62 106.13L647.33 102.46"/>
+<path class="credit-line credit-amber" d="M647.33 102.46L649.03 124.28"/>
+<path class="credit-line credit-amber" d="M649.03 124.28L654.14 109.60"/>
+<path class="credit-line credit-amber" d="M654.14 109.60L655.85 123.06"/>
+<path class="credit-line credit-amber" d="M655.85 123.06L657.55 149.27"/>
+<path class="credit-line credit-amber" d="M657.55 149.27L659.25 147.34"/>
+<path class="credit-line credit-amber" d="M659.25 147.34L660.96 125.92"/>
+<path class="credit-line credit-amber" d="M660.96 125.92L666.07 122.86"/>
+<path class="credit-line credit-amber" d="M666.07 122.86L667.78 124.08"/>
+<path class="credit-line credit-amber" d="M667.78 124.08L669.48 133.87"/>
+<path class="credit-line credit-amber" d="M669.48 133.87L671.18 136.22"/>
+</svg>
+<div class="credit-legend"><span class="credit-key credit-teal">2031 年债 · 6.875% · 约 88.9</span><span class="credit-key credit-amber">2034 年债 · 9.75% · 93.41</span></div>
+<figcaption>2031 年债（XS3109834112）最早观测为 2025-12-31，至 2026-12-04；2034 年债（US83408KAC36）自 2026-09-30 上市起，至 12 月 3 日。虚线连接相隔超过 10 天的观测。行情源价格可能含估值，未取得逐笔成交验证。<br><a href="https://atlantisdatasolutions.com/embed/bond/XS3109834112">2031 券价格序列</a> · <a href="https://atlantisdatasolutions.com/embed/bond/83408KAC3">2034 券价格序列</a> · <a href="#risk-bond-market">报价和再融资细节</a></figcaption>
+</figure>
+</div>
+<!-- credit-history:end -->
 <div class="risk-watch-grid" aria-label="关键预警指标">
   <article class="risk-signal risk-signal-known">
    <p class="risk-signal-status">● 期末低于公司目标线</p><h3>净债务占持仓价值多少？</h3>
    <p class="risk-signal-value">15.9<small>%</small></p>
-   <p>9 月末净债务占持仓价值。公司正常市况目标低于 25%。</p>
-   <a href="https://group.softbank/en/ir/stock/sotp">软银期末披露</a> · <a href="https://group.softbank/en/ir/investors/management_policy">财务政策</a>
+   <p>9 月末净债务占持仓价值。公司常态目标低于 25%，异常市况政策上限 35%。</p>
+   <a href="https://group.softbank/en/ir/stock/sotp">软银期末披露</a> · <a href="https://group.softbank/en/ir/investors/management_policy">财务政策</a> · <a href="#leverage-triggers">看 Arm 与 SVF2 同跌情景</a>
   </article>
   <article class="risk-signal">
    <p class="risk-signal-status">○ 补款触发价待披露</p><h3>OpenAI 担保贷款</h3>
@@ -100,18 +389,29 @@
    <a href="#cds-credit-review">看贷款与债务明细</a>
   </article>
 </div>
+<section class="risk-chart risk-bond-table" id="risk-bond-market" aria-labelledby="risk-bond-title">
+<h3 id="risk-bond-title">现券抛压、机构持仓和再融资</h3>
+<p class="risk-note">软银集团母公司现券已承压，持续的机构净卖出仍缺证据。下列数字为独立日期的行情或持仓观察。<a href="#risk-usd-history">查看一年美元现券曲线</a> · <a href="#risk-market-chart">查看一年 CDS 曲线</a>。</p>
+<div class="scroll" role="region" tabindex="0" aria-label="软银现券行情与持仓证据"><table>
+<thead><tr><th scope="col">观察项</th><th scope="col">已核证据</th></tr></thead>
+<tbody>
+<tr><th scope="row">2034 年美元优先债</th><td>票息 9.75%，9 月按面值 100 发行。12 月 3 日两家行情源报 93.4–93.7，较发行价低约 6.3–6.6 点。12 月 4 日同一 ISIN（US83408KAC36）二级收益率报 11.05%，较平价发行收益率高约 130 个基点。该差额含利率变化。<br><a href="https://group.softbank/en/news/press/20260924">软银发行公告</a> · <a href="https://atlantisdatasolutions.com/bond/US83408KAC36">Atlantis</a> · <a href="https://bondterminal.com/issuers/softbank-group-corp">BondTerminal</a> · <a href="https://bondscovery.com/yield-curve/usd-corporate-technology-media-telecom-japan-softbank-group-corp">bondScovery</a></td></tr>
+<tr><th scope="row">2033 年日元零售债</th><td>票息 4.75%，11 月 26 日利差约 229 个基点，为该券 9 月发行以来最宽。<br><a href="https://news.bloomberglaw.com/mergers-and-acquisitions/softbank-groups-1-trillion-retail-bond-shows-more-credit-risk">彭博报道</a></td></tr>
+<tr><th scope="row">机构净卖出</th><td>一只富兰克林基金披露 10 月末持有该 2034 美元债 32 万美元面值。缺少覆盖 11 月下旬的连续机构持仓及客户成交方向和数量，无法确认机构净卖出规模或持续性。<br><a href="https://www.franklintempleton.fr/download/fr-fr/portfolio-holdings/d7c5d667-5a36-4aa7-9ab8-70465f6fef41/18896_holdings-fr-fr.pdf#page=11">基金持仓</a> · <a href="https://www.finra.org/sites/default/files/TRAQS-CA-user-guide.pdf#page=94">FINRA 成交字段</a></td></tr>
+</tbody></table></div>
+<p><strong>何时影响软银筹钱？</strong> 存量固定票息照合同付。二级收益率是同期限新发债的成本参照。若新债缩量、延期或取消，银行续贷缩额或未落实，融资风险就从市场信号转为可核实的融资受阻。若到期前的可用资金还有缺口，才会进一步形成偿付压力。<a href="#risk-trigger-chart">看偿付预警条件</a></p>
+</section>
+<section class="risk-chart" id="combined-funding-view">
+<h3>把债务和投资放在一起看</h3>
+<p><strong>关键是付款能否错开，以及到期前能否筹到钱。</strong> 截至 9 月末，集团有息债务及租赁约 33.72 万亿日元，其中控股层 23.9491 万亿。Arm 质押借款 3.8969 万亿，对软银母公司无追索。控股层剔除这笔仍有 20.0522 万亿，内含不同追索性质的融资。母公司银行及混合贷款、债券及商业票据、明确担保的 OpenAI 相关贷款合计约 16.47 万亿，属于可识别的债务子集，余额不能当作一年内全部到期。<a href="#lenders">看债务结构与原表</a></p>
+<ul>
+<li><strong>已经排出的付款。</strong> 9 月末清单列有 2027 年 1 月 6 日到期的 4.05 亿欧元普通债，需继续核实实际赎回安排。这是债券观察窗口内的明细，不能再叠加到未来一年债券总额上。<a href="https://group.softbank/en/ir/stock/bond">软银债券清单</a></li>
+<li><strong>已交割与待交割分开。</strong> DigitalBridge 约 31 亿美元已于 9 月 30 日完成，OpenAI 这一轮 300 亿美元追加投资也于 10 月 1 日完成，末笔已计入资金情景。ABB 机器人业务原协议约 53.75 亿美元，最新已核公司进展仍有监管及交割条件，中国业务收购被禁止。最终付款额、时间和交割融资需单列，当前不列作已确定的短期付款。<a href="https://group.softbank/en/news/press/20260930">DigitalBridge 完成公告</a> · <a href="https://group.softbank/en/news/press/20261001">OpenAI 付款公告</a> · <a href="https://group.softbank/en/news/press/20251008">ABB 原协议</a> · <a href="https://group.softbank/en/news/press/20261106">ABB 最新已核公告</a></li>
+<li><strong>会把压力传回母公司的条件。</strong> OpenAI 相关 100 亿美元贷款由软银母公司担保，估值下跌可能触发现金抵押或提前还款。Arm 下跌首先压缩抵押融资和资产变现空间。若续贷变难、担保要求补现金，以及待交割投资付款在同一窗口出现，需一起检验。<a href="#risk-trigger-chart">看预警条件</a></li>
+</ul>
+<p class="meta">复核 2026-12-07。债务科目、已付投资和条件事项分别核对。母公司实有现金、逐笔到期和可提额度仍缺，尚不能确认真实缺口。</p>
+</section>
 <div class="risk-chart-grid">
-<figure class="risk-chart" id="risk-market-chart" aria-labelledby="risk-market-title">
-<h3 id="risk-market-title">市场更担心了吗？</h3>
-<p class="risk-note">给软银债务买五年期违约保障，市场报价提高了 <strong>35 个基点</strong>。基点是利率单位，100 个基点等于 1 个百分点。</p>
-<div style="--max:600">
-  <div class="risk-row"><div class="risk-label"><span>11 月 6 日盘中高点</span><strong>466 基点</strong></div><div class="risk-track" aria-hidden="true"><span class="risk-muted" style="--length:466"></span></div></div>
-  <div class="risk-row"><div class="risk-label"><span>11 月 25 日报道报价</span><strong>501 基点</strong></div><div class="risk-track" aria-hidden="true"><span style="--length:501"></span></div></div>
-  <div class="risk-scale" aria-hidden="true"><span>0</span><span>300</span><span>600 基点</span></div>
-</div>
-<figcaption>两次报价均为 2026 年路透引述 Markit。保障报价反映市场担忧，实际违约概率需要另外估计。<br><a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">11 月 6 日报价</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">11 月 25 日报价</a></figcaption>
-</figure>
-
 <figure class="risk-chart" id="risk-cash-chart" aria-labelledby="risk-cash-title">
 <h3 id="risk-cash-title">扣掉两项已知支出，还剩多少？</h3>
 <p class="risk-note">从 2026 年 9 月末头寸起算。棕色段是扣掉的金额，虚线段是仍需确认能否动用的额度。</p>
@@ -157,7 +457,7 @@
 <figcaption>对软银，优先看母公司担保的 OpenAI 相关贷款是否被要求补现金，以及母公司定期贷款下一笔本金何时到期。118.7 亿美元定期贷款最晚在 2028 年 9 月还清，分期日期仍待核对。Arm 这笔贷款对母公司无追索，只有确认另有义务或软银选择出钱支持时，才把相应款项计入母公司情景。<br><a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年报第 32、67–68 页</a></figcaption>
 </figure>
 
-<details class="risk-detail"><summary>展开计算细节与概率表</summary>
+<details class="risk-detail"><summary>展开资金计算与 11 月 25 日 CDS 历史敏感性</summary>
 <p>假设违约后回收 40% 且各年违约强度相同，五年累计市场隐含概率由 32.18% 升至 34.13%，增加 1.95 个百分点。</p>
 <div class="scroll" role="region" tabindex="0" aria-label="CDS 回收率敏感性表"><table><caption>平坦违约强度近似下的风险中性概率</caption><thead><tr><th scope="col">假设回收率</th><th scope="col">466 基点<br>五年累计</th><th scope="col">501 基点<br>五年累计</th><th scope="col">501 基点<br>一年外推</th></tr></thead><tbody>
 <tr><th scope="row">20%</th><td>25.27%</td><td>26.88%</td><td>6.07%</td></tr>
@@ -166,9 +466,23 @@
 </tbody></table></div>
 <p>复算公式为 1 − exp[−(CDS 基点 ÷ 10,000) × 年数 ÷ (1 − 回收率)]。一年值从五年报价外推，假定每年违约强度相同。市场报价含风险溢价，并可能受交易流动性影响。缺少可比的一年期及其他期限报价和实际违约校准。<a href="https://www.federalreserve.gov/pubs/feds/2007/200729/">美联储研究对市场隐含概率的说明</a></p>
 <p>资金口径复算为 4.4591 − 1.5796 − 0.5802 = 2.2993；若全数动用额度，再加 0.5114 = 2.8107。该情景假设无其他净流入、不预留运营现金。</p>
-<p>核验记录。两次 CDS 报价、回收率敏感性、10 月付款、已披露债券窗口和两档归零门槛已核对并复算。11 月实际可动用现金、母公司逐笔银行还本与利息、追保触发线、融资及承诺变化尚未补齐，因此完整 30、90、180、365 天覆盖和实际违约概率仍待证据。</p>
+<p>核验记录。现券发行价差、四次 CDS 观察、回收率敏感性、10 月付款、已披露债券窗口和两档归零门槛已核对并复算。11 月实际可动用现金、母公司逐笔银行还本与利息、追保触发线、融资及承诺变化尚未补齐，因此完整 30、90、180、365 天覆盖和实际违约概率仍待证据。</p>
 
 </details>
+</section>
+<section id="leverage-triggers">
+<h2>Arm 与 OpenAI 同跌时，哪些限制会触发？</h2>
+<p class="meta">核对日2026-11-27 · SoftBank Group Corp. · 复算基准2026-09-30</p>
+<ol>
+<li><strong>25%是正常市况下的母公司LTV政策线。</strong> 公司在异常市况下另设35%政策上限。接近25%可能促使管理层减缓新增投资、变现资产或筹集股本。公开政策本身未规定越线自动卖股或提前归还贷款。<a href="https://group.softbank/en/ir/investors/management_policy">软银管理政策</a></li>
+<li><strong>Arm贷款有独立的现金追保和提前还款条款。</strong> 借款人为Kronos I (UK) Limited，9月末抵押包括7.69029亿股Arm。股价大跌可能触发该借款主体补现金抵押或提前还款，贷款对软银母公司无追索。9月底约11.1%的简单市值抵押率可用作缓冲观察值。精确合同阈值未披露，无法据此判断通知日期或应付金额。<a href="https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf#page=69">软银半年报借款附注4、5</a></li>
+<li><strong>OpenAI的估值风险和变现风险可以叠加。</strong> 9月末软银披露这项投资的公允价值为996亿美元，已包含在SVF2，10月另投100亿美元。Anthropic上市后的市场定价可作为估值参考，仍须考虑两家公司的增长、现金消耗和证券权利。上市推迟首先拉长变现时间。若OpenAI优先股价值显著下跌，另一笔100亿美元贷款可能要求借款主体补现金或提前还款。该贷款由软银母公司担保，也未直接质押OpenAI股份。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf#page=23">软银财务说明</a> · <a href="https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf#page=5">软银半年报投资公允价值</a> · <a href="https://www.anthropic.com/news/ipo-close">Anthropic IPO交割</a> · <a href="https://openai.com/index/openai-submits-confidential-s-1/">OpenAI非公开提交S-1公告</a></li>
+</ol>
+<h3>同一基准下，距25%还有多少？</h3>
+<p>【我的推演】LTV＝调整后净债务÷调整后持股价值。固定9月末净债务11.30万亿日元、汇率和其余持股，Arm的价格跌幅按融资调整前的42.06万亿敞口计，已扣除的3.90万亿Arm融资保持不变。SVF2减值指传导至软银持股价值的金额。<a href="https://group.softbank/en/ir/stock/sotp">软银9月末NAV与LTV</a></p>
+<div class="scroll" role="region" tabindex="0" aria-label="软银母公司LTV敏感性表"><table><caption>软银母公司LTV敏感性，金额单位为万亿日元</caption><thead><tr><th scope="col">基于2026-09-30</th><th scope="col" class="num">调整后持股价值</th><th scope="col" class="num">LTV</th></tr></thead><tbody><tr><th scope="row">9月末实绩</th><td class="num">71.14</td><td class="num">15.88%</td></tr><tr><th scope="row">Arm下跌50%</th><td class="num">50.11</td><td class="num">22.55%</td></tr><tr><th scope="row">Arm下跌50%，SVF2再减值2.5万亿</th><td class="num">47.61</td><td class="num">23.73%</td></tr><tr><th scope="row">Arm下跌50%，SVF2再减值5.0万亿</th><td class="num">45.11</td><td class="num">25.05%</td></tr></tbody></table></div>
+<p>Arm从9月末跌一半后，持股价值再减少约4.91万亿日元，便触及25%。三项约束可各自先触发。母公司信用最值得警惕的情景是，同一轮估值下跌削弱售产及续借能力，而担保项下的现金要求或正常到期款先到。</p>
+<p>核验覆盖管理政策文本、两笔贷款的借款主体及追索关系、持股与净债务口径和情景复算。尚缺完整的最新母公司持仓、净债务、实际追保条款和通知，无法确认最新LTV、哪项先触发及首次现金缺口日期。</p>
 </section>
 <section id="cds-credit-review">
 <h2>软银五年期 CDS 为什么扩大？</h2>
@@ -279,7 +593,7 @@
 <p>OpenAI相关100亿美元融资有母公司担保及参考其优先股价值的追保安排；非上市不等于没有追保风险。Arm融资无追索削弱自动向母公司传染的直接路径，但处置质押股权仍会损害软银。两类安排不能合并视为同一种责任。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">Finance 20、43页</a>。</p>
 <p><a href="https://group.softbank/en/ir/investors/management_policy/risk_factor">公司11月12日风险披露</a>说明OpenAI回报延迟、IPO或融资不确定、出售资产受流动性和合同限制等风险。本文据此推演：危机并不需要OpenAI先破产，只要回报或变现晚于偿债期限，并叠加融资收缩，就可能造成现金压力；OpenAI新增融资需求不等于软银自动负有全部追加投资义务，须另核合同。</p>
 <h3>用什么证据升级或推翻判断？</h3>
-<p>升级风险的证据：已发生的追保/提前还款、未续借成功、可用现金减少且新增义务增加、核心资产折价出售。缓和风险的证据：偿债和投资义务获长期资金覆盖、抵押缓冲提高、OpenAI出现软银可实际收取的分配或变现。单看账面投资收益、集团合并利润或旧的25%财务政策线，都不能证明短期安全。</p>
+<p>升级风险的证据：已发生的追保/提前还款、未续借成功、可用现金减少且新增义务增加、核心资产折价出售。缓和风险的证据：偿债和投资义务获长期资金覆盖、抵押缓冲提高、OpenAI出现软银可实际收取的分配或变现。单看账面投资收益、集团合并利润或25%常态财务政策线，都不能证明短期安全。</p>
 <p>本轮结论：仅凭Arm单笔融资不足推导母公司破产；9月末简单抵押率约11.1%，不能称为高抵押率融资；追保和违约是条件风险，尚无接近触发的证据，不给无依据的概率。最新实际合同测试、资金缺口尚未重建；页面顶部已补显式假设的资金压力情景，不将敏感性表冒充最新偿债测算。</p><h2 id="validation">本轮核验记录</h2><p>2026-11-24，范围为控制/并表解释、债务结构快照及危机逻辑检验；已核Arm年报、IFRS10、9月末融资原表和期后公告。控制、并表与追索权已区分；金额加总、净债务、两年到期、票息和债务增幅计算通过，证据在factcheck/data/debt-2026-09-30.json、build_debt.py及debt-audit.json。</p>
 <p>来源核对截止：9月末债务，10月1日OpenAI付款、10月23日欧元债提前赎回；已查公司IR新闻至核对日。本轮不重建CFO/CapEx/FCF、现金桥或估值；对应技能检查不适用，完整资本配置模块尚未完成。本轮新增的是前瞻资金压力模型，非历史现金流量表现金桥，未以假设补写CFO/CapEx/FCF，因此现金流底表技能检查不适用。三年余额历史、全集团全部借款及租赁逐笔到期、逐笔抵押触发价、11月最新资产负债和全面对冲成本属于研究尚未完成，影响当前偿债安全程度的定量判断，不将两年债券覆盖当作全面安全结论。</p>
 <p>其他融资复核：排除Arm后的20.0522万亿、直接银行/债券加明确OpenAI担保子集16.4708万亿及其他3.5814万亿已勾稽；未把集团总额、母公司义务和抵押分母混用，未推定自动交叉违约。单笔范围复核：11月23日报价减半后的抵押值、简单比例及按屏幕价全额还款需卖股数已复算；无追索主体与母公司、股权损失与破产、单笔与其他义务分别判断。同类口径复核：9月末同一时点抵押率11.12%、满额度11.22%及授信近似使用率99.1%已复算；11月静态敏感性与9月末实际基准区分；首页与事实/压力情景结论同步。新增资金情景：事实与假设分列、费用与本金去重、Arm无追索支援选择和OpenAI两种互斥现金要求已检查；硬缺口与保留缓冲的筹资额分别复算通过。文件与原锚点存在，页面顶部新增目录和全文模型；对外本地文件链接采用不带片段的路径。新增危机检验：质押股数及资金用途核原始附注，简单抵押率敏感性复算通过；未把历史比例或情景当合同触发。结构与本地导航通过；Chrome桌面、390px窄屏和A4打印另留验收记录。报告保留partial状态，明确未完成范围。</p><footer><a href="main.html">返回研究首页</a> · <a href="industry-position.html#arm-price-impact">Arm下跌压力测算及限制</a></footer></main><script>

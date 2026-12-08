@@ -1,0 +1,35 @@
+{
+  "expected_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "verified_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "period_exceptions": {},
+  "bridge_period": "2026 9M",
+  "bridge_totals": {
+    "opening": "2303.343",
+    "cfo": "14.267",
+    "investing": "-17228.318",
+    "financing": "17418.053",
+    "fx": "-4.218",
+    "closing": "2503.127"
+  },
+  "errors": [],
+  "entity": "Strategy Inc",
+  "unit": "M美元",
+  "report_sha256": "1e2e31c48d6bb2e06fe8517b2e1be26a5e4ce37ff597064f006ed3ec324d5bb2",
+  "input_sha256": "585a4ef93e046542e7716ce7a7831fb283b164a4e32601436b8ea337d0187a07"
+}

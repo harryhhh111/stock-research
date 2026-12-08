@@ -1,0 +1,15 @@
+{
+  "sbg_components_sum_B_JPY": 23949.1,
+  "group_sum_B_JPY": 33719.200000000004,
+  "group_net_debt_B_JPY": 25035.100000000002,
+  "sbg_net_before_adjustment_B_JPY": 18555.699999999997,
+  "adjusted_net_debt_T_JPY": 11.3057,
+  "two_year_bond_maturities_B_JPY": 1591.2,
+  "effective_cash_including_line_B_JPY": 4970.5,
+  "new_USD_bond_annual_coupon_B_USD": 0.9412499999999999,
+  "new_USD_bond_weighted_coupon_pct": 9.412499999999998,
+  "group_debt_change_from_march_pct": 31.389594600913373,
+  "result": "通过；抄录表金额舍入容差0.11B日元；调整净债务按T口径舍入",
+  "holding_debt_excluding_Arm_T_JPY": 20.052199999999996,
+  "direct_bank_bonds_and_OpenAI_guarantee_T_JPY": 16.4708
+}

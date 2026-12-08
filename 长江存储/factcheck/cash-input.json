@@ -1,0 +1,122 @@
+{
+  "entity": "长江存储控股股份有限公司",
+  "unit": "亿元人民币",
+  "latest_annual": 2025,
+  "latest_period": "2026Q1",
+  "period_exceptions": {
+    "2025Q2": {
+      "kind": "undisclosed",
+      "source": "上交所 2026-08-21 申报稿 PDF 第25、142–146、159–161页及德勤审计报告 PDF 第10、12页；2026-12-02 复核项目披露页 https://star.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2251",
+      "reason": "已核发行人公开申报文件仅列年度及2026 Q1，缺2025年可拆季的累计与单季合并底表。",
+      "impact": "无法拆出该季的集团、产品及现金流，无法计算对应环比；2025 Q1 也缺，无法计算2026 Q1同比及TTM。"
+    },
+    "2025Q3": {
+      "kind": "undisclosed",
+      "source": "上交所 2026-08-21 申报稿 PDF 第25、142–146、159–161页及德勤审计报告 PDF 第10、12页；2026-12-02 复核项目披露页 https://star.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2251",
+      "reason": "已核发行人公开申报文件仅列年度及2026 Q1，缺2025年可拆季的累计与单季合并底表。",
+      "impact": "无法拆出该季的集团、产品及现金流，无法计算对应环比；2025 Q1 也缺，无法计算2026 Q1同比及TTM。"
+    },
+    "2025Q4": {
+      "kind": "undisclosed",
+      "source": "上交所 2026-08-21 申报稿 PDF 第25、142–146、159–161页及德勤审计报告 PDF 第10、12页；2026-12-02 复核项目披露页 https://star.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2251",
+      "reason": "已核发行人公开申报文件仅列年度及2026 Q1，缺2025年可拆季的累计与单季合并底表。",
+      "impact": "无法拆出该季的集团、产品及现金流，无法计算对应环比；2025 Q1 也缺，无法计算2026 Q1同比及TTM。"
+    }
+  },
+  "annual": {
+    "table": {
+      "id": "annual-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流"
+    },
+    "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202608/002251_20260821_0J6U.pdf#page=12，PDF第12页人民币元÷1亿",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2023": {
+        "cfo": 9.8869762311,
+        "cash_capex": 213.15835630990003,
+        "fcf": -203.2713800788
+      },
+      "2024": {
+        "cfo": 217.207159771,
+        "cash_capex": 310.1234886637,
+        "fcf": -92.91632889270001
+      },
+      "2025": {
+        "cfo": 326.8357887948,
+        "cash_capex": 361.92246907410004,
+        "fcf": -35.08668027930004
+      }
+    }
+  },
+  "interim": {
+    "table": {
+      "id": "quarter-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流"
+    },
+    "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202608/002251_20260821_0J6U.pdf#page=12，PDF第12页人民币元÷1亿",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2026Q1": {
+        "cfo": 267.4405474337,
+        "cash_capex": 78.6983617855,
+        "fcf": 188.7421856482
+      }
+    }
+  },
+  "bridge": {
+    "table": {
+      "id": "cash-bridge"
+    },
+    "period": "2026Q1",
+    "cash_scope": "现金及现金等价物",
+    "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202608/002251_20260821_0J6U.pdf#page=12",
+    "required_roles": [
+      "opening",
+      "cfo",
+      "investing",
+      "financing",
+      "fx",
+      "closing"
+    ],
+    "items": [
+      {
+        "role": "opening",
+        "label": "期初现金及现金等价物",
+        "expected": 346.24374766050005
+      },
+      {
+        "role": "cfo",
+        "label": "经营现金流",
+        "expected": 267.4405474337
+      },
+      {
+        "role": "investing",
+        "label": "投资活动净流量",
+        "expected": -90.5217568953
+      },
+      {
+        "role": "financing",
+        "label": "融资活动净流量",
+        "expected": -5.1985163747000005
+      },
+      {
+        "role": "fx",
+        "label": "汇率变动",
+        "expected": -0.7440438717
+      },
+      {
+        "role": "closing",
+        "label": "期末现金及现金等价物",
+        "expected": 517.2199779525
+      }
+    ]
+  }
+}

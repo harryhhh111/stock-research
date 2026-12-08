@@ -1,0 +1,124 @@
+{
+  "entity": "Qualys, Inc.",
+  "unit": "M美元",
+  "latest_annual": 2025,
+  "latest_period": "2026Q3",
+  "annual": {
+    "table": {
+      "id": "annual-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2023": {
+        "cfo": 244.605,
+        "cash_capex": 8.786,
+        "fcf": 235.819
+      },
+      "2024": {
+        "cfo": 244.094,
+        "cash_capex": 12.334,
+        "fcf": 231.76
+      },
+      "2025": {
+        "cfo": 309.4,
+        "cash_capex": 4.99,
+        "fcf": 304.41
+      }
+    }
+  },
+  "interim": {
+    "table": {
+      "id": "quarter-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm | https://www.sec.gov/Archives/edgar/data/1107843/000110784326000015/qlys-20260331.htm | https://www.sec.gov/Archives/edgar/data/1107843/000110784326000035/qlys-20260630.htm | https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm | Q4 FY-9M，Q2 H1-Q1，Q3 9M-H1",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2025Q4": {
+        "cfo": 75.659,
+        "cash_capex": 0.724,
+        "fcf": 74.935
+      },
+      "2026Q1": {
+        "cfo": 95.294,
+        "cash_capex": 1.667,
+        "fcf": 93.627
+      },
+      "2026Q2": {
+        "cfo": 59.614,
+        "cash_capex": 3.7,
+        "fcf": 55.914
+      },
+      "2026Q3": {
+        "cfo": 101.776,
+        "cash_capex": 1.815,
+        "fcf": 99.961
+      }
+    }
+  },
+  "bridge": {
+    "table": {
+      "id": "cash-bridge"
+    },
+    "period": "2026-09-30 前九个月",
+    "cash_scope": "现金、现金等价物与受限现金",
+    "source": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm",
+    "items": [
+      {
+        "role": "opening",
+        "label": "期初现金及受限现金",
+        "expected": 251.458
+      },
+      {
+        "role": "cfo",
+        "label": "经营现金流",
+        "expected": 256.684
+      },
+      {
+        "role": "investing",
+        "label": "证券投资净买入",
+        "expected": -9.701
+      },
+      {
+        "role": "investing",
+        "label": "现金资本开支",
+        "expected": -7.182
+      },
+      {
+        "role": "financing",
+        "label": "普通股回购",
+        "expected": -185.628
+      },
+      {
+        "role": "financing",
+        "label": "期权行权收款",
+        "expected": 65.615
+      },
+      {
+        "role": "financing",
+        "label": "员工购股计划收款",
+        "expected": 6.651
+      },
+      {
+        "role": "financing",
+        "label": "股权奖励代扣税",
+        "expected": -19.506
+      },
+      {
+        "role": "closing",
+        "label": "期末现金及受限现金",
+        "expected": 358.391
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dell Technologies · 行业与竞争</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+  h2 { margin: 16pt 0 8pt; padding-bottom: 5pt; }
+  p { margin: 7pt 0; }
+  .table-wrap { break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+    <h1>Dell Technologies · 行业与竞争</h1>
+    <p class="dek">AI 服务器出货增加时，Dell 能保留多少利润？</p>
+    <div class="tags"><span>行业首轮</span><span>核对 2026-12-07</span><span>财报期末 2026-10-30</span></div>
+  </header>
+  <p class="answer">Dell 是面向云厂商、GPU 云与企业的服务器和整柜集成商，同时销售企业存储和 PC。基础设施分部已主导 Dell 的经营利润。本轮的判断是 AI 整柜提供增长，传统服务器配置升级与自有存储也支撑分部盈利。可持续性取决于项目交付、附加销售与回款。</p>
+  <section id="market-position">
+    <h2>行业地位、生态位与市场份额</h2>
+    <p>AI 服务器处于 GPU、CPU、内存等上游和机房运营商之间。Dell 为客户配置并交付机器或整柜，客户可以向品牌商采购，也可以通过 ODM（原始设计制造商）直采。在企业基础设施，Dell 的传统服务器与网络、自有存储和支持服务覆盖不同的采购需求。PC 侧以商用为主，FY27 Q3 商用收入占 CSG 收入 87.7%（113.00÷128.86）。<a href="#sources">公司披露与计算来源</a></p>
+    <p>全球 AI 优化服务器没有取得与 Dell 220.31 亿美元季收入同产品、期间和收入边界的可比市场分母，因此留空市占率。PC 侧有独立的出货量分母。IDC 的 2026 年自然年 Q3 全球个人计算设备（传统 PC 加平板）约 9,400 万台，Dell 份额为 9.1%，由四舍五入后的份额推得约 855 万台。同期全球工作站 170.3 万台，Dell 以 40.0% 居首，推得约 68.1 万台。两项份额均为 IDC 估计，不能用 CSG 财报收入核算。<a href="https://www.idc.com/promo/pcdforecast/">IDC，2026-11-27</a></p>
+  </section>
+  <section id="industry">
+    <h2>行业景气与公司暴露</h2>
+    <p>把全球 AI 服务器、企业 CPU 服务器与存储、商用及消费 PC 分开看。AI 先看采购、GPU 与整柜配套和机房通电，再追出货与收款。企业服务器把台数、配置和价格分开，存储看自有产品组合与附加销售。PC 对照行业出货、商用换机与内存涨价转嫁。以同业出货信号校准 Dell 的收入，以分部利润和付款条件检验 Dell 保留了多少价值。</p>
+    <ul>
+      <li><strong>AI 基础设施仍在扩张，交付预期下修。</strong> TrendForce 在 2026-12-04 将 2027 年全球 AI 服务器出货增速从约 36% 调低至近 30%，提到零部件配套和新平台爬坡风险。Dell 管理层称季末 AI 服务器积压订单 1,323 亿美元，当季录得新增订单 602 亿美元。客户资金、机房和电力以及整柜物料须配齐，才能按期交付。<a href="../../行业研究/AI数据中心/reports/competition.html#server-supply">行业预测与采购渠道</a> · <a href="#sources">Dell 电话会</a></li>
+      <li><strong>传统服务器收入强，台数信号偏弱。</strong> 传统服务器与网络营收同比增 235%，管理层在电话会称传统服务器出货台数下降，单机核心、内存及存储配置提高。收入科目含网络，无法用这两项直接分解服务器价格、配置和台数各自的贡献。若零部件价格回落或配置升级放缓，同样的台数可能对应更低收入，利润还要看采购成本与提价的价差。<a href="#sources">Dell 业绩附件与电话会</a></li>
+      <li><strong>PC 处于出货下行阶段。</strong> IDC 估计全球个人计算设备出货同比下降 19.3%，Dell 出货下降 5.1%。Dell 当季 CSG 收入仍增 3%，商用增 6%、消费降 15%，CSG 经营利润率从 6.0% 降至 5.5%。出货与收入不同期、不同口径。继续观察商用换机推迟的程度和内存涨价能否转嫁。<a href="https://www.idc.com/promo/pcdforecast/">IDC，2026-11-27</a> · <a href="#sources">Dell 业绩附件</a></li>
+    </ul>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Dell 季度营收增量表">
+    <table>
+      <caption>Dell 集团季度营收增量 · 亿美元 · FY27 Q3 截至 2026-10-30，对比 FY26 Q3 截至 2025-10-31</caption>
+      <thead><tr><th scope="col">营收项</th><th scope="col">上年同期</th><th scope="col">本季</th><th scope="col">同比增量</th><th scope="col">增量占比</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">AI 优化服务器</th><td>56.41</td><td>220.31</td><td>163.90</td><td>58.7%</td></tr>
+      <tr><th scope="row">传统服务器与网络</th><td>44.84</td><td>150.13</td><td>105.29</td><td>37.7%</td></tr>
+      <tr><th scope="row">存储</th><td>39.82</td><td>49.30</td><td>9.48</td><td>3.4%</td></tr>
+      <tr><th scope="row">CSG</th><td>124.78</td><td>128.86</td><td>4.08</td><td>1.5%</td></tr>
+      <tr><th scope="row">公司与其他</th><td>4.20</td><td>0.77</td><td>−3.43</td><td>−1.2%</td></tr>
+      <tr><th scope="row">集团</th><td>270.05</td><td>549.37</td><td>279.32</td><td>100.0%</td></tr>
+      </tbody>
+    </table></div>
+    <p>【复算 ✅】本季减上年同期，再除以集团净增量 279.32 亿。各项金额相加与集团勾稽，百分比单独取整。AI 服务器占本季集团营收 40.1%，ISG 占 76.4%。ISG 经营利润率由 12.4% 升至 17.0%（71.18÷419.74），占两大可报告分部经营利润 91.0%（71.18÷78.22）。<a href="#sources">Dell 业绩附件分部表</a></p>
+  </section>
+  <section id="competition">
+    <h2>同行基准、反证与持续盈利</h2>
+    <ul>
+      <li><strong>HPE</strong> 截至 2026-10-31 的财季，Server 收入 88 亿美元，同比增 94.7%。Cloud &amp; AI 分部经营利润率 18.4%，其分部含存储与金融服务，网络还有独立分部。可用来检验企业硬件需求是否共振，分部利润率不能直接排高低。<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/11/hpe-reports-fiscal-2026-fourth-quarter-results.html">HPE，2026-11-23</a></li>
+      <li><strong>Supermicro</strong> 与 Dell 在 AI 整柜及液冷集成上重叠。截至 2026-09-30 的财季，Supermicro 集团收入 199 亿美元，GAAP 毛利率 12.7%，前季为 17.5%。这是集团和毛利率口径，观察报价及交付组合变化时有用，无法换算为 Dell 的 AI 整柜利润率。<a href="https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx">Supermicro，2026-11-03</a></li>
+      <li><strong>ODM 直采</strong>给能够自行设计和运维的云厂商另一条采购路线。若客户在新一代 GPU 或自研加速器上扩大直采，行业扩张给 Dell 带来的份额和附加服务机会可能下降。企业存储继续看 HPE、NetApp、Pure Storage 等不同产品路线，PC 看 Lenovo、HP Inc. 等商用渠道。<a href="../../行业研究/AI数据中心/reports/competition.html#server-supply">行业采购与竞争</a> · <a href="https://www.idc.com/promo/pcdforecast/">IDC 厂商截面</a></li>
+    </ul>
+    <p id="iren">IREN 是可核对的交易例子。2025 年 11 月宣布为微软 Horizon 项目向 Dell 采购约 58 亿美元的 GPU 及配套，按批次发货后 30 日内付款。IREN 11 月披露 Horizon 1 已向微软交付。截至 2026-09-30 的 10-Q 另披露约 67 亿美元的两笔 Dell 采购订单。合同金额的对象是 IREN 的设备采购，Dell 的确认收入、现金回笼和订单是否计入期末余额仍需核对。<a href="https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_8k.htm">IREN 2025-11-03 8-K</a> · <a href="https://iren.gcs-web.com/static-files/8b5ff1cc-4a7c-444d-a3bf-bf5a621cf4b7">IREN 2026-11-05 业绩稿</a> · <a href="https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1878848%2F000187884826000066%2Firen-20260930.htm">IREN Q1 FY27 10-Q</a> · <a href="../../数据中心/矿场/IREN/reports/business-model.html">IREN 业务模式</a></p>
+    <p>【我的推演】17.0% 说明整个 ISG 在放量时能提高利润率。管理层在 Rubin 定价问答中把 AI 业务的利润率描述为个位数中段，并提醒北美销售组合带来的利好会回归常态。若 AI 营收继续增长而 ISG 利润率下降、附加销售未增加或应收增长快于交付，后续财务和估值就应下调利润兑现假设、延后现金回收。反过来，若传统服务器价格降温后利润率仍稳、且存储与服务附加和回款均可证实，则更支持 Dell 的整合能力可持续变现。<a href="#sources">Dell 电话会</a></p>
+  </section>
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p>已核对财季、币种、分部与集团分母、同业期间和利润率口径，并复算集团收入贡献。当前判断使用 8-K 和电话会，Dell 财报档案截至核对时未列本季 10-Q。可比整柜份额缺行业分母，AI 单独财务利润率缺公司分项披露，单客户交付和回款仍待核。三项缺口限制对竞争壁垒、利润归属和现金回收的判断。</p>
+    <p>下一轮从 IREN 入手。跟踪订单、出货、验收、付款分别触发什么，以及 Dell 能否用网络、存储与服务提高每个项目的盈利。</p>
+  </section>
+  <section class="sources" id="sources">
+    <h2>公司原始资料</h2>
+    <ul>
+      <li><a href="https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000050/exhibit991earnings8kq3fy27.htm">Dell 2026-11-24 8-K 业绩附件</a>，集团报表、分部表和同比基数。</li>
+      <li><a href="https://investors.delltechnologies.com/_assets/_21b4547ee7efa98e8c89c1d0e06f8af1/delltechnologies/db/3595/34778/webcast_transcript/Q3_FY27_Transcript.pdf">Dell 2026-11-24 电话会</a>，订单在 PDF 第 3–4 页，传统服务器台数在第 9 页，Rubin 利润率问答在第 10 页。</li>
+      <li><a href="https://investors.delltechnologies.com/financial-information/financial-results">Dell 官方财报档案</a>，FY27 Q3 材料与 FY27 Q2 10-Q。</li>
+    </ul>
+  </section>
+  <p><a href="main.html">返回 Dell 公司研究首页</a></p>
+</main>
+</body>
+</html>

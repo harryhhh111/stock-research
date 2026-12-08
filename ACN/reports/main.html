@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accenture（ACN）研究</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Accenture（ACN）研究</h1>
+    <p class="dek">企业 AI 改造能否扩大多年托管合同，抵消旧服务压价，并在并购和回购后保住现金？</p>
+    <div class="tags"><span>NYSE · ACN · USD</span><span>文档更新 2026-12-04</span><span>财报期末 2026-08-31</span><span>行情 2026-12-01 纽约收盘</span></div>
+  </header>
+  <section id="judgment">
+    <p class="answer">【我的推演】管理服务贡献 FY2026 六成营收净增。下一段增长取决于 AI 改造能否扩大多年合同并覆盖旧服务压价，以及并购和回购之后能否保住现金。以 227.66 美元计，FY2029 需 98.61 亿美元的稀释口径净利润，现阶段继续跟踪。</p><p><strong>投资决策。</strong> 继续跟踪，暂缓进入建仓评估。 <a href="valuation.html#investment-decision">直达投资决策</a></p>
+
+  </section>
+  <nav class="nav-grid" id="contents" aria-label="六项研究模块">
+<a class="card" href="industry-position.html"><strong>行业与竞争</strong><span class="question">公司站在哪个环节，行业景气怎样，跟谁可比？</span><span>AI 基础设施走强，传统外包低速增长。ACN 的管理服务已经略超咨询。</span></a>
+<a class="card" href="business-model.html"><strong>业务模式与客户</strong><span class="question">谁付钱，订单怎样转为营收和回款？</span><span>FedEx 从迁云扩展到现代化与代运营。后续要验证自动化收益如何分配。</span></a>
+<a class="card" href="revenue-profit.html"><strong>营收与盈利质量</strong><span class="question">增长从哪来，利润质量如何？</span><span>FY2026 营收 741.83 亿美元，GAAP 营业利润率 15.38%。Q4 利润跳升有上年优化费用的基数效应。</span></a>
+<a class="card" href="cash-capital.html"><strong>现金、融资与资本配置</strong><span class="question">现金最终花在哪，经营现金能否覆盖？</span><span>FY2026 自由现金流 116.21 亿美元，分红和回购用去 115.08 亿，并购另有资金需求。</span></a>
+<a class="card" href="governance.html"><strong>主体沿革与治理</strong><span class="question">谁控制、承担风险和分享回报？</span><span>高管股权激励、并购扩张与客户合同估计是治理重点。IAV 已签约，交割及权利细节待核。</span></a>
+<a class="card" href="valuation.html"><strong>估值与反证</strong><span class="question">现价要求哪项业务在哪几年兑现，什么会改变判断？</span><span>按确认的 10%／18 倍／6.00 亿股，FY2029 需 98.61 亿美元净利润。</span></a>
+  </nav>
+  <p>行业底稿见 <a href="../../行业研究/企业IT服务/reports/enterprise-it-services.html">企业 IT 服务</a>。</p>
+  <section class="lookup" id="next-question">
+    <h2>接下来最值得追问</h2>
+    <div id="research-status"><ul>
+<li><strong>新合同和续约。</strong> FY2026 Q4 管理服务签约收入比 1.36 倍，年末 RPO 约 370 亿美元。用后续管理服务收入、RPO 与续约价格核对新范围能否抵消旧服务压价。<a href="business-model.html#contracts">合同口径</a></li>
+<li><strong>内生增速和收款。</strong> FY2027 本币指引粗扣并购中点约 2.25%，FY2026 Q4 DSO 为 50 天（上年 47 天）。若后续两个季度增长与现金转换没有同步改善，降低估值情景中的净利率或退出倍数。<a href="cash-capital.html#cash-flow">现金转换</a></li>
+<li> 下一次财报会定在 2026-12-17 纽约时间，优先更新订单、回款及并购付款。 <a href="https://investor.accenture.com/investor-resources/investor-faqs">Accenture 投资者问答</a></li>
+</ul></div>
+  </section>
+  <section class="review" id="verification">
+    <h2>本轮核验</h2>
+    <ul>
+<li>营收、盈利、现金分别覆盖 FY2024–FY2026 及 FY2026 Q1–Q4。营收技能实际核到 3 年、4 季；现金技能核验同期间的 CFO、现金 CapEx、FCF 和最新单季现金桥，桥差为零。财务查对来源为 10-K、三份 10-Q 与 Q4 8-K。复算财务数据、核验输出及正文哈希在 ACN/factcheck 下。<a href="revenue-profit.html#revenue">营收证据</a> · <a href="cash-capital.html#cash-bridge">现金桥</a></li>
+<li>已追溯 FedEx、Sainsbury’s、IAV 的交易或采用阶段、治理披露和估值口径；已执行用户确认的估值反推及 8%／12% 敏感性。<a href="business-model.html#transactions">客户案例</a> · <a href="governance.html#board">治理证据</a> · <a href="valuation.html#valuation-check">估值证据</a></li>
+<li>交付复验从首页直达 <a href="valuation.html#investment-decision">投资决策</a>，核对收尾顺序和三项决策内容。估值情景及兑现延迟表的每股现值和相对现价变动已在 375 CSS 像素宽离线核对，均无需横滑，另核对桌面及打印。</li>
+<li>仍有限制：管理服务独立利润、续约单价、细分份额分母、IAV 对价与少数权利没有可核口径；FY2026 代理声明未取得，暂采用 FY2025 薪酬披露。影响利润持续性、并购回报和治理判断，模块内标记边界。</li>
+<li>历史 Markdown 日期为 2026-08-14，其业务、回购及 AI 议题在对应现行模块重新核对；旧估值与股价叙事保留为历史。旧入口停更，HTML 尚未接入 Markdown 章节提取。</li>
+<li>2026-12-04 按公司报告模板复验首页和六个模块的页头、卡片、锚点、表格和离线布局。</li></ul>
+  </section>
+  <section class="sources" id="sources">
+    <h2>来源与口径</h2>
+    <p>主体 Accenture plc 及其并表子公司，美国 XNYS Class A（ACN），财报及行情币种 USD。财年 9 月 1 日至次年 8 月 31 日；数据截至 FY2026 Q4，NYSE 行情基准 2026-12-01 收盘，估算市值用 2026-10-02 净流通股。行业和同行实绩截至 2026 年 9 月，后续交易公告更新到 2026-11-30。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualys｜估值与反证</title><style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin: 10pt 0 6pt; padding-bottom: 4pt; }
+  p { margin: 6pt 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+@media(max-width: 790px) {
+  .table-wrap { max-width: 100%; }
+  .table-wrap table { min-width: 540px; }
+  .table-wrap th,.table-wrap td { min-width: 0; }
+}
+@media print {
+  .table-wrap table { min-width: 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+}
+.metric-bars { list-style: none; padding: 0; }
+.metric-bars li { margin-bottom: .6em; }
+.metric-bars span { display: block; }
+.metric-bars meter { width: 100%; height: 14px; }
+</style></head>
+<body><main><header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Qualys｜估值与反证</h1><div class="tags"><span>整理 2026-12-08</span><span>财报截至 2026-09-30</span><span>行情 2026-12-07 美股收盘</span></div></header>
+<p class="answer">现价约 38 倍滚动 GAAP 净利润。要把订阅盈利能力转化为投资回报，关键是证明扩张业务能提高客户年度净支出。</p>
+
+<section id="snapshot"><h2>现价与财务基准</h2>
+<p>2026-12-07 美股收盘为 232.26 美元（16:00 EST），较 12 月 4 日 243.81 美元下跌 4.74%。以 10-Q 封面 2026-10-23 实际在外普通股 34,909,416 股估算，股权市值 8,108.1 百万美元。9 月末净现金 808.039 百万，企业价值约 7,300.0 百万，经营租赁按经营成本处理。<a href="https://finance.yahoo.com/quote/QLYS/history/">Yahoo Finance 收盘</a> · <a href="https://www.stocknear.com/stocks/QLYS/history">Stocknear 历史交叉核对</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Qualys 10-Q</a></p>
+<p>以市值除合并利润，FY2025 GAAP PE 40.9 倍，滚动 GAAP PE 38.0 倍。按 FY2026 GAAP 稀释 EPS 指引 6.08–6.15 美元，PE 为 37.8–38.2 倍。TTM EV／营收 10.1 倍，EV／GAAP 营业利润 29.4 倍，市值／FCF 25.0 倍。FCF 含股权薪酬加回，反推基期采用 GAAP 利润。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000043/qlys-20261109xex991.htm">FY2026 指引</a> · <a href="cash-capital.html#cash-flow">FCF 口径</a></p></section>
+<section id="market-narrative"><h2>市场叙事与兑现路径</h2><p>11 月 18 日公布 Cognizant 托管合作，媒体将当日涨势和 AI 风险运营分发联系起来。公告没有最低采购、分成和订单金额，因此价格里的风险管理和修复增长用经营假设检验。核心条件有三个：VMDR 客户留存稳住、ETM／补丁增购带来新增合同额，以及规模增益能覆盖模型、云服务与渠道费用。<a href="https://stockstory.org/us/stocks/nasdaq/qlys/news/why-up-down/why-are-qualys-shares-soaring-today">媒体对合作当日的解读</a> · <a href="business-model.html#customers">渠道及合同证据</a></p></section>
+<section id="scenarios"><h2>FY2029 与 FY2031 的经营情景</h2>
+<p>以管理层 FY2026 收入指引中点 737.9 百万美元作为经营推演起点。假设资产覆盖和价格承压时收入增速为 6%、净利率 26%；续约稳定时为 10%、30%；平台增购持续兑现时为 15%、32%。近四季实际合并 GAAP 净利率约 29.6%。为查看各情景要求的期末定价，表中把 12 月 7 日市值直接除以情景净利，覆盖现价的 PE 对应零年化资本回报、股数不变和无分红。该列用于衡量零回报时的估值压力；下节给出确认参数后的折现结果。</p>
+<div class="table-wrap" role="region" aria-label="经营情景 · 研究推演 · 百万美元" tabindex="0"><table id="operating-scenarios"><caption>经营情景 · 研究推演 · 百万美元</caption><thead><tr><th scope="col">情景</th><th scope="col">营收 CAGR</th><th scope="col">净利率</th><th scope="col">营收</th><th scope="col">GAAP 净利润</th><th scope="col">覆盖现价的期末 PE</th></tr></thead><tbody><tr><th scope="row">基础扫描承压 FY2029</th><td>6.0%</td><td>26.0%</td><td>878.9</td><td>228.5</td><td>35.5 倍</td></tr>
+<tr><th scope="row">基础扫描承压 FY2031</th><td>6.0%</td><td>26.0%</td><td>987.5</td><td>256.7</td><td>31.6 倍</td></tr>
+<tr><th scope="row">核心订阅延续 FY2029</th><td>10.0%</td><td>30.0%</td><td>982.1</td><td>294.6</td><td>27.5 倍</td></tr>
+<tr><th scope="row">核心订阅延续 FY2031</th><td>10.0%</td><td>30.0%</td><td>1,188.4</td><td>356.5</td><td>22.7 倍</td></tr>
+<tr><th scope="row">平台增购兑现 FY2029</th><td>15.0%</td><td>32.0%</td><td>1,122.3</td><td>359.1</td><td>22.6 倍</td></tr>
+<tr><th scope="row">平台增购兑现 FY2031</th><td>15.0%</td><td>32.0%</td><td>1,484.2</td><td>474.9</td><td>17.1 倍</td></tr></tbody></table></div>
+<p>如果客户采购更快但整改上线推迟，合约签订与确认收入仍有间隔，研发与销售支出会先发生，竞争对手也有更长的替换窗口。若较弱情景持续，利润率和终值倍数有同时下行的可能。跟踪核心订单绝对额或下单量、客户净扩张率、ETM／补丁增购金额及 GAAP 销售费用率。</p></section><section id="price-implied">
+<h2>现价要求多少利润</h2>
+<p>沿用确认的假设，年化目标回报 10%，FY2029 与 FY2031 年末终值 PE 为 25 倍（测试 20／30 倍），终点普通股数与 2026-10-23 同为 34,909,416 股，期间无股息。FY2025 完整年度 GAAP 净利为 198.320 百万美元。现价下需 FY2029 GAAP 净利润 <strong>434.4 百万美元</strong>，较 FY2025 年化增长 21.7%；或 FY2031 达到 <strong>525.6 百万美元</strong>，年化增长 17.6%。</p>
+<p>所需利润＝232.26 美元 × (1 + 10%)<sup>持有年数</sup> × 终点股数 ÷ 终值 PE。持有年数从 2026-12-07 到目标期末约为 3.07 或 5.07 年；利润增速则从 2025-12-31 起算 4 或 6 年。回购和稀释只通过终点股数假设体现。模型给的是这个回报目标下的条件。</p>
+<div class="table-wrap" role="region" aria-label="现价反推的利润与收入门槛 · 百万美元" tabindex="0"><table id="reverse-sensitivity"><caption>现价反推的利润与收入门槛 · 百万美元</caption><thead><tr><th scope="col">目标财年／期末 PE</th><th scope="col">所需 GAAP 净利润</th><th scope="col">较 FY2025 年化增长</th><th scope="col">按 30% 净利率所需营收</th></tr></thead><tbody><tr><th scope="row">FY2029 · 20 倍</th><td>543.0</td><td>28.6%</td><td>1,809.9</td></tr>
+<tr><th scope="row">FY2029 · 25 倍</th><td>434.4</td><td>21.7%</td><td>1,448.0</td></tr>
+<tr><th scope="row">FY2029 · 30 倍</th><td>362.0</td><td>16.2%</td><td>1,206.6</td></tr>
+<tr><th scope="row">FY2031 · 20 倍</th><td>657.0</td><td>22.1%</td><td>2,190.0</td></tr>
+<tr><th scope="row">FY2031 · 25 倍</th><td>525.6</td><td>17.6%</td><td>1,752.0</td></tr>
+<tr><th scope="row">FY2031 · 30 倍</th><td>438.0</td><td>14.1%</td><td>1,460.0</td></tr></tbody></table></div>
+<p>在 25 倍和 30% 净利率下，所需营收约为 FY2029 的 14.48 亿美元或 FY2031 的 17.52 亿美元。假设未来能保持 10% 收入增长与 30% 净利率，从 FY2026 指引中点出发仍达不到上述利润门槛。FY2029 即使平台增购情景兑现，按 15% 增长和 32% 净利率推演的净利润也约为 3.59 亿美元。</p>
+<h3>经营情景对应的现值</h3>
+<ul class="note"><li>FY2029 扫描承压，每股现值 $122.18，较现价 -47.4%</li><li>FY2029 核心延续，每股现值 $157.54，较现价 -32.2%</li><li>FY2029 平台兑现，每股现值 $192.02，较现价 -17.3%</li><li>FY2031 扫描承压，每股现值 $113.45，较现价 -51.2%</li><li>FY2031 核心延续，每股现值 $157.54，较现价 -32.2%</li><li>FY2031 平台兑现，每股现值 $209.87，较现价 -9.6%</li></ul>
+<div class="table-wrap" role="region" aria-label="经营情景折现到 2026-12-07 · 10% 年化 · 25 倍 PE" tabindex="0"><table id="scenario-values"><caption>经营情景折现到 2026-12-07 · 10% 年化 · 25 倍 PE</caption><thead><tr><th scope="col">情景</th><th scope="col">目标营收（百万美元）</th><th scope="col">目标净利（百万美元）</th><th scope="col">每股现值</th><th scope="col">较现价</th></tr></thead><tbody><tr><th scope="row">FY2029 扫描承压</th><td>878.9</td><td>228.5</td><td>$122.18</td><td>-47.4%</td></tr>
+<tr><th scope="row">FY2029 核心延续</th><td>982.1</td><td>294.6</td><td>$157.54</td><td>-32.2%</td></tr>
+<tr><th scope="row">FY2029 平台兑现</th><td>1,122.3</td><td>359.1</td><td>$192.02</td><td>-17.3%</td></tr>
+<tr><th scope="row">FY2031 扫描承压</th><td>987.5</td><td>256.7</td><td>$113.45</td><td>-51.2%</td></tr>
+<tr><th scope="row">FY2031 核心延续</th><td>1,188.4</td><td>356.5</td><td>$157.54</td><td>-32.2%</td></tr>
+<tr><th scope="row">FY2031 平台兑现</th><td>1,484.2</td><td>474.9</td><td>$209.87</td><td>-9.6%</td></tr></tbody></table></div>
+<p>终值倍数单独变化时，同一利润与同一期末下，20 倍对应的现值比 25 倍低 20%。以 FY2031 平台兑现情景为例，现值从 $209.87 降到 $167.90，对现价的缺口扩大。</p>
+<h3>兑现推迟的代价</h3>
+<p>如果只推迟、达成利润维持原目标，晚一年和两年的每股现值约为 <strong>211.15 美元（−9.1%）</strong>与 <strong>191.95 美元（−17.4%）</strong>。若仍要达到 10% 回报，须提高期末净利润；表内两种计算各自固定其余条件。经营上可能同时发生上线延迟、费用先行和续约折扣，实际结果可更弱。</p>
+<div class="table-wrap" role="region" aria-label="延迟测试 · 10% 年化 · 25 倍 PE" tabindex="0"><table id="valuation-delay"><caption>延迟测试 · 10% 年化 · 25 倍 PE</caption><thead><tr><th scope="col">原目标及延迟</th><th scope="col">兑现期末</th><th scope="col">维持回报所需净利（百万美元）</th><th scope="col">仅延期时每股现值</th><th scope="col">较现价</th></tr></thead><tbody><tr><th scope="row">FY2029 · 按期</th><td>2029-12-31</td><td>434.4</td><td>$232.26</td><td>+0.0%</td></tr>
+<tr><th scope="row">FY2029 · 晚 1 年</th><td>2030-12-31</td><td>477.8</td><td>$211.15</td><td>-9.1%</td></tr>
+<tr><th scope="row">FY2029 · 晚 2 年</th><td>2031-12-31</td><td>525.6</td><td>$191.95</td><td>-17.4%</td></tr>
+<tr><th scope="row">FY2031 · 按期</th><td>2031-12-31</td><td>525.6</td><td>$232.26</td><td>+0.0%</td></tr>
+<tr><th scope="row">FY2031 · 晚 1 年</th><td>2032-12-31</td><td>578.2</td><td>$211.14</td><td>-9.1%</td></tr>
+<tr><th scope="row">FY2031 · 晚 2 年</th><td>2033-12-31</td><td>636.0</td><td>$191.95</td><td>-17.4%</td></tr></tbody></table></div>
+</section>
+<section class="review" id="module-review"><h2>估值核验</h2><p>2026-12-08 更新行情。对照 10-K、10-Q、两处正常时段收盘及 FY2026 指引，财报基准沿用 2026Q3。已运行 implied-valuation v0.1.0 并独立将两组共 18 个倍数与时点组合折回 232.26 美元，净利复合增速按年度期末复算。本地证据见 QLYS/factcheck/valuation-2026-12-07-fy2029-input.json、valuation-2026-12-07-fy2031-input.json 与对应 result.json。分产品净利、续约折扣和替换流失未披露，25 倍为条件假设。</p></section>
+<section id="investment-decision"><h2>投资决策</h2><p>当前继续跟踪。收盘价对应约 38 倍滚动 GAAP 利润。即使 FY2031 平台增购情景按 15% 收入年增速、32% 净利率兑现，在 10% 回报及 25 倍下，现值为 209.87 美元，较收盘价低 9.6%。该情景要支撑当前股价和 10% 回报，需要 FY2031 期末约 27.7 倍 PE，或者在 25 倍下多赚约 51 百万美元。若风险排序和补丁增购带来可验证的续约净金额、同时保持约 35% 营业利润率，重新评估。若净扩张率从 105% 持续回落，或价格回落而业绩维持，分别复评业务预期和估值。</p></section>
+</main></body></html>

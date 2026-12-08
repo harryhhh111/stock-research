@@ -1,0 +1,10 @@
+role,label,amount
+opening,期初现金及受限现金,251458
+cfo,经营现金流,256684
+investing,证券投资净买入,-9701
+investing,现金资本开支,-7182
+financing,普通股回购,-185628
+financing,期权行权收款,65615
+financing,员工购股计划收款,6651
+financing,股权奖励代扣税,-19506
+closing,期末现金及受限现金,358391

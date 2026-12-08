@@ -1,0 +1,76 @@
+{
+  "price_date": "2026-11-20",
+  "close": 39.51,
+  "source": "https://stockanalysis.com/stocks/crwv/history/",
+  "shares_million": 556.125724,
+  "net_debt_billion": 42.751,
+  "discount_rate": 0.12,
+  "terminal_growth": 0.03,
+  "interim_dates": [
+    "2026-12-31",
+    "2027-12-31",
+    "2028-12-31",
+    "2029-12-31"
+  ],
+  "interim_ufcf_billion": [
+    -2,
+    -5,
+    -3,
+    0
+  ],
+  "years": [
+    0.11225188227241616,
+    1.111567419575633,
+    2.113620807665982,
+    3.1129363449691994
+  ],
+  "ev_billion": 64.72352735524,
+  "pv_interim_billion": -8.743897861719693,
+  "terminal_pv_share": 1.1350961268493316,
+  "required_ufcf_billion": 9.409139352041546,
+  "required_revenue_billion": 47.045696760207726,
+  "revenue_anchor": 13.15,
+  "revenue_cagr": 0.37530346771198464,
+  "extra_delay_spend_billion": 3,
+  "scenarios": [
+    [
+      "同日基准",
+      9.409139352041546,
+      39.50999999999999
+    ],
+    [
+      "现金流兑现七成",
+      6.586397546429081,
+      0.0
+    ],
+    [
+      "延迟一年且增加建设现金支出",
+      9.409139352041546,
+      21.97112829494749
+    ],
+    [
+      "终值增长下降1个百分点",
+      9.409139352041546,
+      26.299421519915196
+    ]
+  ],
+  "comparison_closes": {
+    "CRWV": [
+      53.13,
+      39.51
+    ],
+    "NBIS": [
+      115.88,
+      81.31
+    ],
+    "QQQ": [
+      679.89,
+      608.45
+    ]
+  },
+  "comparison_sources": {
+    "CRWV": "https://stockanalysis.com/stocks/crwv/history/",
+    "NBIS": "https://stockanalysis.com/stocks/nbis/history/",
+    "QQQ": "https://www.odin500.com/statistic/ticker-daily/qqq"
+  }
+}

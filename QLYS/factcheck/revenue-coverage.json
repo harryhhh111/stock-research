@@ -1,0 +1,32 @@
+{
+  "report": "QLYS/reports/revenue-profit.html",
+  "sha256": "aef3ea629179d3d781a029aa1ed1dfca31f1695eab7bb8a83a6e78236dc1c2d0",
+  "expected": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "actual": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "period_exceptions": {},
+  "errors": []
+}

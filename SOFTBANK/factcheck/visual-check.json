@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "page": "main.html",
+      "width": 1440,
+      "layout": {
+        "width": 1440,
+        "scroll": 1425,
+        "ready": "complete"
+      },
+      "screenshot": "main-desktop.png"
+    },
+    {
+      "page": "main.html",
+      "width": 390,
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "ready": "complete"
+      },
+      "screenshot": "main-mobile.png"
+    },
+    {
+      "page": "industry-position.html",
+      "width": 1440,
+      "layout": {
+        "width": 1440,
+        "scroll": 1425,
+        "ready": "complete"
+      },
+      "screenshot": "industry-position-desktop.png"
+    },
+    {
+      "page": "industry-position.html",
+      "width": 390,
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "ready": "complete"
+      },
+      "screenshot": "industry-position-mobile.png"
+    },
+    {
+      "page": "debt-structure.html",
+      "width": 1440,
+      "layout": {
+        "width": 1440,
+        "scroll": 1425,
+        "ready": "complete"
+      },
+      "screenshot": "debt-structure-desktop.png"
+    },
+    {
+      "page": "debt-structure.html",
+      "width": 390,
+      "layout": {
+        "width": 410,
+        "scroll": 410,
+        "ready": "complete"
+      },
+      "screenshot": "debt-structure-mobile.png"
+    }
+  ],
+  "navigation": "卡片焦点、点击及返回通过",
+  "offline": "file URL 无网络正文依赖",
+  "print": "A4 生成；另检查渲染预览"
+}

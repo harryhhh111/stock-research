@@ -1,0 +1,33 @@
+{
+  "model_type": "研究者前瞻资金压力情景，非公司现金余额预测、非财报现金流量表桥",
+  "unit": "JPY trillion",
+  "window": "以2026-09-30头寸为起点，观察至2027-09-30；Arm冲击在付款日前发生",
+  "facts": {
+    "effective_cash": 4.4591,
+    "undrawn_line": 0.5114,
+    "oct1_openai_paid": 1.5796,
+    "next_12_month_bonds": 0.5802,
+    "arm_pledged_shares": 769029000,
+    "arm_facility_USD": 25000000000,
+    "fx_JPY_per_USD": 157.35,
+    "openai_loan_USD": 10000000000
+  },
+  "assumptions": {
+    "arm_price_USD": 100,
+    "arm_trigger_LTV": 0.3,
+    "arm_restore_LTV": 0.2,
+    "net_essential_outflows_12m": 1.0,
+    "minimum_buffer": 0.75,
+    "openai_extra_cash_collateral_A": 0.5,
+    "other_unrefinanced_bank_principal_B": 0.5,
+    "new_debt_available": 0.0,
+    "avoidable_investment_spend": 0.0,
+    "existing_cash_collateral_offset_B": 0.0
+  },
+  "boundaries": "全部头寸先按可动用、额度可提取处理。其他必要净支出1万亿为纯假设，已扣母公司股息等非卖资产现金流入，且排除下列单列本金、追保及已付OpenAI款；没有叠加集团CFO。无新增可撤回投资。A中母公司选择保Arm；B中不援助Arm，OpenAI贷款假设按条款全额提前还款，不再另加同笔贷款的追保0.5。OpenAI其他未来融资不自动视为软银义务。 B另假设没有可抵用的既有现金抵押；如有应从净还款中扣减。",
+  "sources": {
+    "cash_and_bonds": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf Finance26/20/43",
+    "payment": "https://group.softbank/en/news/press/20261001",
+    "arm_contract": "https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf PDF69–70 footnote5"
+  }
+}

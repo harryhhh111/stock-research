@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategy（MSTR）｜现金、融资与资本配置</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.simple-chart{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.simple-chart figcaption{font-weight:700;margin-bottom:10px}.chart-row{display:grid;grid-template-columns:minmax(88px,0.9fr) 3fr minmax(66px,0.6fr);gap:8px;align-items:center;margin:5px 0;font-size:13px}.chart-row b{text-align:right;font-variant-numeric:tabular-nums}.bar-track{position:relative;height:15px;background:#edf1f3}.bar-track i{position:absolute;top:0;bottom:0}.bar-track.diverge:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #687982}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.scenario-grid article{padding:8px 12px;background:#eef6f8;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.scenario-grid h3,.scenario-grid p{margin:6px 0}.scenario-grid span{display:inline-block}.table-wrap caption{font-weight:650}.table-wrap small{color:var(--muted);white-space:nowrap}@media print{.simple-chart,.scenario-grid article{-webkit-print-color-adjust:exact;print-color-adjust:exact}.chart-row b{color:#111}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+    <h1>Strategy（MSTR）｜现金、融资与资本配置</h1>
+    <p class="dek">投入花到哪里，现金能否覆盖？</p>
+    <div class="tags"><span>整理 2026-12-07</span><span>财报 2026 Q3 · 2026-09-30</span><span>行情 2026-12-04 美东收盘</span></div>
+  </header>
+<p class="answer">Strategy 的大额现金来源是证券发行。2026 年前九个月 21.19 B 美元普通股和优先股发行收款，远高于 14.267 M 美元经营现金流。新增现金主要用于 BTC、短期美元投资及高顺位证券付款。</p>
+<section id="cash-capital"><h2>现金用途与期初期末勾稽</h2>
+<p>2026 年前九个月合并现金流量表，B 美元表示十亿美元，M 美元表示百万美元。下图用单一金额比例对比现金用途，分开列示 BTC 购买、短期投资申购、回购、偿本和股息。短期投资申购使现金减少但仍属于美元流动资产的一部分。</p>
+<figure class="simple-chart" id="cash-uses"><figcaption>2026 9M 主要现金用途，流出金额以正数展示（B 美元）</figcaption><div class="chart-row"><span>购入 BTC</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:100.00000%;background:#22736e"></i></div><b>+14.260</b></div><div class="chart-row"><span>申购短期投资</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:26.18685%;background:#22736e"></i></div><b>+3.734</b></div><div class="chart-row"><span>债券偿还</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:9.66781%;background:#22736e"></i></div><b>+1.379</b></div><div class="chart-row"><span>优先股回购</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:9.41339%;background:#22736e"></i></div><b>+1.342</b></div><div class="chart-row"><span>优先股股息</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:7.35122%;background:#22736e"></i></div><b>+1.048</b></div><div class="chart-row"><span>现金购建资产</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:0.02231%;background:#22736e"></i></div><b>+0.003</b></div></figure>
+<div class="table-wrap " tabindex="0"><table id="cash-bridge"><caption>2026 9M 合并现金流量表，含受限现金</caption><thead><tr><th scope="col">现金桥项目</th><th scope="col">现金变动/余额（M 美元）</th></tr></thead><tbody><tr><th scope="row">期初现金（含受限）</th><td>2,303.343</td></tr><tr><th scope="row">经营净现金流</th><td>14.267</td></tr><tr><th scope="row">买入 BTC</th><td>-14,260.194</td></tr><tr><th scope="row">出售 BTC</th><td>431.763</td></tr><tr><th scope="row">购建固定资产现金支出</th><td>-3.181</td></tr><tr><th scope="row">短期投资申购</th><td>-3,734.296</td></tr><tr><th scope="row">短期投资出售及到期</th><td>337.590</td></tr><tr><th scope="row">普通股发行收款</th><td>13,658.465</td></tr><tr><th scope="row">普通股发行费用</th><td>-16.023</td></tr><tr><th scope="row">优先股发行收款</th><td>7,534.966</td></tr><tr><th scope="row">优先股发行费用</th><td>-16.278</td></tr><tr><th scope="row">优先股回购</th><td>-1,342.367</td></tr><tr><th scope="row">优先股现金股息</th><td>-1,048.298</td></tr><tr><th scope="row">期权及员工购股款</th><td>26.686</td></tr><tr><th scope="row">债券偿还</th><td>-1,378.649</td></tr><tr><th scope="row">其他有担保债务偿本</th><td>-0.449</td></tr><tr><th scope="row">汇率影响</th><td>-4.218</td></tr><tr><th scope="row">期末现金（含受限）</th><td>2,503.127</td></tr></tbody></table></div>
+<p>期初 2,303.343 M ＋ CFO 14.267 M − 投资净流出 17,228.318 M ＋ 融资净流入 17,418.053 M − 汇兑 4.218 M ＝ 期末 2,503.127 M。现金桥以现金、现金等价物和受限现金为边界，不计短期投资余额。资金来源到用途缺少逐笔资金归属，图用按真实符号的现金桥，避免将股东每笔认购款直连某项 BTC 成交。2025 10-K 的期末现金为 2,303.344 M，2026 10-Q 期初列 2,303.343 M，差 0.001 M，桥用同一份 10-Q 值。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">三季报现金流量表</a></p>
+<figure class="simple-chart"><figcaption>2026 9M 现金桥，以期初现金为第一项（B 美元）</figcaption><div class="note">横轴 0.0 至 19.7；零点位于刻度宽度的 0.0%。</div><div class="chart-row"><span>期初现金</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:11.67097%;background:#22736e"></i></div><b>+2.303</b></div><div class="chart-row"><span>经营净流量</span><div class="bar-track" aria-hidden="true"><i style="left:11.67097%;width:0.07229%;background:#22736e"></i></div><b>+0.014</b></div><div class="chart-row"><span>融资净流量</span><div class="bar-track" aria-hidden="true"><i style="left:11.74326%;width:88.25674%;background:#22736e"></i></div><b>+17.418</b></div><div class="chart-row"><span>投资净流量</span><div class="bar-track" aria-hidden="true"><i style="left:12.70464%;width:87.29536%;background:#a64b2a"></i></div><b>-17.228</b></div><div class="chart-row"><span>汇率影响</span><div class="bar-track" aria-hidden="true"><i style="left:12.68327%;width:0.02137%;background:#a64b2a"></i></div><b>-0.004</b></div><div class="chart-row"><span>结果</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:12.68327%;background:#194e72"></i></div><b>+2.503</b></div></figure>
+<h3>净利润到经营现金</h3>
+<p>2026 前三季度现金桥另一边是合并净亏损 −1,229.326 M，加回数字资产损失 +1,858.452 M、扣除递延税调整 −520.809 M，其余调节及营运资金净额 −94.050 M，得 CFO +14.267 M。公司把同比改善 +59.879 M 主要归因于现金利息收入增加约 79.2 M，其余净拖累约 19.3 M。Q3 当季 CFO 仅 4.417 M，归母前净利润 19,532.972 M，差异主要源自非现金 BTC 重估。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">三季报现金流量表和 MD&amp;A</a></p>
+</section>
+<section id="cash-base"><h2>经营现金流、股东分配与融资历史</h2>
+<div class="table-wrap " tabindex="0"><table id="annual-cash-flow"><caption>已付现金（M 美元）</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th></tr></thead><tbody><tr><th scope="row">经营现金流 CFO</th><td>12.712</td><td>-53.032</td><td>-67.241</td></tr><tr><th scope="row">已付购建固定资产</th><td>2.938</td><td>2.978</td><td>8.212</td></tr><tr><th scope="row">已付购建资产预付款</th><td>0.000</td><td>10.500</td><td>37.000</td></tr><tr><th scope="row">现金资本开支</th><td>2.938</td><td>13.478</td><td>45.212</td></tr><tr><th scope="row">自由现金流 FCF</th><td>9.774</td><td>-66.510</td><td>-112.453</td></tr><tr><th scope="row">优先股现金股息</th><td>0.000</td><td>0.000</td><td>381.367</td></tr></tbody></table></div>
+<div class="table-wrap " tabindex="0"><table id="quarter-cash-flow"><caption>已付现金（M 美元）</caption><thead><tr><th scope="col">指标</th><th scope="col">2025 Q4</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">经营现金流 CFO</th><td>-21.629</td><td>13.989</td><td>-4.139</td><td>4.417</td></tr><tr><th scope="row">已付购建固定资产</th><td>0.584</td><td>0.952</td><td>1.767</td><td>0.462</td></tr><tr><th scope="row">已付购建资产预付款</th><td>10.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr><th scope="row">现金资本开支</th><td>10.584</td><td>0.952</td><td>1.767</td><td>0.462</td></tr><tr><th scope="row">自由现金流 FCF</th><td>-32.213</td><td>13.037</td><td>-5.906</td><td>3.955</td></tr><tr><th scope="row">优先股现金股息</th><td>183.445</td><td>229.527</td><td>399.648</td><td>419.123</td></tr></tbody></table></div>
+<p>FCF＝CFO−实际购建固定资产现金，包含财报单列的购建预付款，扣除金额以正数列。BTC 交易属于投资现金流，未进入固定资产 CapEx。2025 Q4／2026 Q2／2026 Q3 以年报与 9M、H1 与 Q1、9M 与 H1 的累计差分复算。TTM CFO −7.362 M，现金 CapEx 13.765 M，FCF −21.127 M。2026 Q3 CFO 环比改善 8.556 M、FCF 改善 9.861 M；2025 Q3 CFO −8.310 M、现金 CapEx 7.797 M、FCF −16.107 M，2026 Q3 分别改善 12.727、减少 7.335、改善 20.062 M。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm">2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/mstr-20260331.htm">2026 Q1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000044/mstr-20260630.htm">2026 Q2</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">2026 Q3</a></p>
+<h3 id="capital-allocation">融资、现金投入和股数</h3>
+<div class="table-wrap " tabindex="0"><table><caption>资本用途和来源（M 美元）</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th></tr></thead><tbody><tr><th scope="row">买入 BTC</th><td>1,902.299</td><td>22,072.759</td><td>22,467.083</td></tr><tr><th scope="row">普通股发行收款</th><td>2,029.214</td><td>16,363.023</td><td>16,271.959</td></tr><tr><th scope="row">优先股发行收款</th><td>0.000</td><td>0.000</td><td>7,036.110</td></tr><tr><th scope="row">投资现金净流量</th><td>-1,905.237</td><td>-22,086.237</td><td>-22,512.295</td></tr><tr><th scope="row">融资现金净流量</th><td>1,889.886</td><td>22,132.641</td><td>24,843.527</td></tr><tr><th scope="row">已付利息（全口径）</th><td>41.229</td><td>44.571</td><td>46.525</td></tr></tbody></table></div>
+<p>2026 年前九个月优先股现金分派 1,048.298 M、优先股回购 1,342.367 M、可转债现金偿还 1,378.649 M。11 月 23–29 日另有 STRC 回购 227.1 M，及普通股净融资 22.8 M。回购授权和 ATM 剩余额度是可选择的资金管理工具。财报期间 A＋B 普通股由 2025 年末 312.062 M 股升至 2026-09-30 的 421.978 M 股，净增 109.916 M、增幅 35.22%。同期 BTC 从 672,500 到 847,666，增幅 26.05%，按基本股数的毛 BTC/股约下降 6.78%；这是本报告期末实股复算，和公司使用假设稀释股数的 BTC Yield 不同口径。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">股东权益变动及融资附注</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm">11 月 30 日 8-K</a></p>
+<h3 id="balance-sheet">资产负债余额</h3>
+<div class="table-wrap " tabindex="0"><table><caption>各期末余额（M 美元，股数和币数另标）</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">现金及等价物</th><td>46.817</td><td>38.117</td><td>2,301.470</td><td>2,501.456</td></tr><tr><th scope="row">短期投资</th><td>0.000</td><td>0.000</td><td>0.000</td><td>3,404.457</td></tr><tr><th scope="row">流动计息债务</th><td>0.483</td><td>0.517</td><td>31.313</td><td>1,045.669</td></tr><tr><th scope="row">非流动计息债务</th><td>2,182.108</td><td>7,191.158</td><td>8,158.842</td><td>5,669.745</td></tr><tr><th scope="row">计息债务总额</th><td>2,182.591</td><td>7,191.675</td><td>8,190.155</td><td>6,715.414</td></tr><tr><th scope="row">净债务</th><td>2,135.774</td><td>7,153.558</td><td>5,888.685</td><td>809.501</td></tr><tr><th scope="row">非流动经营租赁负债</th><td>61.086</td><td>56.403</td><td>46.135</td><td>60.813</td></tr><tr><th scope="row">股东权益</th><td>2,164.972</td><td>18,229.984</td><td>44,123.458</td><td>55,441.226</td></tr><tr><th scope="row">A 类普通股（M 股）</th><td>149.041</td><td>226.138</td><td>292.422</td><td>402.338</td></tr><tr><th scope="row">B 类普通股（M 股）</th><td>19.640</td><td>19.640</td><td>19.640</td><td>19.640</td></tr><tr><th scope="row">持有 BTC（枚）</th><td>189,150</td><td>447,470</td><td>672,500</td><td>847,666</td></tr></tbody></table></div>
+<p>债务使用资产负债表账面值，净债务＝计息债务−现金等价物−短期投资。优先股位于偿付顺位中，估值页单扣。与采购承诺分列；2026 Q3 财报说明云托管、软件采购、飞机交付和不可撤销经营租赁的合同义务，未见完整逐日付款金额表。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000095017025021814/mstr-20241231.htm">FY2024 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm">FY2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">Q3 附注及合约义务</a></p>
+</section>
+<section id="financing"><h2>利息、优先股与最早回售窗口</h2>
+<p>母公司六批无担保优先可转债于 2026-09-30 尚有 6,713.659 M 面值，其中两批票息为零，合计 3,500 M。另有约每月 0.3 M 本息的有担保债务；季末 BTC 披露均未质押。两批零息债也可在约定时点要求现金回售。四批付息券一年合同票息约 34.59 M，前三季度实际已付可转债利息 25.6 M。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">10-Q 附注 6、流动性及回售日历</a></p>
+<div class="table-wrap " tabindex="0"><table><caption>2026-09-30 可转债面值与现金回售日历</caption><thead><tr><th scope="col">债券</th><th scope="col">本金（M 美元）</th><th scope="col">票息</th><th scope="col">回售日</th><th scope="col">到期日</th></tr></thead><tbody><tr><th scope="row">2028</th><td>1,010.000</td><td>0.625%</td><td>2027-09-15</td><td>2028-09-15</td></tr><tr><th scope="row">2029</th><td>1,500.000</td><td>0%</td><td>2028-06-01</td><td>2029-12-01</td></tr><tr><th scope="row">2030A</th><td>800.000</td><td>0.625%</td><td>2028-09-15</td><td>2030-03-15</td></tr><tr><th scope="row">2030B</th><td>2,000.000</td><td>0%</td><td>2028-03-01</td><td>2030-03-01</td></tr><tr><th scope="row">2031</th><td>603.659</td><td>0.875%</td><td>2028-09-15</td><td>2031-03-15</td></tr><tr><th scope="row">2032</th><td>800.000</td><td>2.250%</td><td>2029-06-15</td><td>2032-06-15</td></tr></tbody></table></div>
+<p>STRF、STRC、STRE、STRK 为累计股息，STRD 为非累计且未宣派无需补付。STRK 可用普通股付股息。2026 Q3 季度末表列年率依次是 10%、12%、10%、8%、10%。跳息可短期节省现金，同时可能累积权益索取权、限制低顺位证券的分派并妨碍再融资。对债务的合同付款、已宣派优先股股息与未来股息预期分别跟踪。</p>
+<h3 id="liquidity">付款情景与缓冲</h3>
+<p class="warn">最新专项在原试算之上补入 9 月末有担保债务本金 39.894 M，并区分董事会指定储备与灵活美元现金。按最新专项的无再融资情景，首笔全额回售后余额约 2,371 M。下方为前一版试算，较远的回售窗口使用新专题。<a href="bubble-risk.html#stress-test">读取最新回售压力测试</a></p>
+<p>基准 2026-11-29。公司披露 USD Reserve 3,715 M、可用于更广用途的 USD Cash 811 M，合计 4,526 M；预计全年优先股股息及债息共约 1,380 M。披露的 3.28 年系 4,526÷1,380，未扣潜在回售本金。假设股息平滑支付，合同票息按日期，另计每月 0.3 M 有担保债务本息。模型不计新增发行、BTC 变现或软件现金投入。压测把可用余额限于专门储备、年支出提高到 1,650 M，并在首次回售日叠加假设 600 M 运营及现金用途冲击。<a href="https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf#page=9">11 月 29 日投资者简报</a></p>
+<div class="table-wrap " tabindex="0"><table><caption>模拟可支配余额（M 美元）；均未计外部资金</caption><thead><tr><th scope="col">情景</th><th scope="col">30 天</th><th scope="col">90 天</th><th scope="col">180 天</th><th scope="col">首笔回售日后</th><th scope="col">365 天</th></tr></thead><tbody><tr><th scope="row">基准，未回售</th><td>4,406</td><td>4,184</td><td>3,843</td><td>3,419</td><td>3,142</td></tr><tr><th scope="row">无再融资，全额回售</th><td>4,406</td><td>4,184</td><td>3,843</td><td>2,409</td><td>2,132</td></tr><tr><th scope="row">专门储备与额外冲击</th><td>3,573</td><td>3,307</td><td>2,899</td><td>784</td><td>451</td></tr></tbody></table></div>
+<p>再融资关门且首笔全额回售时，2027-09-15 模拟余额 2,409 M，距离 12 个月缓冲仍有约 1,029 M。压力情景在当日首次低于缓冲至 784 M，至一年期末仍有 451 M。若从 2027 年初持续出现折价融资与回购消耗美元资金，或公司开始依靠大量卖币覆盖常规分派，应上调观察优先级。2028 年可回售本金另有 4,903.659 M，是下一道更大的关口；该金额不能与同一笔债券法定到期重复加总。</p>
+<p>股息平滑假设无法识别日内或单一付款先后，云采购、飞机和实际营运支出缺少可用日级表，模型区间只覆盖已列事项。S&amp;P 2025-10-20 首评主体 B−，缺少可信、同口径的新近债券利差或 CDS 时间序列，无法量化市场隐含违约概率。<a href="https://www.spglobal.com/ratings/en/products/solutions/digital-assets">S&amp;P 评级事件</a></p><p><a href="../factcheck/2026-12-07-liquidity-check.json">压力测试逐期输出</a> · <a href="../factcheck/verify_liquidity.py">现金余额复算脚本</a></p>
+</section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>现金底表和桥按原报表金额复核，现金压力以独立日序列情景复算。下一次周报重点查美元资产、STRC 净回购和 BTC 变现是否加速，领先于现金耗尽情景。</p></section>
+</main>
+</body>
+</html>

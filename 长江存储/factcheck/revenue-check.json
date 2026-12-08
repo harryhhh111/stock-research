@@ -1,0 +1,48 @@
+{
+  "report": "长江存储/reports/revenue-profit.html",
+  "sha256": "499756a3f7a756bf408714c72e43c8f17dd91ae80145561117d6fca376cfdb47",
+  "expected": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1"
+    ]
+  },
+  "actual": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2026Q1"
+    ]
+  },
+  "period_exceptions": {
+    "2025Q2": {
+      "kind": "undisclosed",
+      "source": "上交所 2026-08-21 申报稿 PDF 第25、142–146、159–161页及德勤审计报告 PDF 第10、12页；2026-12-02 复核项目披露页 https://star.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2251",
+      "reason": "已核发行人公开申报文件仅列年度及2026 Q1，缺2025年可拆季的累计与单季合并底表。",
+      "impact": "无法拆出该季的集团、产品及现金流，无法计算对应环比；2025 Q1 也缺，无法计算2026 Q1同比及TTM。"
+    },
+    "2025Q3": {
+      "kind": "undisclosed",
+      "source": "上交所 2026-08-21 申报稿 PDF 第25、142–146、159–161页及德勤审计报告 PDF 第10、12页；2026-12-02 复核项目披露页 https://star.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2251",
+      "reason": "已核发行人公开申报文件仅列年度及2026 Q1，缺2025年可拆季的累计与单季合并底表。",
+      "impact": "无法拆出该季的集团、产品及现金流，无法计算对应环比；2025 Q1 也缺，无法计算2026 Q1同比及TTM。"
+    },
+    "2025Q4": {
+      "kind": "undisclosed",
+      "source": "上交所 2026-08-21 申报稿 PDF 第25、142–146、159–161页及德勤审计报告 PDF 第10、12页；2026-12-02 复核项目披露页 https://star.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2251",
+      "reason": "已核发行人公开申报文件仅列年度及2026 Q1，缺2025年可拆季的累计与单季合并底表。",
+      "impact": "无法拆出该季的集团、产品及现金流，无法计算对应环比；2025 Q1 也缺，无法计算2026 Q1同比及TTM。"
+    }
+  },
+  "errors": []
+}

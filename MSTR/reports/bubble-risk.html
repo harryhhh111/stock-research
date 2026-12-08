@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strategy（MSTR）｜泡沫与偿付风险</title><style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+</style></head><body><main>
+<header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Strategy（MSTR）｜泡沫与偿付风险</h1><div class="tags"><span>整理 2026-12-07</span><span>市场 2026-12-04 美东收盘</span><span>财库快照 2026-11-29</span><span>债务底表 2026-09-30</span></div></header>
+<section id="risk-verdict">
+<p class="answer"><strong>判断</strong> Strategy 曾靠融资扩张放大持币敞口。当前普通股净储备溢价已薄，优先股折价使新增融资变贵。首笔可转债回售有模型缓冲，较早的潜在本金缺口落在 2028 年 3 月。</p>
+<p><strong>最强证据</strong> 3 月 9–15 日募集约 15.76 亿美元并买入 22,337 枚 BTC。11 月 23–29 日没有新增优先股发行，花了 2.271 亿美元回购 STRC，美元资产从 48.18 亿降至 45.26 亿。12 月 4 日 STRC 收于 87.06 美元，明显低于公司约 99–100 美元的交易目标。</p>
+<p><strong>升级条件</strong> 若 2028 年 3 月 1 日前，确认的回售量及应付现金超过母公司可用余额，且无已落实再融资或能按期结算的 BTC 净变现安排，应提高偿付预警。若 2027 年 9 月首笔回售后资金已低于 12 个月支出缓冲，则提前复核 2028 年融资。</p>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526107263/mstr-20260223.htm">3 月 16 日 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm">11 月 30 日 8-K</a> · <a href="https://finance.yahoo.com/quote/STRC/history/">STRC 行情</a></p>
+</section>
+<section id="funding-feedback"><h2>泡沫机制在哪一层</h2>
+<p><strong>可验证的正反馈。</strong> 普通股净发行价格高于净储备每股时，发行可提高每股净储备。优先股靠近面值时，大规模融资买 BTC 的成本较低。BTC 上行扩大资产覆盖，为下一轮融资创造空间。2025 年实际买币 224.67 亿美元，主要资金来自普通股、优先股和可转债；2026 年 3 月样本进一步给出同一周发行到买币的链路。公司公告能验证它放大持仓的能力，推动全市场 BTC 价格的幅度仍未知。</p>
+<div class="table-wrap" tabindex="0"><table class="narrative"><caption>两次资金配置对照 · 美元</caption><thead><tr><th>披露区间</th><th>发行</th><th>买币</th><th>回购与美元资产</th></tr></thead><tbody>
+<tr><th>2026-03-09 至 03-15</th><td>STRC 净募 11.804 亿，MSTR 净募 3.960 亿</td><td>22,337 枚，15.7 亿，来源为 ATM</td><td>本行对照当周明确披露的发行与买币</td></tr>
+<tr><th>2026-11-23 至 11-29</th><td>MSTR 净募 2,280 万，优先股发行 0</td><td>1,195 枚，7,150 万，另用自有美元现金 4,870 万</td><td>回购 STRC 2.271 亿，支付优先股股息 1,710 万，美元资产减少约 2.92 亿</td></tr>
+</tbody></table></div>
+<p><strong>正在发生的逆转。</strong> 11 月末公司仍能发行普通股。同期回购 2,316,243 股 STRC 缩减约 2.316 亿美元名义索取权，较已付现金多约 452 万美元。若 12% 股息率维持且足额支付，年股息可少约 2,779 万美元。回购降低未来股息，同时消耗当期可动用美元。普通股 ATM 剩余额度取决于市场成交，未纳入已落实资金。</p>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm">FY2025 10-K 现金流讨论</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm">11 月 23 日 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm">11 月 30 日 8-K</a></p>
+</section>
+<section id="market-pricing"><h2>普通股估值与优先股融资价格</h2>
+<p>公司披露的每股净储备倍数从 10 月 30 日收盘约 1.11 倍，降到 11 月 27 日约 0.97 倍。按 11 月 29 日持仓、现金与证券名义价值，用 12 月 4 日 BTC 同刻价 48,707.17 和 MSTR 64.40 复算，约为 <strong>1.03 倍</strong>，净储备约 <strong>62.43 美元／稀释股</strong>。模型未计软件终值、处置税费或融资选择权。BTC 存量价值较历史购入总成本低约 35.4%。</p>
+<div class="table-wrap" tabindex="0"><table><caption>固定同一资产结构，净发行 10 亿美元普通股</caption><thead><tr><th>每股净发行价</th><th>发行后净储备／股</th><th>较发行前</th></tr></thead><tbody><tr><th>$50.00</th><td>$61.89</td><td>−$0.55</td></tr><tr><th>$64.40</th><td>$62.50</td><td>+$0.07</td></tr><tr><th>$80.00</th><td>$62.93</td><td>+$0.49</td></tr></tbody></table></div>
+<p>公式为（原净储备＋净筹款）÷（原稀释股数＋净筹款÷净发行价）。按该快照，低于约 62.43 美元的净发行会摊薄每股净储备。BTC 下跌 10%、高顺位索取权固定时，净储备静态下跌约 15.3%。</p>
+<p><strong>STRC 显示融资压力。</strong> 11 月 27 日至 12 月 4 日，原始收盘价从 98.90 跌到 87.06，按调整收盘价复算下跌 11.75%。辅助参照 HYG 同期价格下跌 0.34%，其债券组合和优先股顺位不同。若每年每股现金分派仍为 12 美元，STRC 当期收益率从 12.13% 升到 13.78%。按 87.06 美元假设新发，融资现金低于新增至少 100 美元的优先索取权。二级价格不保证新发成交，不能作为债券利差或 CDS。12 月 7 日美东 03:20 的隔夜报价曾回升到 91.70，仍低于目标区间。</p>
+<p><a href="https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6ae8102a4ea2fd5ca62f3e51/MSTR_Investor_Briefing_As_of_2026-11-01.pdf#page=3">11 月 1 日公司简报</a> · <a href="https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf">11 月 29 日公司简报</a> · <a href="valuation.html#valuation">同刻净储备估值</a> · <a href="https://finance.yahoo.com/quote/STRC/history/">STRC 行情</a> · <a href="https://chartexchange.com/symbol/nyse-hyg/historical">HYG 行情</a></p>
+</section>
+<section id="payment-calendar"><h2>偿付主体、担保与付款日期</h2>
+<p>母公司六批可转债均为无担保优先债。子公司有 2022 年有担保贷款，母公司有 2025 年资本资产贷款，抵押物均为非 BTC 资产。9 月末 847,666 枚 BTC 均未质押。部分子公司持币，转移资金到母公司依赖现金位置及法定分派能力。当前未识别出以某个 BTC 价格自动追保的条款。BTC 约 16,937 美元是简化普通股净储备归零的算术价；实际信用事件按合同付款及加速条款判断。</p>
+<div class="table-wrap" tabindex="0"><table class="narrative"><caption>已识别付款与回售 · 百万美元</caption><thead><tr><th>时间</th><th>责任</th><th>金额和状态</th></tr></thead><tbody>
+<tr><th>2026 Q4、2027 年 6 月</th><td>母公司、全资子公司的非 BTC 抵押贷款</td><td>9 月末本金合计 39.894，母公司部分额度 31.1。未确认最新剩余额或结清日，模型保守预留全额。</td></tr>
+<tr><th>每年 3、6、9、12 月相应票息日</th><td>母公司有息可转债</td><td>四批票息初始约 34.6／年。还本后停止该批票息。</td></tr>
+<tr><th>2026 年 12 月及后续</th><td>母公司优先股</td><td>12 月 STRC 已宣派；后续取决于条款和董事会。以公司约 1,380／年总分派和债息，扣去可转债票息后推算。</td></tr>
+<tr><th>2027-09-15</th><td>2028 可转债首次可回售</td><td>1,010，附条件。法定到期 2028-09-15。</td></tr>
+<tr><th>2028-03-01</th><td>2030B 零息票首次可回售</td><td>2,000，附条件。法定到期 2030-03-01。</td></tr>
+<tr><th>2028-06-01、2028-09-15</th><td>2029、2030A、2031 可转债首次可回售</td><td>分别 1,500 和 1,403.659。2028 年首次可回售合计 4,903.659。</td></tr>
+</tbody></table></div>
+<p>11 月 29 日美元资产 4,526 M，其中 3,715 M 专供优先股股息及债息，动用作本金需董事会授权。另 811 M 为灵活美元现金。专门储备约覆盖 32.3 个月预期股息及债息，两者合计 39.4 个月，均未扣本金。BTC 变现授权仍须转为按期到账的净所得。经营现金、租赁、飞机和云采购缺少可用的日级付款表。</p>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">三季报附注 6、合同义务及风险</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526462151/mstr-20261116.htm">12 月已宣派股息</a> · <a href="https://www.strategy.com/press/strategy-announces-digital-credit-capital-framework_06-29-2026">储备与变现政策</a></p>
+</section>
+<section id="stress-test"><h2>什么条件下会出现补资缺口</h2>
+<p>三种情景从 11 月 29 日美元资产 4,526 M 起步，假设董事会允许在需要时动用专门储备支付本金，且无新增融资、售币、净经营现金流或额外回购。基准按法定到期偿付。融资受阻情景假设首个回售日全额现金回售。压力情景把年度预期股息及利息提高到 1,650 M，并在首笔回售日叠加 600 M 净支出。可转债利息按票息日支付，其余预期股息按日平滑。担保贷款在披露窗口预留本金和 2 M 利息。负值为模拟所需补资金额。</p>
+<div class="table-wrap" tabindex="0"><table><caption>各窗口期末余额，单位 M 美元。首次回售日为 2027-09-15。</caption><thead><tr><th>情景</th><th>30 天</th><th>90 天</th><th>180 天</th><th>首次回售</th><th>365 天</th><th>2028-03-01</th><th>2028-06-01</th><th>2028-09-15</th></tr></thead><tbody><tr><th scope="row">法定到期基准</th><td>4,406</td><td>4,154</td><td>3,814</td><td>3,381</td><td>3,104</td><td>2,752</td><td>2,405</td><td>987</td></tr><tr><th scope="row">再融资受阻</th><td>4,406</td><td>4,154</td><td>3,814</td><td>2,371</td><td>2,094</td><td>-258</td><td>-2,102</td><td>-3,910</td></tr><tr><th scope="row">支出与回售压力</th><td>4,384</td><td>4,088</td><td>3,681</td><td>1,556</td><td>1,224</td><td>-1,196</td><td>-3,109</td><td>-4,996</td></tr></tbody></table></div>
+<p><strong>2027 年 9 月。</strong> 无再融资并全额回售后剩约 2,371 M，还可承受约 991 M 额外净支出才低于 12 个月缓冲。若专门储备不获准支付本金，11 月 29 日灵活美元现金较首笔回售本金少约 199 M，尚未扣其他用途。压力情景在首次回售日跌破缓冲。</p>
+<p><strong>2028 年 3 月。</strong> 无再融资、无售币且全额回售时，3 月 1 日首次转负约 258 M；压力情景缺约 1,196 M。按 BTC 每枚 35,000 美元、2% 变现折损且未计税估算，无再融资情景需在此前卖约 7,513 枚，9 月累计缺口对应约 114,008 枚；若价格为 25,000 美元，分别约 10,518 和 159,611 枚。若有提前成交、结算并可合法上划的资金，模型缺口可以被填补。</p>
+</section>
+<section id="triggers"><h2>什么证据会改变判断</h2>
+<ul><li>STRC 持续折价且没有优先股净发行时，逐周核对成交、USD Reserve、USD Cash、普通股净融资和回购。缺少同口径可转债信用利差和 CDS 序列，未估算市场隐含违约概率。</li><li>若首笔回售后缓冲趋近 12 个月股息及债息，核对董事会调拨、已落实再融资和已结算卖币。</li><li>STRC 回到目标区间且恢复净融资，或融资／BTC 变现所得能按期覆盖早期回售，都会降低近期压力。</li><li>Hyperliquid 的 <code>xyz:MSTR</code> 价格反映合约交易和资金费，本文估值以普通股现货和公司融资条款为基准。</li></ul>
+</section>
+<section class="review" id="verification"><h2>本轮核验</h2><p>最新核得公司资金快照为 11 月 29 日，11 月 30 日披露；查核时 SEC 发行人列表未见更新的同类 8-K。复算了净储备、发行增厚、回购和 30／90／180／365 天、2028 回售窗口。担保小额贷款的精确付款日、实际可调拨现金、后续回售量仍未知。结论仅覆盖 Strategy。</p><p><a href="../factcheck/data/2026-12-07-bubble-risk-input.json">底表与条件</a> · <a href="../factcheck/2026-12-07-bubble-risk-check.json">复算结果</a> · <a href="../factcheck/verify_bubble_risk.py">离线复算脚本</a> · <a href="cash-capital.html#financing">公司融资模块</a></p></section>
+</main></body></html>

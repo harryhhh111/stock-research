@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenRouter 滚动 Top‑20：12 月初用量与挂牌消费额</title>
+<style>
+body{margin:0;color:#172520;background:#f8faf9;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:2rem 1rem 3rem}
+h1,h2{line-height:1.25} h2{margin-top:2rem}
+.meta{color:#45594f} a{color:#145a48}
+.scroll{overflow:auto} table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums}
+caption{text-align:left;margin-bottom:.4rem}
+th,td{text-align:right;padding:.55rem .7rem;border-bottom:1px solid #dbe4de;white-space:nowrap}
+th:first-child,td:first-child{text-align:left} thead{background:#eaf2ee}
+@media print{body{background:#fff}main{padding:0}.scroll{overflow:visible}th,td{padding:.25rem}}
+</style>
+</head>
+<body><main>
+<h1>OpenRouter 滚动 Top‑20 用量与挂牌消费额</h1>
+<p class="meta">更新日 2026-12-01 · 数据截止 2026-11-28 UTC · 每个窗口为含终点的最近 30 日</p>
+<p><strong>11 月已经超过 7 月的月度采样高点。</strong>截至 11 月 28 日，Top‑20 用量为 <strong>829.743T Token</strong>，挂牌消费额情景为 <strong>5.522 亿美元</strong>，比 7 月 10 日高 76.1%。7 月 10 日是旧月度表里最高的采样点。逐日复算后，9 月 22 日窗口已高于它，7 月 10 日至 11 月 28 日之间的最高值出现在 11 月 25 日，为 5.665 亿美元。</p>
+
+<h2 id="windows">各窗口用量与消费额</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="各滚动窗口数据表">
+<table>
+<caption>按总 Token 选出 Top‑20。T 为万亿，金额为百万美元。</caption>
+<thead><tr><th scope="col">窗口终点（UTC）</th><th scope="col">公开 Token（T）</th><th scope="col">Top‑20 Token（T）</th><th scope="col">价格覆盖</th><th scope="col">挂牌消费额</th><th scope="col">Claude 消费额</th></tr></thead>
+<tbody>
+<tr><th scope="row">2026-07-10</th><td>203.439</td><td>155.947</td><td>94.67%</td><td>313.7</td><td>221.2</td></tr>
+<tr><th scope="row">2026-10-08</th><td>626.811</td><td>485.353</td><td>86.62%</td><td>290.3</td><td>50.5</td></tr>
+<tr><th scope="row">2026-10-10</th><td>640.334</td><td>492.095</td><td>86.61%</td><td>301.1</td><td>62.8</td></tr>
+<tr><th scope="row">2026-11-10</th><td>816.007</td><td>621.146</td><td>97.90%</td><td>480.2</td><td>242.3</td></tr>
+<tr><th scope="row">2026-11-28</th><td>1,035.971</td><td>829.743</td><td>98.43%</td><td><strong>552.2</strong></td><td>276.5</td></tr>
+</tbody>
+</table></div>
+<p>10 月 8 日按最新固定镜像重算，Top‑20 用量由旧版 485.361T 微调至 485.353T，金额四舍五入后仍为 2.903 亿美元。窗口有重叠，表内金额不能相加。</p>
+
+<h2 id="drivers">Claude 回升贡献了多少</h2>
+<p>同取每月 10 日，10 月到 11 月 Top‑20 金额增加 <strong>1.791 亿美元</strong>。Claude Opus 5.5 的用量从 7.845T 升至 30.010T，挂牌价维持每百万输入 / 输出 Token 4 / 20 美元，单项金额增加 <strong>1.773 亿美元</strong>。同期榜单其他条目的净变化约 +180 万美元。</p>
+<p>最新窗口，Opus 5.5 用量第 7、金额第 1，以 28.836T Token 对应 <strong>2.307 亿美元</strong>，贡献 Top‑20 金额的 41.8%。Sonnet 5.5 排第 20，贡献 4,339 万美元。Haiku 5.5 排第 18，贡献 245 万美元。三款 Claude 共占金额的 50.1%，7 月为 70.5%。</p>
+<p>以 7 月为基准，最新窗口金额增加 <strong>2.385 亿美元</strong>，其中 Claude 增加 5,535 万美元，其他模型增加 <strong>1.832 亿美元（77%）</strong>。最新窗口里，10 月 17 日版 DeepSeek V4.1 Flash、Kimi K3.1 Pro、GPT‑6.1 Sol 分别贡献 6,117 万、5,482 万和 5,275 万美元。可定价 Token 的加权挂牌价从 7 月的 2.12 美元降到 0.68 美元/百万 Token。用量扩大足以让情景总额上升。</p>
+
+<h2 id="sources">口径、来源与核验</h2>
+<p>用量取 OpenRouter 每日公开具名 Top‑50。<code>other</code> 只计入公开总量，免费变体按独立条目及零挂牌价处理。某模型跌出每日前 50 的流量无法还原。金额按每日可见 Token 乘以当日或之前最近一笔历史挂牌价，假定 75% 输入、25% 输出。无法匹配历史价格的 Token 留空。11 月 28 日的缺口为 Jev 1.13 的 12.990T Token。公开数据缺少输入/输出拆分、实际折扣、缓存结算和分成，实际消费额和营收未披露。</p>
+<p>用量来源为 <a href="https://github.com/IAPS-AI/OpenRouter-OS-Rankings/blob/f81d49d878c9fca9be957e1582c7ad13a6ca21bd/data/rankings-2026.json">11 月 29 日 OpenRouter 排名镜像快照</a>，字段见 <a href="https://openrouter.ai/docs/cookbook/administration/data-api">OpenRouter 官方说明</a>。挂牌价来源为 <a href="https://github.com/jvrck/openrouterlist/blob/8f041596c2f198470b1104eb99e20cf86ce33f5d/data/history/prices.json">第三方历史价格快照</a>，其中最后一个价格记录日为 11 月 30 日。金额和比例均为自行复算。</p>
+<p>依次将两个快照传入 <code>--ranking-json</code> 和 <code>--price-json</code>，用可重复的 <code>--end</code> 指定窗口终点。<a href="../factcheck/verify_openrouter_rolling_top20.py">复算脚本</a> · <a href="../factcheck/data/openrouter_rolling_top20_2026-11-28.csv">逐模型明细</a> · <a href="../factcheck/data/openrouter_rolling_top20_summary_2026-11-28.csv">窗口汇总</a></p>
+<p>本轮验收覆盖窗口完整性、Token 与分模型金额勾稽、价格覆盖、Claude 变化桥及 7 月 10 日至 11 月 28 日逐日比较。用量镜像截至 11 月 28 日，后续日期尚未纳入。</p>
+</main></body></html>

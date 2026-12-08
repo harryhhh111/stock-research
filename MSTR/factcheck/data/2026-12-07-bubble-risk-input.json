@@ -1,0 +1,39 @@
+{
+  "dollars_unit": "USD million except prices, unless stated",
+  "opening_date": "2026-11-29",
+  "market_date": "2026-12-04",
+  "sources": {
+    "q3": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm",
+    "march": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526107263/mstr-20260223.htm",
+    "nov22": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm",
+    "nov29": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+    "brief": "https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf",
+    "cash_policy": "https://www.strategy.com/press/strategy-announces-digital-credit-capital-framework_06-29-2026",
+    "strc": "https://finance.yahoo.com/quote/STRC/history/",
+    "hyg": "https://chartexchange.com/symbol/nyse-hyg/historical"
+  },
+  "snapshot": {
+    "reserve": 3715, "flexible_cash": 811, "btc": 852500, "debt_notional": 6714,
+    "preferred_notional": 12251, "diluted_shares_m": 433.8, "expected_annual_carry": 1380,
+    "btc_cost": 64300, "strc_rate": 0.12
+  },
+  "market": {"btc": 48707.17, "mstr": 64.4, "strc_start": 98.90, "strc_end": 87.06,
+    "strc_adj_start": 98.65, "strc_adj_end": 87.06, "hyg_start": 76.61, "hyg_end": 76.35},
+  "known_payments_and_option_dates": {
+    "secured_sep30_principal": 39.894,
+    "secured_parent_proxy": 31.1,
+    "secured_interest_reserve": 2,
+    "notes": [
+      {"name":"2028","principal":1010,"rate":0.00625,"coupon_days":["03-15","09-15"],"put":"2027-09-15","maturity":"2028-09-15"},
+      {"name":"2029","principal":1500,"rate":0,"coupon_days":[],"put":"2028-06-01","maturity":"2029-12-01"},
+      {"name":"2030A","principal":800,"rate":0.00625,"coupon_days":["03-15","09-15"],"put":"2028-09-15","maturity":"2030-03-15"},
+      {"name":"2030B","principal":2000,"rate":0,"coupon_days":[],"put":"2028-03-01","maturity":"2030-03-01"},
+      {"name":"2031","principal":603.659,"rate":0.00875,"coupon_days":["03-15","09-15"],"put":"2028-09-15","maturity":"2031-03-15"},
+      {"name":"2032","principal":800,"rate":0.0225,"coupon_days":["06-15","12-15"],"put":"2029-06-15","maturity":"2032-06-15"}
+    ]
+  },
+  "funding_observation": {"strc_repurchase_shares":2316243,"strc_repurchase_cash":227.1,
+     "prior_usd_assets":4818,"common_atm_cash":22.8,"week_btc_bought":1195,"week_btc_cash":71.5,"week_dividends":17.1},
+  "assumptions": {"end":"2028-09-15","higher_annual_carry":1650,"additional_cash_use":600,
+    "btc_sale_haircut":0.02,"stress_btc_prices":[35000,25000]}
+}

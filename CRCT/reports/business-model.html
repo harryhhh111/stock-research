@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cricut 业务模式与客户</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回 Cricut 研究首页</a> · <a href="industry-position.html">行业与竞争</a></p>
+    <h1>Cricut 业务模式与客户</h1>
+    <p class="dek">机器卖出去以后，什么会让用户持续付钱？</p>
+    <div class="tags"><span>第二轮 · 业务模式与客户</span><span>整理于 2026-12-06</span><span>财报截至 2026-09-30</span></div>
+  </header>
+  <p class="answer">Cricut 卖家用裁切机和制作软件，让手作爱好者和小店把设计做成实物。例如，烘焙店可以自己裁切蛋糕插牌和礼品标签。用户先买机器，每次做项目可以继续买胶膜、刀片等耗材，也可以订阅 Cricut Access，获得现成模板、字体和进阶工具。</p>
+
+  <section id="business">
+    <h2>谁付钱，为什么付</h2>
+    <h3>从买机器到多次付款</h3>
+    <ol>
+      <li><strong>机器。</strong> 家庭或小店在零售商、电商或 Cricut 官网购买机器。零售商向 Cricut 进货，终端用户向零售商付款。自营订单由用户直接向 Cricut 付款。Cricut 在发货或交付、控制权转移时确认实物收入，扣除折扣、返利及退货。零售商补货与终端卖出可以跨期。</li>
+      <li><strong>配件与材料。</strong> 用户为项目购买胶膜、热转印材料、刀片等。销量同时受项目频率、每个项目耗材量和选择原厂货的比例影响。这一披露项也含热压机等配件，不能用合计收入直接读出耗材复购率。</li>
+      <li><strong>订阅与数字内容。</strong> 免费 Design Space 支持使用基础素材和上传自己的图案。付费用户可购买单个素材，或直接向 Cricut、经应用商店购买 Access。美国基准价为 Standard 每月 9.99 美元或每年 95.88 美元，Premium 每月 14.99 美元或每年 119.88 美元。公司按服务期分期确认订阅收入，单次素材交付时确认收入，少量机器套装价款也会分配给未来软件服务。<a href="#sec-q3">Q3 10-Q，Business Overview、Revenue 和附注 3、15</a> · <a href="#sec-k">FY2025 10-K，Sales and Distribution</a></li>
+    </ol>
+
+    <h3 id="unit-economics">三笔收入，两套分部毛利</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Cricut 产品线与分部贡献">
+      <table>
+        <caption>Cricut 合并口径。金额为百万美元，占比、毛利率为研究者复算。</caption>
+        <thead><tr><th scope="col">收入来源</th><th scope="col">FY2025 收入</th><th scope="col">FY2025 收入占比</th><th scope="col">2026 Q3 收入</th><th scope="col">分部毛利率 FY2025 / 2026 Q3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">联网机器</th><td>192.444</td><td>27.2%</td><td>未单列</td><td>未单列</td></tr>
+          <tr><th scope="row">配件与材料</th><td>188.937</td><td>26.7%</td><td>未单列</td><td>未单列</td></tr>
+          <tr><th scope="row">Products 小计</th><td>381.381</td><td>53.8%</td><td>102.744</td><td>26.0% / 30.8%</td></tr>
+          <tr><th scope="row">Platform</th><td>327.399</td><td>46.2%</td><td>85.878</td><td>89.0% / 89.9%</td></tr>
+          <tr><th scope="row">集团合计</th><td>708.780</td><td>100.0%</td><td>188.622</td><td>55.1% / 57.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">来源为 <a href="#sec-k">FY2025 10-K 附注 3、16</a> 及 <a href="#sec-q3">2026 Q3 10-Q 附注 15</a>。占比为各项收入 ÷ 集团收入，毛利率为毛利 ÷ 收入，独立四舍五入。机器与配件、材料两行汇入 Products 小计。</p>
+    <p>FY2025 Platform 毛利 291.409 百万美元，占集团毛利 390.431 百万美元的 74.6%。Q3 2026 同口径占 70.9%（77.221 ÷ 108.878）。分部毛利尚需覆盖集团研发、营销及管理开支。全年单次数字内容约占平台收入 2%，剩余主要是订阅，也含少量套装分配的平台服务收入。公司未单列纯订阅收入、硬件或耗材各自的毛利，也未披露价格档位的订阅人数。<a href="#sec-k">FY2025 年报</a> · <a href="#sec-q3">2026 Q3 季报</a></p>
+    <p>产品业务需要先投入代工备货、模具、运输和库存。软件业务要先投入开发、云服务、内容授权及用户支持。2025 年两大供应商占制成品采购的约 66%。Joy、Explore、Maker、Venture、StickerPix 均是集团 Products 的产品线，Access 属 Platform。以上为 Cricut, Inc. 及合并子公司数据，品牌和分部之间没有另计的营业收入，代工厂、零售渠道和小店自己的销售不计入集团收入。<a href="#sec-k">FY2025 10-K，附注 2、16</a> · <a href="#sec-q3">Q3 10-Q，分部口径与成本构成</a></p>
+  </section>
+
+  <section id="customers">
+    <h2>实名客户、履约与回款</h2>
+    <ul>
+      <li><strong>渠道实例 · Target（美国）。</strong> Cricut 在 FY2025 年报名列 Target 为零售伙伴。Target 的公开在售页可核实其零售 Explore 5 Essential Bundle（商品号 94898635），包括可在家制作贴纸、标签和热转印图案的裁切机套装。2026-12-06 核对页面显示 229.00 美元，标示常规价为 249.99 美元。该价格是下游零售报价。Cricut 对 Target 的供货单价、应收期限、当期收入和终端销量均未单列。<a href="#target">Target 实际在售页</a> · <a href="#sec-k">Cricut 年报渠道披露</a></li>
+      <li><strong>商用终端实例 · Coshi Bakery（英国）。</strong> 经营者 Oriana 在 Cricut 2022-02-08 刊出的访谈中说明，她购入 Cricut Maker 后用于为蛋糕裁切插牌和姓名牌，也制作礼品标签。案例已进入实际经营使用，具体购买渠道、成交价、耗材金额及是否订阅未披露。<a href="#coshi">Cricut 官网客户访谈</a></li>
+    </ul>
+    <p>品牌方给部分贸易客户账期，确认收入与回款可能错开。截至 FY2025 年末，三家匿名客户分别占净应收账款的 23%、15% 和 15%，合计 53%。2023–2025 年各年均无单一客户占年度收入超过 10%。后者衡量全年销售，前者衡量期末未回款余额。公开资料无法把匿名应收客户与 Target 等实名零售商对应。<a href="#sec-k">FY2025 年报，附注 2</a></p>
+    <p>订阅等业务存在先收款再履约的情形。2026-09-30 剩余履约义务 54.734 百万美元，等于递延收入余额，主要来自已付订阅，也含机器套装的递延服务。公司预计其中 29.453 百万美元在 2026 年余下时间确认，23.177 百万美元在 2027 年确认，两期约占余额的 96.2%。这笔余额的兑现来自履行已收款义务。未来续订及零售商补货仍需另行跟踪，长周期项目订单分析对当前以零售和订阅为主的模式不适用。<a href="#sec-q3">2026 Q3 10-Q，附注 3</a></p>
+  </section>
+
+  <section id="moat">
+    <h2>用户留下来，Cricut 能多赚哪一笔钱？</h2>
+    <p><strong>软件和硬件配合形成一定转换成本。</strong> 已买的机器、熟悉的 Design Space 操作和保存的项目都会影响换品牌的选择。内容授权、模板及用户分享能缩短做项目的时间。FY2025 公司调查中，35% 新用户最早从亲友得知 Cricut。这支持口碑是获客渠道，但没有逐批获客成本和迁移数据来估计优势有多大。<a href="#sec-k">FY2025 10-K，The Cricut User Journey 与 Competition</a></p>
+    <p><strong>2023 到 2025 年，平台变现增强，实物复购相关收入走弱。</strong> 用 FY2025 10-K 同口径复算，年末 365 天活跃用户从 593.5 万降至 587.1 万（−1.1%），近 90 天动手用户减少 6.0%，付费订阅从 277.0 万增至 309.1 万（+11.6%），平台每活跃用户收入从 52.07 美元升至 55.77 美元（+7.1%）。同期配件和材料收入从 257.823 百万美元降至 188.937 百万美元（−26.7%）。年报将 2025 年 Products 收入减少主要归因于配件和材料销量下降、平均售价下降。同期平台毛利率由 FY2023 的 89.4% 到 FY2025 的 89.0%，维持在约 89%（276.208 ÷ 309.012、291.409 ÷ 327.399）。原厂耗材没有完整锁定，第三方耗材、免费素材、外部设计文件和免费版软件都能分走付费需求。由此能确认平台更能变现，但缺少实际续订和耗材复购数据来验证护城河整体扩大。<a href="#sec-k">FY2025 10-K，经营指标、分拆收入与竞争</a></p>
+    <p><strong>2026 Q3 新机转化仍缺批次证据。</strong> 管理层称新用户前几周的参与有所改善，当季付费人数和较高价选项帮助平台增长。与此同时，全球终端机器销量同比双位数、90 天动手用户只增 0.4%、付费订阅增 2.3%。机器销量含首购、换机与增购，已有用户买第二台也不会因同邮箱而被重复计入活跃数。要估算每卖一台机器能带来多少后续收入，需要新机首购占比、首个项目完成率、试用转付费、续订和购买材料的数据。现有披露无法量化这些环节，也无法区分北美与海外的转换差异。<a href="#management">Q3 电话会讲稿，第 3–6 页</a> · <a href="#sec-q3">Q3 10-Q</a> · <a href="industry-position.html#user-geography">活跃用户地域核验</a></p>
+  </section>
+
+  <section class="review" id="module-review">
+    <h2>本轮核验与下一问</h2>
+    <p>已核对真实采用与在售案例、定价、收入确认、回款、分部毛利及 2023–2025 年用户趋势。分部比例已与合并数据勾稽。公开披露缺新机用户批次、档位分布、各自盈利和客户级金额，无法复算单台机器带来的终身价值。</p>
+    <p><strong>下一轮进入营收与盈利质量。</strong> 先判断三季度新增毛利有多少来自平台经常性收入，多少来自产品放量、促销变化和关税退款等因素，再看节日季之后能否维持。平台需要同时跟踪付费用户数和每活跃用户平台收入，产品端要分别追机器销量、售价与配件材料的变化。<a href="industry-position.html#evidence">当前季度与前期复算</a></p>
+  </section>
+  <section class="sources" id="sources">
+    <h2>来源</h2>
+    <ul>
+      <li id="sec-k"><a href="https://www.sec.gov/Archives/edgar/data/1828962/000182896226000010/crct-20251231.htm">Cricut FY2025 10-K</a>，SEC 2026-03-04 归档。Item 1 渠道和竞争、Item 7 三年经营指标、附注 2、3、16。</li>
+      <li id="sec-q3"><a href="https://www.sec.gov/Archives/edgar/data/1828962/000182896226000058/crct-20260930.htm">Cricut 2026 Q3 10-Q</a>，SEC 2026-11-04 归档。Item 2 业务与定价、关键指标、收入/成本，附注 3、15。</li>
+      <li id="management"><a href="https://investor.cricut.com/static-files/2fb278ad-025b-48ba-9c4f-c63a8c0e0458">Cricut 2026 Q3 电话会讲稿</a>，2026-11-03，管理层说明硬件销量、首周使用和订阅进展。</li>
+      <li id="target"><a href="https://www.target.com/p/-/A-94898635">Target，Explore 5 Essential Bundle</a>，美国在售页，于 2026-12-06 核对。</li>
+      <li id="coshi"><a href="https://cricut.com/blog/gb/orianas-story-using-cricut-with-a-small-bakery-business/">Cricut UK，Coshi Bakery 采用访谈</a>，发布于 2022-02-08。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

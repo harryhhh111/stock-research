@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategy（MSTR）｜业务模式与客户</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.simple-chart{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.simple-chart figcaption{font-weight:700;margin-bottom:10px}.chart-row{display:grid;grid-template-columns:minmax(88px,0.9fr) 3fr minmax(66px,0.6fr);gap:8px;align-items:center;margin:5px 0;font-size:13px}.chart-row b{text-align:right;font-variant-numeric:tabular-nums}.bar-track{position:relative;height:15px;background:#edf1f3}.bar-track i{position:absolute;top:0;bottom:0}.bar-track.diverge:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #687982}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.scenario-grid article{padding:8px 12px;background:#eef6f8;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.scenario-grid h3,.scenario-grid p{margin:6px 0}.scenario-grid span{display:inline-block}.table-wrap caption{font-weight:650}.table-wrap small{color:var(--muted);white-space:nowrap}@media print{.simple-chart,.scenario-grid article{-webkit-print-color-adjust:exact;print-color-adjust:exact}.chart-row b{color:#111}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+    <h1>Strategy（MSTR）｜业务模式与客户</h1>
+    <p class="dek">公司做什么，谁付钱，怎样赚钱？</p>
+    <div class="tags"><span>整理 2026-12-07</span><span>财报 2026 Q3 · 2026-09-30</span><span>行情 2026-12-04 美东收盘</span></div>
+  </header>
+<p class="answer">酒店集团把各门店的经营数据接进 Strategy Cloud，总部和酒店员工用同一套指标查看业务表现，企业为云订阅、部署与支持付费。与此同时，Strategy 在母公司发行证券募集美元，用于配置 BTC 和管理现金，融资端投资者承担按证券条款分配的风险。</p>
+<section id="business"><h2>两条交易链路</h2>
+<p><strong>企业软件。</strong> 客户购买可部署的 BI 和企业分析能力。Strategy One 提供报表和自助分析，Mosaic 统一指标与权限的语义层，Strategy AI 在受治理的数据上提供问答和工作流。云订阅一般在服务期确认收入，许可取决于交付及合同约定，维护和咨询按服务履约确认。许可证进入退役周期，完整支持预计到 2026 年 12 月 31 日。2026 Q3 软件贡献集团全部 125.427 M 美元营收，其中订阅 68.590 M 美元。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm">FY2025 10-K，收入确认</a> · <a href="revenue-profit.html#quarter-revenue">单季收入与利润底表</a></p>
+<p><strong>BTC 财库。</strong> 证券投资人支付认购款。公司用现金买入、托管 BTC，安排股息和本金；普通股获得偿付优先索取权之后的价值，BTC 公允价值变动进入损益。融资流入不进入营收。证券持有人对公司持有的特定 BTC 没有直接赎回权。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">2026 Q3 10-Q，分部、流动性及财库指标</a></p></section>
+<section id="customers"><h2>付费客户与收入能见度</h2>
+<div class="table-wrap" tabindex="0"><table class="narrative"><thead><tr><th>客户</th><th>用途与阶段</th><th>证据与边界</th></tr></thead><tbody>
+<tr><th>Hilton</th><td>将历史 BI 环境迁移到 Strategy Cloud，统一门店到总部的运营报告，供应商案例称覆盖超过 22,000 名用户。</td><td>已部署；2024 年大会分享已确认报告中心项目，案例展示后续云迁移。合同金额与续约期未公开。<a href="https://software.strategy.com/customer-stories/hilton">实名案例</a> · <a href="https://www.youtube.com/watch?v=g72z7_7YcDQ">2024-07-24 大会</a></td></tr>
+<tr><th>Amica</th><td>保险客服、保单增购线索和理赔分析，Strategy AI 进入实际业务流程。</td><td>供应商案例中 $480K+ 是客户的新增交叉销售口径，不能按 Strategy 收入计。案例无发布日期；2026-10-29 公司技术文章确认持续迁移。<a href="https://software.strategy.com/customer-stories/how-amica-mutual-revolutionized-data-practices">实名案例</a> · <a href="https://software.strategy.com/es/blog/from-web-to-library-the-gap-has-closed">迁移进展</a></td></tr>
+</tbody></table></div>
+<p>2026-09-30 剩余履约义务为 576.6 M 美元，公司预计未来 12 个月确认 334.2 M，约 58.0%。它包括多年度合同未开票部分及不同产品，无法直接当作订单增速、递延收入或现金流预测。2026 Q3 和前三季度均无单一客户占集团营收 10% 或以上。未见客户单独营收、AI 独立收入、分业务留存及客户级利润。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">三季报，收入附注和递延收入说明</a></p></section>
+<section id="moat"><h2>护城河与反证</h2>
+<p>权限、企业指标与已迁移报表产生迁移成本。验证方法是看订阅净增能否长期超过旧许可及维护下降，且毛利和现金同步。财库规模扩大了证券发行选择，折价回购与新增发行依然受市场价格、融资费率和股数约束。<a href="revenue-profit.html#revenue">迁移的收入证据</a> · <a href="valuation.html#tracking">跟踪指标</a></p></section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>两条付费链路及实名部署可追溯。客户合同价格、留存及 AI 产品毛利未见披露。下一问是旧许可完整支持截止后，云收入增量和软件经营现金能否同时改善。</p></section>
+</main>
+</body>
+</html>

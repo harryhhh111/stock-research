@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "company": "Qualys, Inc. (QLYS)",
+  "share_basis": "Nasdaq 美元普通股，一股对应一个证券单位",
+  "currency": "USD",
+  "price": 232.26,
+  "price_date": "2026-12-07",
+  "net_profit": 198.32,
+  "profit_unit": "M",
+  "profit_period_start": "2025-01-01",
+  "profit_period_end": "2025-12-31",
+  "profit_basis": "FY2025 GAAP 合并归属普通股股东的净利润；无优先股分配",
+  "current_shares": 34909416,
+  "target_shares": 34909416,
+  "required_return": 0.1,
+  "target_pe": 25,
+  "sensitivity_pe": [
+    20,
+    25,
+    30
+  ],
+  "assumptions_confirmed": true,
+  "applicability": {
+    "comparable_profit": true,
+    "major_capital_changes": false,
+    "special_industry": false
+  },
+  "evidence": {
+    "price": {
+      "source": "Yahoo Finance / Stocknear 正常时段收盘 https://finance.yahoo.com/quote/QLYS/history/ | https://www.stocknear.com/stocks/QLYS/history",
+      "status": "verified",
+      "source_date": "2026-12-07",
+      "currency": "USD"
+    },
+    "net_profit": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm",
+      "status": "verified",
+      "source_date": "2026-02-20",
+      "currency": "USD"
+    },
+    "current_shares": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm 封面，实际股数日期 2026-10-23",
+      "status": "verified",
+      "source_date": "2026-11-09",
+      "currency": "shares"
+    }
+  },
+  "target_fiscal_year": "FY2031",
+  "target_date": "2031-12-31"
+}

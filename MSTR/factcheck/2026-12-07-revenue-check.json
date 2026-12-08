@@ -1,0 +1,32 @@
+{
+  "report": "MSTR/reports/revenue-profit.html",
+  "sha256": "7cf0c62fd0cc2fbe1b47e06dc5931a035ba2e5d38c718a21f8c165a538e2c0bf",
+  "expected": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "actual": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "period_exceptions": {},
+  "errors": []
+}

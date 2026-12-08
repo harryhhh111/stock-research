@@ -1,0 +1,186 @@
+{
+  "checked_at": "2026-11-23",
+  "offline": true,
+  "javascript_disabled": true,
+  "keyboard_order": [
+    "industry-position.html",
+    "business-model.html",
+    "revenue-profit.html",
+    "cash-capital.html",
+    "governance.html",
+    "valuation.html",
+    "earnings-reaction.html"
+  ],
+  "industry_round_trip": true,
+  "pages": {
+    "main.html": {
+      "sha256": "50ca2515b87e077dcbd605d8aa4dc897a8e70a82dd1d51d89faa97fc79725886",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    },
+    "industry-position.html": {
+      "sha256": "f6c66506fa49cbc1afdabb66508bda268b0396f729a1fabf4948071855a49033",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    },
+    "business-model.html": {
+      "sha256": "5c0b50e8ec9b309016ea56ca0fd80b9908a0732df0192c0ca87587ffeee6e7bb",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    },
+    "revenue-profit.html": {
+      "sha256": "51d58310f62ce412f955e40e60326a5c4201b20692aff4736aa238983d12d586",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 5,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 5,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 5,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    },
+    "cash-capital.html": {
+      "sha256": "36b26ccf7058f1373bbc6ded0bfd757f01c7b5992b66c4a8797686d81d4db88b",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 3,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 3,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 3,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    },
+    "governance.html": {
+      "sha256": "4d94d801ecbe31e835e5cc64af9779908ca5e9196b0ad0f05806462dd590505e",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    },
+    "valuation.html": {
+      "sha256": "e9b104634b38249f9c4d28d815aa141f71e7a35e1cee7be8ddd9911fe43b3b93",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 0,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    },
+    "earnings-reaction.html": {
+      "sha256": "9419b6695e066dd7dc1bcee1f01ff70acd4e290df818cfff7c7164d21fe7cbe3",
+      "desktop": {
+        "horizontalOverflow": 0,
+        "figures": 1,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "mobile": {
+        "horizontalOverflow": 0,
+        "figures": 1,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      },
+      "print": {
+        "horizontalOverflow": 0,
+        "figures": 1,
+        "missingImages": 0,
+        "clippedSvgLabels": []
+      }
+    }
+  },
+  "legacy_deep_link_redirect": true
+}

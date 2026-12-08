@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategy（MSTR）｜营收与盈利质量</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.simple-chart{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.simple-chart figcaption{font-weight:700;margin-bottom:10px}.chart-row{display:grid;grid-template-columns:minmax(88px,0.9fr) 3fr minmax(66px,0.6fr);gap:8px;align-items:center;margin:5px 0;font-size:13px}.chart-row b{text-align:right;font-variant-numeric:tabular-nums}.bar-track{position:relative;height:15px;background:#edf1f3}.bar-track i{position:absolute;top:0;bottom:0}.bar-track.diverge:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #687982}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.scenario-grid article{padding:8px 12px;background:#eef6f8;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.scenario-grid h3,.scenario-grid p{margin:6px 0}.scenario-grid span{display:inline-block}.table-wrap caption{font-weight:650}.table-wrap small{color:var(--muted);white-space:nowrap}@media print{.simple-chart,.scenario-grid article{-webkit-print-color-adjust:exact;print-color-adjust:exact}.chart-row b{color:#111}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+    <h1>Strategy（MSTR）｜营收与盈利质量</h1>
+    <p class="dek">增长从哪来，利润质量如何？</p>
+    <div class="tags"><span>整理 2026-12-07</span><span>财报 2026 Q3 · 2026-09-30</span><span>行情 2026-12-04 美东收盘</span></div>
+  </header>
+<p class="answer">软件订阅正在替代旧许可和维护。2026 Q3 订阅同比 +49.20%，集团收入仍同比 −2.54%。集团当季盈利跳升主要来自 BTC 的公允价值变化，衡量经营改善应同时看软件收入、剔除数字资产损益后的经营差额和现金流。</p>
+<section id="revenue"><h2>实绩与指引</h2>
+<p>2026 Q3 集团营收 125.427 M 美元，TTM 营收 495.083 M 美元。2026 前三季度收入同比 +5.04%。10 月 29 日业绩稿及 11 月 2 日 10-Q 未给出集团营收区间。11 月末推介材料所列每年发行约占 BTC 储备价值 10%–20% 的 Digital Credit 目标受市场条件约束，衡量的是证券发行额。</p>
+<p><a href="https://www.strategy.com/press/strategy-announces-third-quarter-2026-financial-results_10-29-2026">Q3 业绩稿</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">Q3 10-Q</a></p>
+<h3>年度营收底表</h3>
+<div class="table-wrap " tabindex="0"><table id="annual-revenue"><caption>合并营收与产品分项（M 美元）</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>496.261<br><small>同比 -0.60%<br>占比 100.00%</small></td><td>463.456<br><small>同比 -6.61%<br>占比 100.00%</small></td><td>477.233<br><small>同比 +2.97%<br>占比 100.00%</small></td></tr><tr><th scope="row">软件分部</th><td>496.261<br><small>同比 -0.60%<br>占比 100.00%</small></td><td>463.456<br><small>同比 -6.61%<br>占比 100.00%</small></td><td>477.233<br><small>同比 +2.97%<br>占比 100.00%</small></td></tr><tr><th scope="row">产品许可</th><td>75.351<br><small>同比 -12.89%<br>占比 15.18%</small></td><td>48.567<br><small>同比 -35.55%<br>占比 10.48%</small></td><td>39.674<br><small>同比 -18.31%<br>占比 8.31%</small></td></tr><tr><th scope="row">订阅服务</th><td>81.179<br><small>同比 +33.64%<br>占比 16.36%</small></td><td>106.776<br><small>同比 +31.53%<br>占比 23.04%</small></td><td>175.657<br><small>同比 +64.51%<br>占比 36.81%</small></td></tr><tr><th scope="row">产品支持</th><td>263.888<br><small>同比 -0.99%<br>占比 53.18%</small></td><td>243.805<br><small>同比 -7.61%<br>占比 52.61%</small></td><td>204.225<br><small>同比 -16.23%<br>占比 42.79%</small></td></tr><tr><th scope="row">其他服务</th><td>75.843<br><small>同比 -11.29%<br>占比 15.28%</small></td><td>64.308<br><small>同比 -15.21%<br>占比 13.88%</small></td><td>57.677<br><small>同比 -10.31%<br>占比 12.09%</small></td></tr></tbody></table></div>
+<h3>最近四个单季度营收底表</h3>
+<div class="table-wrap " tabindex="0"><table id="quarter-revenue"><caption>合并营收与产品分项（M 美元）</caption><thead><tr><th scope="col">指标</th><th scope="col">2025 Q4</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>122.988<br><small>同比 +1.90%<br>占比 100.00%</small></td><td>124.300<br><small>同比 +11.92%<br>占比 100.00%</small></td><td>122.368<br><small>同比 +6.88%<br>占比 100.00%</small></td><td>125.427<br><small>同比 -2.54%<br>占比 100.00%</small></td></tr><tr><th scope="row">软件分部</th><td>122.988<br><small>同比 +1.90%<br>占比 100.00%</small></td><td>124.300<br><small>同比 +11.92%<br>占比 100.00%</small></td><td>122.368<br><small>同比 +6.88%<br>占比 100.00%</small></td><td>125.427<br><small>同比 -2.54%<br>占比 100.00%</small></td></tr><tr><th scope="row">产品许可</th><td>7.854<br><small>同比 -48.52%<br>占比 6.39%</small></td><td>5.501<br><small>同比 -24.33%<br>占比 4.43%</small></td><td>3.667<br><small>同比 -48.91%<br>占比 3.00%</small></td><td>3.829<br><small>同比 -77.96%<br>占比 3.05%</small></td></tr><tr><th scope="row">订阅服务</th><td>51.758<br><small>同比 +62.10%<br>占比 42.08%</small></td><td>58.879<br><small>同比 +58.69%<br>占比 47.37%</small></td><td>62.858<br><small>同比 +53.97%<br>占比 51.37%</small></td><td>68.590<br><small>同比 +49.20%<br>占比 54.69%</small></td></tr><tr><th scope="row">产品支持</th><td>48.497<br><small>同比 -16.91%<br>占比 39.43%</small></td><td>44.190<br><small>同比 -15.88%<br>占比 35.55%</small></td><td>40.245<br><small>同比 -22.73%<br>占比 32.89%</small></td><td>37.681<br><small>同比 -26.29%<br>占比 30.04%</small></td></tr><tr><th scope="row">其他服务</th><td>14.879<br><small>同比 -1.76%<br>占比 12.10%</small></td><td>15.730<br><small>同比 +11.06%<br>占比 12.65%</small></td><td>15.598<br><small>同比 +8.27%<br>占比 12.75%</small></td><td>15.327<br><small>同比 +7.72%<br>占比 12.22%</small></td></tr></tbody></table></div>
+<p class="note">单位 M 美元（100 万美元），同一单元格依次列金额、同比、集团占比。集团营收全部归软件。2026 年 Q2 开始把 Bitcoin 单列为报告分部，财库分部无营业收入。FY2022 比较基数来自 FY2024 10-K，2024 Q4 使用当季公告。2025 Q4 用 2025 全年减前三季度，其他季度采用原报表单季栏。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000095017025021814/mstr-20241231.htm">FY2024</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm">FY2025</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000095017025014455/mstr-ex99_1.htm">2024 Q4</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/mstr-20260331.htm">2026 Q1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000044/mstr-20260630.htm">2026 Q2</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">2026 Q3</a></p>
+<h3>2026 Q3 收入同比变化</h3>
+<figure class="simple-chart"><figcaption>各项业务收入同比变化，相对中轴显示增减（M 美元）</figcaption><div class="chart-row"><span>产品许可</span><div class="bar-track diverge" aria-hidden="true"><i style="left:20.05924%;width:29.94076%;background:#a64b2a"></i></div><b>-13.544</b></div><div class="chart-row"><span>订阅</span><div class="bar-track diverge" aria-hidden="true"><i style="left:50.00000%;width:50.00000%;background:#22736e"></i></div><b>+22.618</b></div><div class="chart-row"><span>产品支持</span><div class="bar-track diverge" aria-hidden="true"><i style="left:20.29578%;width:29.70422%;background:#a64b2a"></i></div><b>-13.437</b></div><div class="chart-row"><span>其他服务</span><div class="bar-track diverge" aria-hidden="true"><i style="left:50.00000%;width:2.42948%;background:#22736e"></i></div><b>+1.099</b></div></figure>
+<p>四类收入同比增减合计 −3.264 M。订阅增加 22.618 M，旧许可和维护合计减少 26.981 M，其他服务增加 1.099 M。公司将订阅增长和旧产品下滑部分归因于云迁移与合同组合；披露不足以把涨价、席位、使用量及新增客户分别量化。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">2026 Q3 软件业务讨论</a></p>
+<p class="answer">2026 Q3 CFO 4.417 M、现金 CapEx 0.462 M、FCF 3.955 M，现金股息 419.123 M。资金来源与用途采用 2026 年前 9 个月累计口径。<a href="cash-capital.html#cash-uses">现金用途图</a> · <a href="cash-capital.html#cash-bridge">完整现金桥</a></p>
+</section>
+<section id="profit"><h2>毛利、营业利润与归属</h2>
+<div class="table-wrap " tabindex="0"><table><caption>集团盈利（M 美元，EPS 除外）</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th></tr></thead><tbody><tr><th scope="row">毛利</th><td>386.317</td><td>333.988</td><td>327.816</td></tr><tr><th scope="row">营业成本</th><td>109.944</td><td>129.468</td><td>149.417</td></tr><tr><th scope="row">销售与营销</th><td>149.671</td><td>138.081</td><td>122.956</td></tr><tr><th scope="row">研发</th><td>120.530</td><td>118.486</td><td>93.860</td></tr><tr><th scope="row">一般及管理</th><td>115.312</td><td>140.537</td><td>151.909</td></tr><tr><th scope="row">数字资产收益／损失</th><td>-115.851</td><td>-1,789.862</td><td>-5,403.476</td></tr><tr><th scope="row">营业利润</th><td>-115.047</td><td>-1,852.978</td><td>-5,444.385</td></tr><tr><th scope="row">去数字资产损益经营差额</th><td>0.804</td><td>-63.116</td><td>-40.909</td></tr><tr><th scope="row">合并净利润</th><td>429.121</td><td>-1,166.661</td><td>-3,848.152</td></tr><tr><th scope="row">归属普通股净利润</th><td>429.121</td><td>-1,166.661</td><td>-4,229.519</td></tr><tr><th scope="row">毛利率</th><td>77.85%</td><td>72.06%</td><td>68.69%</td></tr><tr><th scope="row">经营利润率</th><td>-23.18%</td><td>-399.82%</td><td>-1140.82%</td></tr><tr><th scope="row">合并净利率</th><td>86.47%</td><td>-251.73%</td><td>-806.35%</td></tr><tr><th scope="row">普通股净利率</th><td>86.47%</td><td>-251.73%</td><td>-886.26%</td></tr><tr><th scope="row">基本 EPS（美元）</th><td>3.14</td><td>-6.06</td><td>-15.23</td></tr></tbody></table></div>
+<div class="table-wrap " tabindex="0"><table><caption>集团盈利（M 美元，EPS 除外）</caption><thead><tr><th scope="col">指标</th><th scope="col">2025 Q4</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">毛利</th><td>81.305</td><td>83.354</td><td>81.550</td><td>89.634</td></tr><tr><th scope="row">营业成本</th><td>41.683</td><td>40.946</td><td>40.818</td><td>35.793</td></tr><tr><th scope="row">销售与营销</th><td>31.825</td><td>36.272</td><td>34.119</td><td>32.268</td></tr><tr><th scope="row">研发</th><td>22.764</td><td>24.665</td><td>23.099</td><td>24.061</td></tr><tr><th scope="row">一般及管理</th><td>36.689</td><td>37.357</td><td>39.917</td><td>35.905</td></tr><tr><th scope="row">数字资产收益／损失</th><td>-17,435.832</td><td>-14,455.479</td><td>-8,315.365</td><td>20,912.392</td></tr><tr><th scope="row">营业利润</th><td>-17,445.805</td><td>-14,470.419</td><td>-8,330.950</td><td>20,909.792</td></tr><tr><th scope="row">去数字资产损益经营差额</th><td>-9.973</td><td>-14.940</td><td>-15.585</td><td>-2.600</td></tr><tr><th scope="row">合并净利润</th><td>-12,436.652</td><td>-12,542.670</td><td>-8,219.628</td><td>19,532.972</td></tr><tr><th scope="row">归属普通股净利润</th><td>-12,619.979</td><td>-12,772.197</td><td>-8,620.289</td><td>19,118.933</td></tr><tr><th scope="row">毛利率</th><td>66.11%</td><td>67.06%</td><td>66.64%</td><td>71.46%</td></tr><tr><th scope="row">经营利润率</th><td>-14184.97%</td><td>-11641.53%</td><td>-6808.11%</td><td>16670.89%</td></tr><tr><th scope="row">合并净利率</th><td>-10112.09%</td><td>-10090.64%</td><td>-6717.14%</td><td>15573.18%</td></tr><tr><th scope="row">普通股净利率</th><td>-10261.15%</td><td>-10275.30%</td><td>-7044.56%</td><td>15243.08%</td></tr><tr><th scope="row">基本 EPS（美元）</th><td>-42.93</td><td>-38.25</td><td>-24.45</td><td>47.78</td></tr></tbody></table></div>
+<p>毛利率＝毛利÷收入，经营及净利率同理。去数字资产损益经营差额＝毛利−销售−研发−管理费用，是集团层分析量，仍含财库费用。2026 Q3 收入环比 +2.50%、毛利环比 +9.92%，归母普通股从亏 8,620.289 M 转为盈 19,118.933 M。2026 Q3 营业利润同比增加 17,018.950 M，其中数字资产损益同比增加 17,021.545 M，剔除后集团经营差额反而恶化 2.595 M。FY2023–FY2024 用减值口径，2025 起采用 ASU 2023-08 公允价值，未追溯重述。2026 Q3 还转回 4.60 B 美元税项估值拨备，直接用软件分部净利润会高估当季经常利润。</p>
+<p>2026 Q3 合并毛利 89.634 M，扣销售 32.268 M、研发 24.061 M、管理 35.905 M 后为 −2.600 M，再加 BTC 损益 20,912.392 M 得营业利润 20,909.792 M。因含反向流量且资产重估比经营项目大两个数量级，下列同尺度瀑布只画营收到剔除 BTC 损益的经营差额，完整损益在表中以有符号金额勾稽。</p>
+<figure class="simple-chart"><figcaption>2026 Q3 瀑布，营收到剔除数字资产损益的经营差额（M 美元）</figcaption><div class="note">横轴 -2.6 至 125.4；零点位于刻度宽度的 2.0%。</div><div class="chart-row"><span>营收</span><div class="bar-track" aria-hidden="true"><i style="left:2.03082%;width:97.96918%;background:#22736e"></i></div><b>+125.427</b></div><div class="chart-row"><span>营业成本</span><div class="bar-track" aria-hidden="true"><i style="left:72.04262%;width:27.95738%;background:#a64b2a"></i></div><b>-35.793</b></div><div class="chart-row"><span>销售</span><div class="bar-track" aria-hidden="true"><i style="left:46.83856%;width:25.20406%;background:#a64b2a"></i></div><b>-32.268</b></div><div class="chart-row"><span>研发</span><div class="bar-track" aria-hidden="true"><i style="left:28.04487%;width:18.79369%;background:#a64b2a"></i></div><b>-24.061</b></div><div class="chart-row"><span>管理</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:28.04487%;background:#a64b2a"></i></div><b>-35.905</b></div><div class="chart-row"><span>结果</span><div class="bar-track" aria-hidden="true"><i style="left:0.00000%;width:2.03082%;background:#194e72"></i></div><b>-2.600</b></div></figure>
+<h3>TTM 与股东回报</h3>
+<p>TTM 为 2025 Q4 + 2026 前三季度。营收 495.083 M、毛利 335.843 M（67.84%）、去数字资产损益经营差额 −43.098 M、普通股净亏损 14,893.532 M，TTM PE 缺少正分母。2025 Q1–Q3 原披露单季普通股利润加总与 9M 报表差 1.616 M。合并净利已勾稽，差额对应普通股利润的优先股股息扣减，底层期间归属未单独解释，采用原披露累计栏拆 Q4 并与原 Q4 业绩表核对，普通股损益差 0.001 M。EPS 直接用单季报表。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000012/mstr-20251030x8kxex991.htm">FY2025 业绩附表</a></p>
+<p>以合并净利润除期初期末平均股东权益，FY2023 点均值法 ROE 48.17%（年初股东权益为负，读数失真）、FY2024 −11.44%、FY2025 −12.34%（采用账面期初，跨会计调整）、2026 9M −2.47%（未年化）。资产增值进入权益，集团 ROE 难衡量软件经营质量，软件独立投入回报无足够可比资本底表。<a href="https://www.sec.gov/Archives/edgar/data/1050446/000095017024015847/mstr-20231231.htm">FY2023 10-K，期初权益</a> · <a href="cash-capital.html#balance-sheet">余额与净债务</a></p>
+</section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>核验口径覆盖三年加四个单季与收入分项比较基数。集团营收覆盖程序输出、勾稽脚本和原始摘录见首页。真正值得追踪的是旧许可退出后，订阅净增是否连同剔除资金利息的经营现金一起转强。</p></section>
+</main>
+</body>
+</html>

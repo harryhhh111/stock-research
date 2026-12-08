@@ -1,0 +1,43 @@
+{
+  "retrieved": "2026-12-02",
+  "dates": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-12-01"
+  ],
+  "unit": "USD/share regular close, unadjusted; manual transcription",
+  "prices": {
+    "AMD": [
+      453.46,
+      413.27,
+      463.7
+    ],
+    "NVDA": [
+      165.05,
+      155.38,
+      156.67
+    ],
+    "MU": [
+      707.7,
+      629.79,
+      731.58
+    ],
+    "SNDK": [
+      87.71,
+      77.95,
+      93.87
+    ],
+    "SOXX": [
+      140.22,
+      128.62,
+      144.86
+    ]
+  },
+  "sources": {
+    "AMD": "https://stockanalysis.com/stocks/amd/history/",
+    "NVDA": "https://stockanalysis.com/stocks/nvda/history/",
+    "MU": "https://stockanalysis.com/stocks/mu/history/",
+    "SNDK": "https://stockanalysis.com/stocks/sndk/history/",
+    "SOXX": "https://stockanalysis.com/etf/soxx/history/"
+  }
+}

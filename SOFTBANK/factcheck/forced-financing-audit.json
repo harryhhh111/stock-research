@@ -1,0 +1,31 @@
+{
+  "scope": "研究者前瞻资金压力情景，非公司现金余额预测、非财报现金流量表桥",
+  "liquidity_after_only_known_oct1_payment": 3.3909000000000002,
+  "arm_collateral_B_USD": 76.9029,
+  "arm_initial_LTV_pct": 32.508526986628596,
+  "arm_repayment_B_USD": 9.61942,
+  "arm_repayment_T_JPY": 1.513615737,
+  "scenarios": [
+    {
+      "name": "A 选择保Arm，并承担OpenAI额外现金抵押",
+      "arm_support": 1.513615737,
+      "openai_cash_call_or_repayment": 0.5,
+      "other_bank_principal": 0,
+      "total_uses": 3.593815737,
+      "end_before_rescue": -0.20291573699999965,
+      "hard_gap_even_without_buffer": 0.20291573699999965,
+      "funding_to_preserve_buffer": 0.9529157369999997
+    },
+    {
+      "name": "B 不救Arm，但OpenAI担保贷款提前还款及其他银行本金无法续借",
+      "arm_support": 0,
+      "openai_cash_call_or_repayment": 1.5735,
+      "other_bank_principal": 0.5,
+      "total_uses": 3.6536999999999997,
+      "end_before_rescue": -0.2627999999999995,
+      "hard_gap_even_without_buffer": 0.2627999999999995,
+      "funding_to_preserve_buffer": 1.0127999999999995
+    }
+  ],
+  "result": "算术及互斥支出检查通过；所有合同触发率及未来其他支出均为假设，不代表真实发生或概率"
+}

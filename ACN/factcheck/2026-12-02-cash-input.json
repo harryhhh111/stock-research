@@ -1,0 +1,147 @@
+{
+  "entity": "Accenture plc 合并",
+  "unit": "M 美元",
+  "latest_annual": 2026,
+  "latest_period": "2026Q4",
+  "annual": {
+    "table": {
+      "id": "annual-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金净流量",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm F-11 合并现金流表",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2024": {
+        "cfo": 9131.027,
+        "cash_capex": 516.509,
+        "fcf": 8614.518
+      },
+      "2025": {
+        "cfo": 11474.399,
+        "cash_capex": 600.039,
+        "fcf": 10874.36
+      },
+      "2026": {
+        "cfo": 12363.346,
+        "cash_capex": 742.748,
+        "fcf": 11620.598
+      }
+    }
+  },
+  "interim": {
+    "table": {
+      "id": "quarter-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金净流量",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流"
+    },
+    "source": "Q1–Q3 10-Q 各期现金流表累计差分；Q4 全年减九月累计并用 8-K 现金流表独立复核；证据 data/2026-12-02-financial-source-extract.json",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2026Q1": {
+        "cfo": 1664.097,
+        "cash_capex": 156.582,
+        "fcf": 1507.515
+      },
+      "2026Q2": {
+        "cfo": 3817.638,
+        "cash_capex": 149.685,
+        "fcf": 3667.953
+      },
+      "2026Q3": {
+        "cfo": 3786.212,
+        "cash_capex": 186.224,
+        "fcf": 3599.988
+      },
+      "2026Q4": {
+        "cfo": 3095.399,
+        "cash_capex": 250.257,
+        "fcf": 2845.142
+      }
+    }
+  },
+  "bridge": {
+    "table": {
+      "id": "cash-bridge-table"
+    },
+    "period": "2026Q4",
+    "cash_scope": "合并现金和现金等价物",
+    "source": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm Consolidated Cash Flows Statements, three months ended",
+    "required_roles": [
+      "opening",
+      "cfo",
+      "investing",
+      "financing",
+      "fx",
+      "closing"
+    ],
+    "items": [
+      {
+        "role": "opening",
+        "label": "期初现金",
+        "expected": 10165.245
+      },
+      {
+        "role": "cfo",
+        "label": "经营现金净流量",
+        "expected": 3095.399
+      },
+      {
+        "role": "investing",
+        "label": "现金资本开支",
+        "expected": -250.257
+      },
+      {
+        "role": "investing",
+        "label": "购买公司及投资净付款",
+        "expected": -1936.881
+      },
+      {
+        "role": "investing",
+        "label": "出售及其他投资净流入",
+        "expected": 2.755
+      },
+      {
+        "role": "financing",
+        "label": "新增借款净款",
+        "expected": 4979.215
+      },
+      {
+        "role": "financing",
+        "label": "发行普通股收款",
+        "expected": 133.248
+      },
+      {
+        "role": "financing",
+        "label": "回购付款",
+        "expected": -2327.688
+      },
+      {
+        "role": "financing",
+        "label": "现金分红",
+        "expected": -974.468
+      },
+      {
+        "role": "financing",
+        "label": "其他融资净付款",
+        "expected": -34.243
+      },
+      {
+        "role": "fx",
+        "label": "汇率变动",
+        "expected": -20.854
+      },
+      {
+        "role": "closing",
+        "label": "期末现金",
+        "expected": 12831.471
+      }
+    ]
+  }
+}

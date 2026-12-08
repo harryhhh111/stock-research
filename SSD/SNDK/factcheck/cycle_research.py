@@ -123,6 +123,17 @@ def build_cycle(page,p,h,table,industry,company):
  (industry/'nand.html').write_text(page('NAND 行业研究',overview,'nand.html'))
  company_body=p('【研究判断，2026-11-19】闪迪处于高景气利润平台，而非周期底部。行业现货已回落、合约涨幅下修；AI企业SSD增长可延长景气，却不足以证明全公司跨周期盈利稳定。是否便宜取决于未来价格/成本和NBM保护，不能用高峰季度PE回答。')
  company_body+=p('<a href="../../../行业研究/NAND/reports/cycle.html">完整行业研究：周期位置、AI双向机制、厂商扩产及2027供需模型</a>。全球NAND边界，不把HBM/DRAM需求代入本公司供需。')
+ company_body+=h('peer-capacity','同行扩产：什么时间、增加什么供给、怎样影响闪迪')
+ company_body+=p('2026-11-20补充公司层面的直接分析；事实和预测证据仍截至11月19日。关键不是有没有厂房，而是竞争者在闪迪FY2027–2029期间能交付多少合格NAND/SSD。下表为与本公司估值直接有关的摘要，完整项目证据保留在独立行业页。')
+ company_body+=table('peer-capacity-table',['制造体系','扩供路径及时间','对闪迪的具体影响【研究推演】'],[
+ ['Samsung','公司10月29日计划增加QLC SSD供应；Hana 11月12日估计2027西安小幅扩张。没有取得官方2027 NAND片数','现有强势对手增加容量型SSD，可能压低企业盘溢价；其DRAM/代工总投资不能直接视为NAND新增供给'],
+ ['SK hynix / Solidigm','公司预计4Q26国内321层占比过半；Hana估2027 Solidigm新增逾20k片/月。M17洁净室计划2028年12月启用','2027已有工艺/局部扩线竞争，不必等M17；更晚新厂增供影响FY2029及终值假设。认证/良率决定兑现速度'],
+ ['Micron','新加坡NAND新厂计划2H28开始出片，旧厂迁移可更早增供；240亿美元为十年计划','不能拿新厂解释2027短缺已结束；但FY2029继续维持高价格时必须考虑其后续爬坡，不把2028出片当满产'],
+ ['YMTC','Hana估2027月产能200k→270k，约+35%；不是公司承诺，未取得可比可售EB','先增加晶粒/消费级竞争，可能经共享NAND价格传到Edge；不能默认全部新增产量已获海外云客户认证'],
+ ['Kioxia / Sandisk共同制造','铠侠规划BiCS8/10、Fab7/Fab2投入，CY25–28 GB增长目标22%；并非只扩新厂','联盟既是本公司的供给来源，也是以Kioxia品牌独立销售的竞争者。更多bit降低单位成本、支持出货，也可能加剧行业供给压力；不能当成纯利空，不能重复计算联盟产能']])
+ company_body+=src('samsung','sk','m17','mu','hana','kioxia')
+ company_body+=p('最关键的估值传导是：竞争者有效bit/认证产品增加→客户议价与采购选择增多→闪迪收入/GB及产品溢价承压；同时本公司联盟升级可能降低成本。若AI需求消化新增供应，扩产未必导致降价；若消费疲弱且中国CSP削单延续，即使北美AI需求增长，也可能转松。新增厂商产能必须和需求、价格及本公司成本一起检验。')
+ company_body+=p('2027更应跟踪既有产线升级、QLC与Solidigm/YMTC增量；2028–2029再跟踪新加坡新厂及M17的设备、良率和认证。<a href="../../../行业研究/NAND/reports/cycle.html#expansion">逐厂原始项目证据</a>；<a href="../../../行业研究/NAND/reports/cycle.html#balance-model">新增供给需要多少需求消化</a>；<a href="valuation.html#cycle-profit">量价成本怎样影响利润</a>。')
  company_body+=h('cycle-answers','三项核心问题，对闪迪分别意味着什么')+table('sndk-cycle-answers',['问题','结论','公司证据/反证'],[
  ['周期位置','高景气后段，局部先转弱；未确认所有合约已下降','最新毛利率85%是后视利润；Edge bit同比-20%、Consumer下降>70%，不支持需求普涨'],
  ['AI能否改变周期','抬高数据中心需求/产品门槛，未证明消除价格周期','Datacenter收入43.53%，但Edge/Consumer仍合计56.47%；收入占比不是bit占比'],

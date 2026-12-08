@@ -1,0 +1,714 @@
+{
+  "dram": {
+    "historical_count": 31,
+    "historical_max_asp_pct": 75.87,
+    "historical_max_distance": 1.887,
+    "centers_sorted_by_asp": [
+      {
+        "asp_pct": -41.95,
+        "inventory_change_days": 42.66,
+        "historical_count": 10
+      },
+      {
+        "asp_pct": -0.59,
+        "inventory_change_days": -33.07,
+        "historical_count": 6
+      },
+      {
+        "asp_pct": 26.8,
+        "inventory_change_days": 0.97,
+        "historical_count": 15
+      }
+    ],
+    "states": [
+      {
+        "quarter": "2018Q1",
+        "asp_pct": 56.42,
+        "inventory_change_days": 6.84,
+        "cluster": 3,
+        "distance": 0.354,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2018Q2",
+        "asp_pct": 44.14,
+        "inventory_change_days": 4.82,
+        "cluster": 3,
+        "distance": 0.22,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2018Q3",
+        "asp_pct": 34.66,
+        "inventory_change_days": 3.69,
+        "cluster": 3,
+        "distance": 0.117,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2018Q4",
+        "asp_pct": 24.68,
+        "inventory_change_days": 3.31,
+        "cluster": 3,
+        "distance": 0.069,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q1",
+        "asp_pct": 9.25,
+        "inventory_change_days": 9.53,
+        "cluster": 3,
+        "distance": 0.324,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q2",
+        "asp_pct": -23.09,
+        "inventory_change_days": 32.9,
+        "cluster": 1,
+        "distance": 0.5,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q3",
+        "asp_pct": -41.5,
+        "inventory_change_days": 45.88,
+        "cluster": 1,
+        "distance": 0.089,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q4",
+        "asp_pct": -53.2,
+        "inventory_change_days": 34.9,
+        "cluster": 1,
+        "distance": 0.387,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q1",
+        "asp_pct": -53.2,
+        "inventory_change_days": 18.1,
+        "cluster": 1,
+        "distance": 0.746,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q2",
+        "asp_pct": -40.38,
+        "inventory_change_days": 7.6,
+        "cluster": 1,
+        "distance": 0.961,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q3",
+        "asp_pct": -22.72,
+        "inventory_change_days": -11.48,
+        "cluster": 2,
+        "distance": 0.702,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q4",
+        "asp_pct": -5.33,
+        "inventory_change_days": 4.07,
+        "cluster": 3,
+        "distance": 0.447,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q1",
+        "asp_pct": -2.24,
+        "inventory_change_days": 4.25,
+        "cluster": 3,
+        "distance": 0.401,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q2",
+        "asp_pct": -0.29,
+        "inventory_change_days": -35.14,
+        "cluster": 2,
+        "distance": 0.057,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q3",
+        "asp_pct": 13.95,
+        "inventory_change_days": -33.11,
+        "cluster": 2,
+        "distance": 0.205,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q4",
+        "asp_pct": 25.58,
+        "inventory_change_days": -41.17,
+        "cluster": 2,
+        "distance": 0.415,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q1",
+        "asp_pct": 29.55,
+        "inventory_change_days": -22.61,
+        "cluster": 2,
+        "distance": 0.49,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q2",
+        "asp_pct": 20.66,
+        "inventory_change_days": 13.99,
+        "cluster": 3,
+        "distance": 0.364,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q3",
+        "asp_pct": -1.46,
+        "inventory_change_days": 10.47,
+        "cluster": 3,
+        "distance": 0.459,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q4",
+        "asp_pct": -19.25,
+        "inventory_change_days": 44.96,
+        "cluster": 1,
+        "distance": 0.499,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q1",
+        "asp_pct": -35.32,
+        "inventory_change_days": 111.32,
+        "cluster": 1,
+        "distance": 1.887,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q2",
+        "asp_pct": -45.53,
+        "inventory_change_days": 40.1,
+        "cluster": 1,
+        "distance": 0.119,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q3",
+        "asp_pct": -49.98,
+        "inventory_change_days": 59.73,
+        "cluster": 1,
+        "distance": 0.518,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q4",
+        "asp_pct": -48.0,
+        "inventory_change_days": 31.09,
+        "cluster": 1,
+        "distance": 0.357,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2024Q1",
+        "asp_pct": -32.44,
+        "inventory_change_days": -54.88,
+        "cluster": 2,
+        "distance": 0.833,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2024Q2",
+        "asp_pct": -0.34,
+        "inventory_change_days": 7.19,
+        "cluster": 3,
+        "distance": 0.4,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2024Q3",
+        "asp_pct": 32.88,
+        "inventory_change_days": -13.54,
+        "cluster": 3,
+        "distance": 0.404,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2024Q4",
+        "asp_pct": 66.1,
+        "inventory_change_days": -12.37,
+        "cluster": 3,
+        "distance": 0.546,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2025Q1",
+        "asp_pct": 75.87,
+        "inventory_change_days": -10.04,
+        "cluster": 3,
+        "distance": 0.576,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2025Q2",
+        "asp_pct": 56.49,
+        "inventory_change_days": -1.99,
+        "cluster": 3,
+        "distance": 0.326,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2025Q3",
+        "asp_pct": 27.8,
+        "inventory_change_days": -15.65,
+        "cluster": 3,
+        "distance": 0.455,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2025Q4",
+        "asp_pct": 23.91,
+        "inventory_change_days": -33.67,
+        "cluster": 2,
+        "distance": 0.331,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2026Q1",
+        "asp_pct": 37.68,
+        "inventory_change_days": -23.56,
+        "cluster": 2,
+        "distance": 0.554,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2026Q2",
+        "asp_pct": 116.35,
+        "inventory_change_days": -35.56,
+        "cluster": 2,
+        "distance": 1.17,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2026Q3",
+        "asp_pct": 256.54,
+        "inventory_change_days": -19.61,
+        "cluster": 3,
+        "distance": 1.651,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2026Q4",
+        "asp_pct": 277.33,
+        "inventory_change_days": 5.07,
+        "cluster": 3,
+        "distance": 1.641,
+        "beyond_historical_distance": false
+      }
+    ],
+    "sensitivity": {
+      "3q_k3_mid": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 214.44,
+          "inventory_change_days": 3.57,
+          "cluster": 3,
+          "distance": 1.913,
+          "beyond_historical_distance": false
+        },
+        "historical_max_asp_pct": 62.84,
+        "historical_max_distance": 2.403
+      },
+      "4q_k4_mid": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 277.33,
+          "inventory_change_days": 5.07,
+          "cluster": 4,
+          "distance": 1.641,
+          "beyond_historical_distance": true
+        },
+        "historical_max_asp_pct": 75.87,
+        "historical_max_distance": 0.833
+      },
+      "4q_k3_low": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 265.34,
+          "inventory_change_days": 5.07,
+          "cluster": 3,
+          "distance": 1.615,
+          "beyond_historical_distance": false
+        },
+        "historical_max_asp_pct": 69.83,
+        "historical_max_distance": 1.886
+      },
+      "4q_k3_high": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 289.61,
+          "inventory_change_days": 5.07,
+          "cluster": 3,
+          "distance": 1.668,
+          "beyond_historical_distance": false
+        },
+        "historical_max_asp_pct": 82.06,
+        "historical_max_distance": 1.888
+      }
+    }
+  },
+  "nand": {
+    "historical_count": 26,
+    "historical_max_asp_pct": 13.12,
+    "historical_max_distance": 1.717,
+    "centers_sorted_by_asp": [
+      {
+        "asp_pct": -46.32,
+        "inventory_change_days": 46.75,
+        "historical_count": 8
+      },
+      {
+        "asp_pct": -14.15,
+        "inventory_change_days": -33.76,
+        "historical_count": 6
+      },
+      {
+        "asp_pct": -6.29,
+        "inventory_change_days": 7.77,
+        "historical_count": 12
+      }
+    ],
+    "states": [
+      {
+        "quarter": "2018Q2",
+        "asp_pct": -9.91,
+        "inventory_change_days": 4.82,
+        "cluster": 3,
+        "distance": 0.11,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2018Q3",
+        "asp_pct": -6.85,
+        "inventory_change_days": 3.69,
+        "cluster": 3,
+        "distance": 0.099,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2018Q4",
+        "asp_pct": -24.59,
+        "inventory_change_days": 3.31,
+        "cluster": 3,
+        "distance": 0.477,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q1",
+        "asp_pct": -33.06,
+        "inventory_change_days": 9.53,
+        "cluster": 3,
+        "distance": 0.721,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q2",
+        "asp_pct": -40.93,
+        "inventory_change_days": 32.9,
+        "cluster": 1,
+        "distance": 0.391,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q3",
+        "asp_pct": -52.86,
+        "inventory_change_days": 45.88,
+        "cluster": 1,
+        "distance": 0.278,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2019Q4",
+        "asp_pct": -48.97,
+        "inventory_change_days": 34.9,
+        "cluster": 1,
+        "distance": 0.305,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q1",
+        "asp_pct": -40.18,
+        "inventory_change_days": 18.1,
+        "cluster": 1,
+        "distance": 0.727,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q2",
+        "asp_pct": -13.85,
+        "inventory_change_days": 7.6,
+        "cluster": 3,
+        "distance": 0.18,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q3",
+        "asp_pct": 9.45,
+        "inventory_change_days": -11.48,
+        "cluster": 3,
+        "distance": 0.57,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2020Q4",
+        "asp_pct": 9.45,
+        "inventory_change_days": 4.07,
+        "cluster": 3,
+        "distance": 0.344,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q1",
+        "asp_pct": -5.03,
+        "inventory_change_days": 4.25,
+        "cluster": 3,
+        "distance": 0.089,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q2",
+        "asp_pct": -13.83,
+        "inventory_change_days": -35.14,
+        "cluster": 2,
+        "distance": 0.034,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q3",
+        "asp_pct": -13.83,
+        "inventory_change_days": -33.11,
+        "cluster": 2,
+        "distance": 0.018,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2021Q4",
+        "asp_pct": -1.65,
+        "inventory_change_days": -41.17,
+        "cluster": 2,
+        "distance": 0.341,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q1",
+        "asp_pct": 5.58,
+        "inventory_change_days": -22.61,
+        "cluster": 2,
+        "distance": 0.517,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q2",
+        "asp_pct": 13.12,
+        "inventory_change_days": 13.99,
+        "cluster": 3,
+        "distance": 0.429,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q3",
+        "asp_pct": 2.64,
+        "inventory_change_days": 10.47,
+        "cluster": 3,
+        "distance": 0.205,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2022Q4",
+        "asp_pct": -8.6,
+        "inventory_change_days": 44.96,
+        "cluster": 3,
+        "distance": 0.897,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q1",
+        "asp_pct": -24.47,
+        "inventory_change_days": 111.32,
+        "cluster": 1,
+        "distance": 1.717,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q2",
+        "asp_pct": -46.05,
+        "inventory_change_days": 40.1,
+        "cluster": 1,
+        "distance": 0.16,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q3",
+        "asp_pct": -53.21,
+        "inventory_change_days": 59.73,
+        "cluster": 1,
+        "distance": 0.429,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2023Q4",
+        "asp_pct": -57.46,
+        "inventory_change_days": 31.09,
+        "cluster": 1,
+        "distance": 0.624,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2024Q1",
+        "asp_pct": -34.97,
+        "inventory_change_days": -54.88,
+        "cluster": 2,
+        "distance": 0.782,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2025Q2",
+        "asp_pct": 4.15,
+        "inventory_change_days": -1.99,
+        "cluster": 3,
+        "distance": 0.326,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2025Q3",
+        "asp_pct": -20.15,
+        "inventory_change_days": -15.65,
+        "cluster": 2,
+        "distance": 0.463,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2025Q4",
+        "asp_pct": -20.15,
+        "inventory_change_days": -33.67,
+        "cluster": 2,
+        "distance": 0.155,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2026Q1",
+        "asp_pct": -6.3,
+        "inventory_change_days": -23.56,
+        "cluster": 2,
+        "distance": 0.309,
+        "beyond_historical_distance": false
+      },
+      {
+        "quarter": "2026Q2",
+        "asp_pct": 103.39,
+        "inventory_change_days": -35.56,
+        "cluster": 2,
+        "distance": 1.845,
+        "beyond_historical_distance": true
+      },
+      {
+        "quarter": "2026Q3",
+        "asp_pct": 308.99,
+        "inventory_change_days": -19.61,
+        "cluster": 3,
+        "distance": 3.219,
+        "beyond_historical_distance": true
+      },
+      {
+        "quarter": "2026Q4",
+        "asp_pct": 392.3,
+        "inventory_change_days": 5.07,
+        "cluster": 3,
+        "distance": 3.548,
+        "beyond_historical_distance": true
+      }
+    ],
+    "sensitivity": {
+      "3q_k3_mid": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 328.09,
+          "inventory_change_days": 3.57,
+          "cluster": 3,
+          "distance": 4.539,
+          "beyond_historical_distance": true
+        },
+        "historical_max_asp_pct": 27.01,
+        "historical_max_distance": 2.147
+      },
+      "4q_k4_mid": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 392.3,
+          "inventory_change_days": 5.07,
+          "cluster": 4,
+          "distance": 3.548,
+          "beyond_historical_distance": true
+        },
+        "historical_max_asp_pct": 13.12,
+        "historical_max_distance": 0.897
+      },
+      "4q_k3_low": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 378.95,
+          "inventory_change_days": 5.07,
+          "cluster": 3,
+          "distance": 3.576,
+          "beyond_historical_distance": true
+        },
+        "historical_max_asp_pct": 8.79,
+        "historical_max_distance": 1.717
+      },
+      "4q_k3_high": {
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 405.94,
+          "inventory_change_days": 5.07,
+          "cluster": 3,
+          "distance": 3.646,
+          "beyond_historical_distance": true
+        },
+        "historical_max_asp_pct": 17.57,
+        "historical_max_distance": 1.728
+      }
+    },
+    "one_sided_sensitivity": {
+      "30": {
+        "historical_count": 30,
+        "historical_max_asp_pct": 102.18,
+        "historical_max_distance": 1.726,
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 392.3,
+          "inventory_change_days": 5.07,
+          "cluster": 3,
+          "distance": 2.23,
+          "beyond_historical_distance": true
+        }
+      },
+      "50": {
+        "historical_count": 30,
+        "historical_max_asp_pct": 133.28,
+        "historical_max_distance": 1.726,
+        "latest": {
+          "quarter": "2026Q4",
+          "asp_pct": 392.3,
+          "inventory_change_days": 5.07,
+          "cluster": 3,
+          "distance": 1.934,
+          "beyond_historical_distance": true
+        }
+      }
+    }
+  }
+}

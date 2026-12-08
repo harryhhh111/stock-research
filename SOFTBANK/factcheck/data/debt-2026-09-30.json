@@ -1,0 +1,75 @@
+{
+  "as_of": "2026-09-30",
+  "checked_at": "2026-11-24",
+  "unit": "JPY billion",
+  "source": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf",
+  "source_pages": "Finance 26/28/31/40-43/48",
+  "sbg_components": {
+    "bank_and_hybrid_loans": 3540.3,
+    "bonds_and_CP": 11386.8,
+    "lease": 5.8,
+    "other_financing_subsidiaries": 7472.5,
+    "openai_SBG_guaranteed": 1543.7
+  },
+  "financing_subsidiaries_detail": {
+    "northstar": 934.3,
+    "prepaid_forwards": 1399.4,
+    "softbank_corp_margin": 1197.5,
+    "arm_margin": 3896.9,
+    "other": 44.4
+  },
+  "sbg_total": 23949.1,
+  "group_by_entity": {
+    "sbg_holding_scope": 23949.1,
+    "vision_funds_and_latam": 1408.2,
+    "softbank_segment": 7419.5,
+    "other_including_arm": 942.4
+  },
+  "group_total": 33719.3,
+  "group_cash_position": 8684.2,
+  "sbg_cash_position": 5393.4,
+  "group_net_debt": 25035.1,
+  "sbg_net_before_adjustment": 18555.7,
+  "hybrid_adjustment_T": 0.76,
+  "asset_backed_adjustment_T": 6.49,
+  "adjusted_net_debt_T": 11.3,
+  "effective_cash": 4459.1,
+  "undrawn_line": 511.4,
+  "bond_maturities_rolling_years": [
+    580.2,
+    1011.0,
+    1060.4,
+    1662.2
+  ],
+  "group_debt_history": [
+    20120.3,
+    24250.2,
+    25663.6,
+    27790.7,
+    33719.3
+  ],
+  "sbg_debt_history": [
+    12605.9,
+    16344.0,
+    17792.0,
+    18769.8,
+    23949.1
+  ],
+  "history_dates": [
+    "2025-09-30",
+    "2025-12-31",
+    "2026-03-31",
+    "2026-06-30",
+    "2026-09-30"
+  ],
+  "usd_bond_tranches_B": [
+    1,
+    4.5,
+    4.5
+  ],
+  "usd_coupons_pct": [
+    8.625,
+    9.25,
+    9.75
+  ]
+}

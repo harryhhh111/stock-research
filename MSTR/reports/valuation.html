@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategy（MSTR）｜估值与反证</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.simple-chart{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.simple-chart figcaption{font-weight:700;margin-bottom:10px}.chart-row{display:grid;grid-template-columns:minmax(88px,0.9fr) 3fr minmax(66px,0.6fr);gap:8px;align-items:center;margin:5px 0;font-size:13px}.chart-row b{text-align:right;font-variant-numeric:tabular-nums}.bar-track{position:relative;height:15px;background:#edf1f3}.bar-track i{position:absolute;top:0;bottom:0}.bar-track.diverge:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #687982}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.scenario-grid article{padding:8px 12px;background:#eef6f8;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.scenario-grid h3,.scenario-grid p{margin:6px 0}.scenario-grid span{display:inline-block}.table-wrap caption{font-weight:650}.table-wrap small{color:var(--muted);white-space:nowrap}@media print{.simple-chart,.scenario-grid article{-webkit-print-color-adjust:exact;print-color-adjust:exact}.chart-row b{color:#111}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+    <h1>Strategy（MSTR）｜估值与反证</h1>
+    <p class="dek">现价要求哪项业务在哪几年兑现？</p>
+    <div class="tags"><span>整理 2026-12-07</span><span>财报 2026 Q3 · 2026-09-30</span><span>行情 2026-12-04 美东收盘</span></div>
+  </header>
+<p class="answer">以 2026-12-04 美股收盘价 64.40 美元衡量，MSTR 对应约 1.03 倍每股净储备。以 11 月 29 日资本结构重估，当前价格接近原地持有 BTC 后的净储备；若要求 12% 年化回报，并计入股息与债息，2027 年底需要 BTC 约 5.53 万美元，2028 年底则约 6.13 万美元。</p>
+<section id="valuation"><h2>现价与 BTC 净储备</h2>
+<p>公司 11 月 29 日简报披露 852,500 枚 BTC、美元资产 4.526 B、债务面值 6.714 B、优先股名义 12.251 B，约 433.8 M 完全摊薄股数。对账使用期末已知股本，未披露的 11 月 30 日以后变动留待下一份 8-K。以 12 月 4 日同刻 BTC/USD 48,707.17 及 MSTR 64.40 重估。优先股全部扣一次，取公司披露的名义负担。<a href="https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf">公司简报，Key Metrics 与敏感度</a> · <a href="https://stockanalysis.com/stocks/mstr/history/">MSTR 收盘价</a> · <a href="../factcheck/2026-12-07-BTC-MSTR回测核验.md">BTC 同刻价与复核</a></p>
+<ul>
+<li>BTC 市值 41.523 B ＋美元资产 4.526 B −债务 6.714 B −优先股 12.251 B＝净储备 27.084 B，约 62.43 美元／稀释股。1.03 倍为股价除以每股净储备。</li>
+<li>用简报基本市值 35.09 B÷当时股价 81.62 反推约 429.9 M 基本股股数，以 64.40 计算市值约 27.69 B。含优先股的调整后企业价值约 42.13 B＝基本股市值＋债务＋优先股−美元资产。这个量只用于观察公司资产与证券定价的相对关系。</li>
+<li>净储备立即等于股价所需 BTC 为 49,708 美元。剔除财库变化后的软件利润和软件独立自由现金流缺少可验证的正向持续性，暂按软件增量终值 0 处理。举例若能验证 50 M 可持续无杠杆年度 FCF、用 10 倍估算，增加约 0.50 B 或 1.15 美元／稀释股，足以界定其相对 BTC 敞口的量级。</li>
+</ul>
+</section>
+<section id="scenarios"><h2>2027 与 2028 年的兑现条件</h2>
+<p><strong>研究者推演。</strong> 固定 BTC 数量与摊薄股数，美元资产扣除每年 1.38 B 预期优先股股息和债息，不计税、筹资、新增 BTC 和软件价值。模型从 2026 年 12 月初起按约一、两年折现，12% 为研究假设。期末权益每股＝（BTC 价格×持币数＋起点美元资产−债务及优先股−累计分派及债息）÷稀释股数。乘期末净储备倍数后除以 1.12<sup>年数</sup>得现值，终值占现值 100%。以面值现金回售使美元和债务同时减少，净储备差额不重复计本金；2028 年集中回售的可行性另看融资页。无股息支付给普通股股东的中间现金回报。</p>
+<div class="scenario-grid"><article><h3>BTC 横盘</h3><p>FY2027 · BTC $48,707 · 1.0 倍</p><p><strong>$52.90／股</strong> <span>较现价 -17.85%</span></p></article><article><h3>BTC 回到 6 万</h3><p>FY2027 · BTC $60,000 · 1.0 倍</p><p><strong>$72.72／股</strong> <span>较现价 +12.92%</span></p></article><article><h3>同价延迟一年</h3><p>FY2028 · BTC $60,000 · 1.0 倍</p><p><strong>$62.39／股</strong> <span>较现价 -3.12%</span></p></article><article><h3>估值折价</h3><p>FY2028 · BTC $60,000 · 0.8 倍</p><p><strong>$49.91／股</strong> <span>较现价 -22.49%</span></p></article><article><h3>BTC 跌到 3.5 万</h3><p>FY2027 · BTC $35,000 · 0.8 倍</p><p><strong>$23.08／股</strong> <span>较现价 -64.16%</span></p></article></div>
+<p>1.0 倍终值下，BTC 需在 FY2027 年底到 55,259 美元（较起点 +13.45%），或 FY2028 年底到 61,282 美元（累计 +25.82%）。若 FY2028 终值收缩到 0.8 倍，需 71,559 美元。到同样的 60,000 美元延迟一年，现值从 72.72 降到 62.39 美元，源自额外一年的资本负担及折现。这组条件未计入新发行增厚，因此未来若以折价增发且需支付较高股息，所需 BTC 价格还会上移。</p>
+<p>管理层 11 月 29 日给出的 Digital Credit 有效成本判断为 10.41%，并提出有条件的发售规模目标。公开市场关于财库企业折价和被动资金变化的讨论见报道；上述 12% 回报率及 BTC 门槛是独立条件测算，不估计市场一致预期。PE 反推技能已审阅，集团 TTM 普通股利润为负、2025 年前后记账制度变更且资本结构变化较大，年度正利润和 PE 路径不适用。<a href="https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf">管理层口径</a> · <a href="https://cincodias.elpais.com/criptoactivos/2026-12-01/un-agujero-de-36-000-millones-de-dolares-para-las-empresas-de-criptomonedas-sin-una-salida-facil.html">媒体对折价的报道</a></p>
+</section>
+<section id="risks"><h2>回测、反证与执行限制</h2>
+<p>2025-12-04 至 2026-12-04 的同刻日线回测中，1:1 多 BTC/空 MSTR 每日再平衡净收益 +17.27%，最大回撤 −27.52%，BTC β 为 −0.42。60 日滚动 β 对冲净收益 −9.33%，剩余 BTC β 降到 −0.03。1:1 盈利多数在样本末段产生。两组共同使用开仓总名义 2 倍权益，假设 MSTR 固定借券费年化 0.41%，未建模盘中保证金和召回。结果支持「1:1 仍保留净空 BTC 风险」这一判断，尚不能证明有独立于 BTC 的稳定价差收益。<a href="../factcheck/2026-12-07-BTC-MSTR回测核验.md">逐日数据、费用情景与回测核验</a></p>
+<p>MSCI 在 2026 年 11 月调整剔除 Strategy A，11 月 30 日收盘生效。它改变了部分被动资金需求，需与 8-K 融资、BTC 价格和空头回补区分。股价处于相对净储备溢价时，融资条件若改善，可成为空头反证。<a href="https://www.msci.com/downloads/web/msci-com/indexes/quarterly-index-review/insights-from-msci-november-2026-index-review.pdf#page=2">MSCI 指数调整说明</a></p></section>
+<section id="tracking"><h2>每周和每季验证项</h2>
+<ul><li>每周 8-K 记录 BTC 净增量、普通股和各优先股净发行、回购、USD Reserve 与 USD Cash；在同一行情时刻用净储备重估，区分普通股稀释及优先股索取权。</li><li>每周对照 STRC 实际发行和成交价。连续四周无净发行并伴随美元资产持续下降时，复算到 2027 年 9 月回售日的现金余额；以 12 个月股息及债息缓冲作观察门槛。</li><li>每季复核软件订阅净增能否覆盖旧业务减少，及 CFO 剔除储备利息后的方向。股价／净储备与 BTC β 分开监测。</li></ul>
+</section>
+<section id="gaps"><h2>证据缺口</h2><p>全年真实借券费、召回概率和周末盘中组合回撤无法由现有数据复原；软件独立现金流及合同付款逐日分布未见披露。资产锚暂未计入下跌时的税、强制处置折扣或大规模新增发行，因此也不能直接作清算价值。</p></section>
+<section class="review" id="module-review"><h2>本模块核验与来源</h2><p>已复算各情景及现价反解，市值基本股口径与每股净储备稀释口径分别展示。估值与现金压力用同一公司结构基准，折现模型与持股回测用同一收盘价。<a href="../factcheck/verify_research.py">估值复算脚本</a></p></section>
+<section id="investment-decision"><h2>投资决策</h2>
+<p><strong>现在怎么做？</strong> 继续研究与跟踪配对，暂不把一年的 1:1 历史盈利当成开仓依据。</p>
+<p><strong>为什么是现在？</strong> 64.40 美元接近每股净储备，1:1 仍带净空 BTC 暴露。全额首笔债券回售的无再融资情景在当前输入下尚有现金缓冲。</p>
+<p><strong>什么会改变决定？</strong> 若连续四周融资受阻且首次回售前现金缓冲接近 12 个月预期分派与债息，或对冲后价差在更长样本和保守执行条件下仍出现持续收益与更低回撤，则按最新 8-K 和实际借券条款复评。若折价优先股回购后每股净储备持续增厚且现金稳定，减弱空头理由。</p></section>
+</main>
+</body>
+</html>

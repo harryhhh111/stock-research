@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualys｜行业与竞争</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 8px 5px; min-width: 0; overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  table { table-layout: fixed; font-size: 12px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="hero-links"><a href="main.html">返回研究首页</a></p>
+  <h1>Qualys｜行业与竞争</h1>
+  <p class="dek">从企业漏洞扫描切入，争取资产管理、风险排序和修复预算</p>
+  <div class="tags"><span>整理 2026-12-08</span><span>首轮 · 财报截至 2026-09-30</span></div>
+</header>
+
+<p class="answer">Qualys 位于企业主动安全的漏洞与暴露管理环节。它用 VMDR（漏洞管理、检测与响应）进入安全团队的日常工作，再向资产盘点、跨工具风险排序和补丁管理延伸。Tenable 是最直接的上市参照。Microsoft 等套件厂商能把基础能力放进既有合同，影响独立采购。</p>
+<section id="market-position">
+  <h2>行业地位、生态位与市场份额</h2>
+  <p>在 IDC 的 2024 年全球设备漏洞与暴露管理口径中，Qualys 份额为 17.3%，列第二，Tenable 26.6%，Rapid7 12.5%。IDC 于 2025 年 8 月发布这一版本，Tenable 的 2026Q3 材料沿用了该图。新版 IDC 的公开转引只足以确认 Tenable 仍居首，Qualys 最新份额及变化留待核实。<a href="../../行业研究/漏洞与暴露管理/reports/demand-competition.html#market-share">份额口径、市场分母及版本对照</a></p>
+  <p>付费方是需要管理大量设备或应用的企业和公共机构，使用者主要是安全与 IT 运维团队。公司披露的典型订阅按约定设备或网站应用范围覆盖扫描，向修复延伸后还要进入 IT 的补丁排期与验收流程。渠道既能扩覆盖，也掌握部分客户关系。2026Q3 渠道占营收 55%，渠道营收同比增约 1,990 万美元，直营减约 170 万美元。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Qualys 10-Q，订阅口径与 MD&amp;A</a></p>
+  <p>2026-11-18，Qualys 公布 Cognizant 将用 ETM 和 TruRisk Eliminate 提供托管服务，支持通过渠道触及需要外包的客户。公告未披露合同金额、客户数或分成，渠道贡献仍要靠之后的订单验证。<a href="https://investor.qualys.com/news-releases/news-release-details/cognizant-joins-qualys-global-mroc-alliance-deliver-managed-risk">Qualys 合作公告</a></p>
+</section>
+<section id="industry">
+  <h2>行业景气与公司暴露</h2>
+  <p>本轮以全球企业设备和应用漏洞管理为核心，兼看云、身份和修复等邻接预算。需求看漏洞在实际数据泄露中的权重与整改要求，变现看客户增购金额、续约和销售效率，供给侧看套件已含能力以及跨环境覆盖差异。行业框架和资料区分见<a href="../../行业研究/漏洞与暴露管理/reports/demand-competition.html#demand">行业需求与议价变量</a>。</p>
+  <p>Verizon 2026 DBIR 样本中，漏洞利用是 31% 数据泄露事件的初始入口。客户购买风险排序与修复工作流的理由随之增强。能否给 Qualys 增加收入，还取决于它能否替客户减少手工协调、加快整改，以及运营团队愿不愿意切换现有工具。<a href="https://www.verizon.com/business/resources/T26a/reports/2026-dbir-data-breach-investigations-report.pdf#page=10">Verizon 2026 DBIR</a> · <a href="https://www.forrester.com/blogs/announcing-the-forrester-wave-proactive-security-platforms-q3-2026/">Forrester 2026Q3 主动安全平台公开摘要</a></p>
+  <table>
+    <caption>Qualys 管理层披露 · 截至各年 9 月 30 日的滚动十二个月订单组合</caption>
+    <thead><tr><th scope="col">指标</th><th scope="col">2025Q3</th><th scope="col">2026Q3</th><th scope="col">变动</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ETM／CSAM 占总订单</th><td>10%</td><td>12%</td><td>+2 个百分点</td></tr>
+      <tr><th scope="row">ETM／CSAM 占新增订单</th><td>11%</td><td>14%</td><td>+3 个百分点</td></tr>
+      <tr><th scope="row">补丁管理占总订单</th><td>8%</td><td>9%</td><td>+1 个百分点</td></tr>
+      <tr><th scope="row">补丁管理占新增订单</th><td>16%</td><td>18%</td><td>+2 个百分点</td></tr>
+      <tr><th scope="row">TotalCloud 占总订单</th><td>5%</td><td>5%</td><td>持平</td></tr>
+    </tbody>
+  </table>
+  <p>本季整体净美元扩张率为 105%，较上季持平。上年已购 ETM 或 CSAM 的客户组为 108%，上季为 107%。客户组差异可能来自规模与原有采购意愿。公司目前只给 ETM 与 CSAM 合计订单占比，产品级收入、订单绝对额和新增付费来源仍需其他证据。<a href="https://investor.qualys.com/static-files/8c6aabee-cab9-47b1-94f2-40e0ff2b563d#page=5">Qualys 2026Q3 电话会讲稿，2026-11-09</a></p>
+</section>
+<section id="competition">
+  <h2>竞争比较与经营基准</h2>
+  <div class="table-wrap">
+  <table>
+    <caption>截至 2026-09-30 的三个月 · 合并报表 · 金额为百万美元</caption>
+    <thead><tr><th scope="col">公司</th><th scope="col">营收</th><th scope="col">同比</th><th scope="col">GAAP 经营利润率</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Qualys</a></th><td>188.049</td><td>+10.7%</td><td>35.3%</td></tr>
+      <tr><th scope="row"><a href="https://investors.tenable.com/news-releases/news-release-details/tenable-announces-third-quarter-2026-financial-results">Tenable</a></th><td>276.387</td><td>+9.5%</td><td>6.0%</td></tr>
+      <tr><th scope="row"><a href="https://s29.q4cdn.com/157304370/files/doc_news/Rapid7-Announces-Third-Quarter-2026-Financial-Results-2026.pdf">Rapid7</a></th><td>212.404</td><td>−2.5%</td><td>4.2%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Qualys 本季规模最小、经营利润率最高，上年同季为 35.3%（未四舍五入同比下降约 0.04 个百分点）。三家合并业务包含不同产品与费用结构。Rapid7 还经营托管检测与响应服务，Tenable 覆盖云、身份与工控。表内差异适用于经营体量与盈利对比，细分份额采用 IDC 口径。<a href="../../行业研究/漏洞与暴露管理/reports/demand-competition.html#alternatives">直接竞争、套件和云安全替代</a></p>
+  <p><strong>支持判断的证据。</strong>补丁管理占新增订单的比重高于其占总订单的比重，且同比上升。管理层还披露了一家美国联邦机构同时购入七个模块的匿名案例。另一个匿名的存量联邦客户加购 ETM 和 TruRisk Eliminate，并扩大原有部署。管理层称该单带来七位数美元的年度订单增量。这给出了至少一笔增购的金额量级，模块和扩容各占多少、执行后的确认收入及能否复制仍待核实。<a href="https://investor.qualys.com/static-files/8c6aabee-cab9-47b1-94f2-40e0ff2b563d#page=3">Qualys 2026Q3 电话会案例</a></p>
+  <p><strong>可能推翻判断的证据。</strong>若模块订单占比继续上升，整体扩张率却持续走弱，或续约依赖更高折扣与渠道让利，多模块也可能只是预算重分配。若 Microsoft 的既有合同已满足足够多设备的基础需求，Qualys 需要用跨工具覆盖和修复成效守住独立预算。<a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management-capabilities">Microsoft Defender 产品能力对照</a></p>
+</section>
+<section id="peer-margin">
+  <h2>为何 Qualys 的经营利润率高出约 29 个百分点</h2>
+  <p class="answer">2026Q3，Qualys 每 100 美元营收留下 35.25 美元经营利润，Tenable 留下 6.05 美元。约 29.21 个百分点差距中，最大一项是销售与营销费用率，相差 15.46 个百分点。</p>
+  <table><caption>2026Q3 合并 GAAP，金额为百万美元；费率按各自营收 188.049／276.387 百万美元计算</caption>
+    <thead><tr><th scope="col">科目</th><th scope="col">Qualys</th><th scope="col">Tenable</th><th scope="col">对 Qualys 利润率优势（百分点）</th></tr></thead>
+    <tbody><tr><th scope="row">毛利</th><td>156.687<br>83.32%</td><td>215.055<br>77.81%</td><td>+5.51</td></tr><tr><th scope="row">销售与营销</th><td>40.948<br>21.78%</td><td>102.913<br>37.24%</td><td>+15.46</td></tr><tr><th scope="row">研发</th><td>30.222<br>16.07%</td><td>62.145<br>22.48%</td><td>+6.41</td></tr><tr><th scope="row">管理</th><td>19.227<br>10.22%</td><td>33.141<br>11.99%</td><td>+1.77</td></tr><tr><th scope="row">重组</th><td>0.000<br>0.00%</td><td>0.147<br>0.05%</td><td>+0.05</td></tr><tr><th scope="row">GAAP 经营利润</th><td>66.290<br>35.25%</td><td>16.709<br>6.05%</td><td>+29.21</td></tr></tbody>
+  </table>
+  <p>经营利润率＝毛利率减经营费用率。用未舍入数据勾稽，各行可能有舍入差。前九个月经营利润率也分别为 34.64%／4.69%，相差 29.95 个百分点。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Qualys 2026Q3 10-Q</a> · <a href="https://investors.tenable.com/news-releases/news-release-details/tenable-announces-third-quarter-2026-financial-results">Tenable 2026Q3 GAAP 损益表与费用附注</a></p>
+  <p><strong>销售开支差距最大。</strong>Qualys 客户续费和增购可沿已有部署展开，渠道占当季营收约 55%。转售伙伴保留买卖差价，Qualys 按折后价确认收入，部分销售经济成本体现在净售价里，因此费用率不能直接衡量全链条获客效率。即使两家都扣除销售部门的股权薪酬，销售费用仍分别占营收 19.71%／30.75%。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Qualys 渠道披露</a> · <a href="https://investors.tenable.com/news-releases/news-release-details/tenable-announces-third-quarter-2026-financial-results">Tenable 费用明细</a></p>
+  <p><strong>毛利、研发与人员结构也有贡献。</strong>Tenable 的营收成本包括云基础设施、技术支持、专业服务及摊销，本季同比营收成本增加主要来自第三方云和专业服务。其平台覆盖云、身份与工控，本季研发费用率 22.48%，Qualys 为 16.07%。Qualys FY2025 约 70% 员工在印度，提供了一条可能的人员成本解释。两家未按统一口径披露产品级利润或地区人均成本，无法把费率差精确归因到产品宽度或人员地点。<a href="https://investors.tenable.com/static-files/716fd7bd-2320-442d-9427-eb165ecfa079#page=26">Tenable 10-Q，成本及费用</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">Qualys FY2025 10-K，员工地区分布</a></p>
+  <p><strong>股权薪酬解释差距的一部分。</strong>Tenable 股权薪酬为 51.217 百万，占营收 18.53%；Qualys 为 20.220 百万，占 10.75%。仅加回这项费用，两家经营利润率仍为 24.58% 和 46.00%，相差 21.43 个百分点。7.78 个百分点的股权薪酬差已计入毛利与各费用科目，不能在第一张桥上再加一次。利息与所得税列在经营利润以下。<a href="https://investors.tenable.com/news-releases/news-release-details/tenable-announces-third-quarter-2026-financial-results">Tenable GAAP 与非 GAAP 调节</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Qualys 股权薪酬附注</a></p>
+</section>
+<section id="ai-impact">
+  <h2>Anthropic 与 OpenAI 对 Qualys 的冲击</h2>
+  <p class="answer">【我的推演】代码漏洞发现面临高直接冲击。Qualys 核心的生产资产漏洞管理，短期直接替代有限，中期面临基础扫描压价、同业整合模型与新增修复需求三股力量。</p>
+  <p>Claude Security 和 Codex Security 目前直接切入源码审查与开发团队的应用安全预算。Qualys 的 TotalAppSec 与其争夺部分应用安全预算，但运行中应用、第三方软件和全网资产需要额外的数据与部署。最贴近 Qualys 核心市场的已知竞争变化是 Tenable 将 Mythos 接入 Tenable One，并加入 Daybreak 合作项目。<a href="../../行业研究/漏洞与暴露管理/reports/demand-competition.html#ai-scanning">模型产品范围与生产侧竞争证据</a></p>
+  <p id="model-integrations"><strong>Qualys 也已接入两家的生态。</strong>公司在 2026Q1 电话会披露，参与 OpenAI Trusted Access for Cyber 和 Anthropic Cyber Verification Program，用前沿模型辅助漏洞与威胁情报研究；官网另确认受邀参与 Project Glasswing。客户产品方面，Claude Security 已有官方单向连接器，ETM 通过 CSV 导入扫描结果。Qualys 技术博客也把 Codex Security 列为可纳入同一数据模型的来源，本次核对官方连接器目录未找到 Codex Security 专用连接器。公开材料尚无法确认 Claude Mythos 或 GPT‑6 Cyber 已成为 VMDR 的内置扫描引擎，也未给出接入带来的付费客户或收入。<a href="https://investor.qualys.com/static-files/2f04240f-dd80-4fed-84f2-aed64a294091#page=3">Qualys 2026Q1 电话会</a> · <a href="https://www.qualys.com/post-mythos-autonomous-remediation">Glasswing 参与说明</a> · <a href="https://docs.qualys.com/en/conn/latest/integrations/claude_security_sast_connector.htm">Claude Security 连接器</a> · <a href="https://blog.qualys.com/product-tech/2026/05/11/bringing-ai-code-security-into-qualys-etm">Qualys ETM 技术说明</a> · <a href="https://docs.qualys.com/en/conn/latest/integrations/connectors.htm">官方连接器目录</a></p>
+  <p>【我的推演】Qualys 可以把模型产生的发现同软件清单、实际资产、业务责任人和整改记录合并，让开发团队用 Claude 或 Codex、IT 安全团队仍在 ETM 中推进整改。竞争力来自资产覆盖与客户工作流程。Tenable 已公开把 Mythos 嵌入 Tenable One；模型访问本身难形成独占优势，需看资产覆盖、修复完成率和客户实际续约金额。</p>
+  <p>Qualys 的应对已经落地在产品上。InstaScan 用新通告匹配已经收集的设备和软件清单，减少等待下一轮主动扫描的时间。清单可来自 Qualys 传感器或第三方工具，准确性取决于覆盖和更新速度。这意味着 Qualys 可以售卖风险排序和修复，即使客户的部分数据来自竞争对手。反过来，已有完整资产数据的终端和云厂商，也能把基础匹配放进套件。<a href="https://docs.qualys.com/en/etm/latest/agentic_ai/getting_started_with_insta.htm">Qualys InstaScan 产品文档</a></p>
+  <p><strong>量级。</strong>截至各年 Q3 的滚动十二个月，漏洞管理占 Qualys 总订单的比例为 2024 年 55%、2025 年 53%、2026 年 48%，最近一年降 5 个百分点。同期 TotalAppSec 占 2026 年总订单 9%，其中与源码工具实际重叠的比例未知。订单占比只量化业务暴露。按披露后的整数比例近似复算，总订单同比增长达到 53% ÷ 48% − 1 ≈ 10.4% 时，漏洞管理订单金额才与上年大致持平。该材料未给出可直接配对的两期总订单金额，无法用收入同比替代，也无法将占比变化归因于模型厂商。<a href="https://investor.qualys.com/static-files/2a13f2ea-8eb8-4e77-b87d-9e50ef1de22b#page=19">Qualys 2026Q3 投资者材料，第 19 页</a></p>
+  <p><strong>最重要的反证。</strong>若客户用终端或云平台的库存和模型能力取代 Qualys，并在续约中减少设备覆盖、压低单价或取消订阅，应上调核心业务替代风险。若竞争主要发生在代码端，Qualys 的核心留存稳定，且客户持续为 ETM（企业风险管理）与补丁增加实际合同金额，说明需求能转成增量收入。现有披露尚无法量化两家模型厂商带来的流失或增购。</p>
+</section>
+<section class="review" id="module-review">
+  <h2>本模块核验与下一问</h2>
+  <p>已核对市场份额版本、同季合并财务及订单比重。同比＝本季营收 ÷ 上年同季营收 − 1，经营利润率＝GAAP 经营利润 ÷ 营收，订单占比变化按百分点相减。复算结果与公司披露的四舍五入口径一致。<a href="../factcheck/data/2026-q3-peer-filings.csv">取数记录（本地）</a> · <a href="../factcheck/verify.py">复算脚本（本地）</a></p>
+  <p>2026-12-07 补核两家模型厂商的产品边界、Tenable 生产侧整合及 Qualys 订单构成。2026Q3 漏洞管理订单占比为披露值，约 10.4% 为持平条件复算。归因及绝对订单额待核。</p>
+  <p>尚待验证实际续约提价与模块增购的净金额。下一轮先查 Qualys 如何计价、经谁销售，以及可核案例中 ETM 和补丁究竟带来额外预算，还是承接原有预算。</p>
+  <p><a href="main.html">返回 Qualys 研究首页</a></p>
+</section>
+</main>
+</body>
+</html>

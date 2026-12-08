@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lam Research｜行业与竞争</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+  <h1>Lam Research｜行业与竞争</h1>
+  <p class="dek">设备景气能解释多少增长，哪些还要靠 Lam 赢下量产工序？</p>
+  <div class="tags"><span>核对日 2026-12-06</span><span>最新公司实绩 FY2027 Q1 · 2026-09-27</span></div>
+</header>
+<p class="answer">Lam 是全球晶圆制造设备供应商，核心业务为刻蚀、沉积和清洗，直接服务晶圆代工厂、存储芯片厂和自行制造的芯片公司。3D NAND 的深孔刻蚀建立了装机基础。本轮增长还应重点看 DRAM 和先进逻辑的量产工序、新增腔体，以及中国成熟制程采购的季度波动。</p>
+<section id="market-position">
+  <h2>行业地位、生态位与市场份额</h2>
+  <p>晶圆厂反复进行沉积、光刻、刻蚀和清洗。沉积形成薄膜，光刻定义图形，刻蚀移除指定区域的材料，清洗控制污染。这些设备是互补投入。Lam 面向代工、存储及集成器件制造商，量产装机还会带来零件、现场服务与升级。单一工序通过量产认证后，晶圆厂通常在同一应用和工艺节点继续使用合格设备，换代或新增工序会重新打开竞争窗口。</p>
+  <p>Lam FY2026（截至 2026-06-28）合并收入 232.33 亿美元，其中系统收入 148.85 亿美元。Lam 管理层称其 NAND 系统装机规模居行业首位，既有 Flex 与 Vantex 平台可支持其低温刻蚀技术。公开的 10-K、10-Q、SEMI 总量及竞品披露缺少全球各工序同期间、同口径的销售额或腔体数量，故份额和排名仅保留为管理层说法，竞争地位以可核实的平台、工序和量产进展为参照。</p>
+  <p class="source"><a href="#s1">Lam 10-K · Business／Competition</a> · <a href="#s3">Lam 10 月电话会</a> · <a href="#s8">设备产品资料</a></p>
+</section>
+<section id="industry">
+  <h2>行业景气与公司暴露</h2>
+  <p>先看需求，再看设备何时进厂。晶圆厂设备（WFE）主要对应前道制造。本轮把影响设备商收入的变量拆成三项：新增晶圆产能、每片晶圆对工具的需求、Lam 在相关工序的中标及交付。终端价格和库存验证扩产意愿，资本预算与厂房进度验证开支和时间，设备账单与公司系统收入验证兑现。单一步骤所需腔体近似取决于月投片量 × 每片过机次数 ÷ 单腔每月有效处理量。更深的孔或更多步骤有利于设备需求，吞吐量提升会抵消一部分增量。</p>
+  <div class="table-wrap"><table class="narrative">
+    <caption>截至 2026-12-06 可见的行业与公司信号 · 口径及期间各自独立</caption>
+    <thead><tr><th scope="col">信号</th><th scope="col">实绩或指引</th><th scope="col">对 Lam 的含义</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">设备账单实绩</th><td>2026 日历年 Q3 全球半导体设备账单 488.4 亿美元，同比 +45%，环比 +21%，连续三个季度创新高。</td><td>行业处于强扩张阶段。总账单覆盖面较广，适合验证景气方向。<a href="#s4">SEMI · 12-03</a></td></tr>
+      <tr><th scope="row">300mm 前道投资预测</th><td>SEMI 预计 2026 年 1,490 亿美元，同比 +31%。预计 2027 年全球 23 条新线或新厂开始运营或产出首片硅片，2026 年预计 13 条。</td><td>厂房开工、首片硅片、稳定量产是不同节点。洁净室进度和设备交期影响 Lam 的发货节奏。<a href="#s5">SEMI · 10-13</a></td></tr>
+      <tr><th scope="row">Lam 的 WFE 预测</th><td>管理层估 2026 年在 1,500 亿美元区间中段，初估 2027 年超过 2,000 亿美元，预计增速由 DRAM 领跑，其次是先进代工／逻辑和 NAND。</td><td>2027 年预测仍受洁净室及零部件供应约束。预测范围与 SEMI 300mm 前道统计不同。<a href="#s3">Lam · 10-21</a></td></tr>
+      <tr><th scope="row">先进逻辑客户侧</th><td>台积电 2026 年 Q3 的 N2 占晶圆营收 8%，全年资本预算维持在 600 亿—640 亿美元。</td><td>先进节点已进入营收，后续看扩线及量产爬坡。总资本开支含厂房等投入，Lam 的采购份额须单独取证。<a href="#s6">台积电 · 10-15</a></td></tr>
+      <tr><th scope="row">存储客户侧</th><td>美光 FY2026 净资本开支 273.67 亿美元，上年 138.04 亿美元，复算同比 +98.3%。</td><td>设备需求还取决于 DRAM／HBM 扩产与 NAND 工艺升级的预算分配，厂房投入到设备采购存在时滞。<a href="#s7">美光 · 09-30</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Lam 已兑现的暴露</h3>
+  <p>截至 2026-09-27 的季度，新系统收入 57.329 亿美元，较 2026-06-28 季度增长 34.9%，较 2025-09-28 季度增长 61.6%。客户支持相关及其他收入 24.865 亿美元，占合并收入 30.3%，其中也有成熟设备和升级。电话会另披露，代工／逻辑与 DRAM 约占 2026 年前九个月系统收入增量的八成。<a href="#s2">季度报告 MD&amp;A</a> · <a href="#s3">电话会</a></p>
+  <p>同期按领先及成熟设备与升级的口径，代工和存储各占 46%，逻辑／IDM 占 8%。代工占比环比从 44% 升至 46%，10-Q 主要归因于中国成熟制程投资时点。中国占合并营收 35%，上季 26%、上年同期 43%，包括位于中国的跨国客户工厂。管理层预期中国占比在 12 月季显著回落。用设备和升级的市场结构判断暴露时，需保留其独立分母。<a href="#s2">季度报告 MD&amp;A 与风险因素</a> · <a href="#s3">电话会</a></p>
+  <p>电话会按其系统口径披露，9 月季非易失存储占 26%（6 月季 23%），DRAM 占 20%（6 月季 23%）。DRAM 收入绝对额仍环比创新高，管理层称 NAND 环比约增四成。当前 NAND 增量包括向 256 层及以上产品换代，并开始看到约 384 层产品的初期设备支出。<a href="#s3">电话会第 5–6 页</a></p>
+  <h3>DRAM、先进逻辑与 NAND 的驱动差别</h3>
+  <ul>
+    <li><strong>DRAM／HBM。</strong> HBM 是堆叠式高带宽存储。受益路径包括上游 DRAM 晶圆扩产、节点升级及下游先进封装。看 DRAM 设备采购与晶圆产能单独兑现，封装扩产也可能先吸收资本预算。<a href="#s3">Lam 电话会</a></li>
+    <li><strong>先进逻辑。</strong> 环绕式栅极（GAA）增加材料沉积与选择性去除等工艺要求。新工序带来装机机会，也给同工序竞品进入客户产线的机会。看 N2 等节点的量产爬坡、产品认证和追加采购。<a href="#s6">台积电 Q3</a> · <a href="#s9">Applied Materials 设备发布</a></li>
+    <li><strong>3D NAND。</strong> 更多堆叠层数通常增加薄膜堆栈与深孔刻蚀挑战。位密度提高也让每片晶圆产出更多比特，因此企业 SSD 需求上升能否拉动新设备，要看位需求增长超出每片产出提升多少，以及存量设备可升级多少。现货转弱与合约仍涨可并存，进一步看库存及新增有效产量。<a href="../../行业研究/NAND/reports/cycle.html#position">NAND 行业周期 · 核对至 2026-11-19</a> · <a href="../../行业研究/NAND/reports/cycle.html#vendor-expansion">主要原厂扩产与爬坡</a></li>
+  </ul>
+</section>
+<section id="competition">
+  <h2>同行基准与限制</h2>
+  <div class="table-wrap"><table class="narrative">
+    <caption>全球供应商按重叠工序比较 · 产品声明与订单进度来自厂商</caption>
+    <thead><tr><th scope="col">可比公司</th><th scope="col">重叠工序与进度</th><th scope="col">验证竞争优势的指标</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tokyo Electron</th><td>与 Lam Cryo 3.0 直接重叠的 3D NAND 通道孔低温刻蚀。TEL 在 2026-11-09 投资者资料称量产用途订单已有进展。<a href="#s8">TEL 与 Lam 产品／订单资料</a></td><td>按同一存储厂、层数与世代比较量产认证、有效吞吐量、良率和维护成本。订单进展尚无法推导实际装机份额。</td></tr>
+      <tr><th scope="row">Applied Materials</th><td>与 Lam 在刻蚀及薄膜沉积重叠。2026-02-10 发布面向 2nm 及以下的 Sym3 Z Magnum 刻蚀以及 Spectral ALD（原子层沉积）设备。<a href="#s9">Applied Materials 产品公告</a></td><td>逐工序比较成品良率、单位晶圆总成本、设备利用率与认证，以及跨多个工序组合销售能力。产品规格和报价缺少同条件的独立样本。</td></tr>
+    </tbody>
+  </table></div>
+  <p>Lam 10-K 还列出 Hitachi 为刻蚀同业、ASM International 与 Wonik IPS 为部分薄膜沉积工艺对手。ASML 的光刻是晶圆厂预算和工序的参照。前道全品类设备营收适合展示企业规模，推导工序份额需要同口径的产品数据。<a href="#s1">Lam 10-K · Competition</a></p>
+</section>
+<section id="falsification">
+  <h2>什么会改变判断</h2>
+  <ul>
+    <li><strong>周期延后或反转。</strong> 如果存储厂削减设备预算、先进厂的洁净室或零件交期延后，先下修系统交付。若同时出现存储库存上升、合约价转弱、客户调低后续利用率，再下修需求本身。收入和现金到账可能随验收时点移动。</li>
+    <li><strong>行业景气强，Lam 未必继续跑赢。</strong> 若 DRAM 与先进代工扩产持续，Lam 的相关工序却未随之扩大装机，或 TEL 在下一代 NAND 获得多家认证和重复订单，应降低对 Lam 份额和单位晶圆设备价值的假设。若更多高速设备提升单腔产出，也要同步减少同等产能所需腔体的估计。</li>
+    <li><strong>中国收入结构波动。</strong> 看 12 月季中国占比和绝对收入、非中国地区系统订单及毛利率是否延续。9 月季合并 GAAP 毛利率 52.3%，同比约 +1.9 个百分点，公司归因于有利的产品组合和规模效率。工序级价格与毛利未在所查材料中拆分。<a href="#s2">Lam 10-Q · Gross Margin／Risk Factors</a></li>
+  </ul>
+</section>
+<section class="review" id="module-review">
+  <h2>本模块核验与下一问</h2>
+  <p><strong>✅ 关键增长率复算相符。</strong> Lam 10-Q MD&amp;A 的 57.32907 ÷ 42.49848 − 1 = 34.90%，57.32907 ÷ 35.47565 − 1 = 61.60%，与披露整数 +35%／+62% 一致。支持相关等收入 24.86511 ÷ 82.19418 = 30.25%。美光 273.67 ÷ 138.04 − 1 = 98.25%，显示到一位小数为 98.3%。金额均为亿美元。</p>
+  <p><strong>⚠️ 份额与厂别归因无法复算。</strong> 已查 Lam 10-K、10-Q、电话会、SEMI 公报和竞品资料，缺同工序市场分母及客户实际采购。约八成为管理层披露的前九个月增量估计。研究状态为行业首轮，尚缺可用的客户级量产与收入数据及同口径售价、成本。原始证据与当前口径见下。</p>
+  <p><strong>下一问。</strong> 按 DRAM、先进代工和 NAND 各挑一个已量产的工序，查清 Lam 卖什么、谁采购、验收后如何确认收入，以及后续备件和升级能贡献多少。这能区分持续的工序份额提升与当期扩产放量。</p>
+</section>
+<section class="sources" id="sources">
+  <h2>原始证据</h2>
+  <ol>
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm">Lam FY2026 Form 10-K</a>，期末 2026-06-28，封面及 Item 1。</li>
+    <li id="s2"><a href="https://investor.lamresearch.com/content/dam/investor/image/Form%2010-Q%20for%20LAM%20Research%20Corp%20filed%2010_22_2026.pdf#page=18">Lam FY2027 Q1 Form 10-Q</a>，2026-10-22，MD&amp;A 与风险提示。另核对 <a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm">SEC 业绩公告</a>，2026-10-21。</li>
+    <li id="s3"><a href="https://investor.lamresearch.com/content/dam/investor/image/LRCX-USQ_Transcript_2026-10-21.pdf">Lam FY2027 Q1 电话会</a>，2026-10-21，公司发布的转录，第 3–5 页及问答。</li>
+    <li id="s4"><a href="https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-billings-increased-45-percent-year-over-year-in-q3-2026-semi-reports">SEMI 全球设备账单</a>，2026-12-03，会员与 SEAJ 汇总，使用公开实绩。</li>
+    <li id="s5"><a href="https://www.semi.org/en/semi-press-release/global-300mm-fab-equipment-spending-to-reach-227-billion-in-2029-as-buildout-accelerates-semi-projects">SEMI 300mm Fab Outlook</a>，2026-10-13，使用公开预测摘要。</li>
+    <li id="s6"><a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf">台积电 Q3 业绩稿</a>及<a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf#page=4">电话会资本预算与节点爬坡</a>，2026-10-15。</li>
+    <li id="s7"><a href="https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/">美光 FY2026 业绩稿</a>，2026-09-30，净资本开支调节表。</li>
+    <li id="s8"><a href="https://www.tel.com/ir/library/investors-guide/hq95qj0000000734-att/InvestorsGuide_E20261109_rev00.pdf#page=43">TEL FY2027 H1 投资者资料</a>，2026-11-09。<a href="https://www.lamresearch.com/products/our-solutions/cryogenic-etching/">Lam 低温刻蚀产品页</a>，2026-12-06 查阅。</li>
+    <li id="s9"><a href="https://www.appliedmaterials.com/us/en/newsroom/press-releases/021026-applied-materials-unveils-transistor-and-wiring-innovations-faster-ai-chips.html">Applied Materials 新设备发布</a>，2026-02-10。</li>
+  </ol>
+</section>
+</main>
+</body>
+</html>

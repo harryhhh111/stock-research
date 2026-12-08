@@ -5,14 +5,14 @@
       "page": "SSD/SNDK/reports/business-model.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
         "tables": 4,
         "charts": 0
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
         "tables": 4,
         "charts": 0
@@ -21,23 +21,23 @@
         "tables": [
           {
             "id": "products",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "customer-cases",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "contracts",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "tech",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }
@@ -46,14 +46,14 @@
       "page": "SSD/SNDK/reports/cash-capital.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
         "tables": 7,
         "charts": 2
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
         "tables": 7,
         "charts": 2
@@ -62,38 +62,38 @@
         "tables": [
           {
             "id": "annual-cash-flow",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "interim-cash-flow",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "cash-bridge-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "cash-adjust",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "balance-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "commitments",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "capital",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }
@@ -102,14 +102,14 @@
       "page": "SSD/SNDK/reports/governance.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
         "tables": 1,
         "charts": 0
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
         "tables": 1,
         "charts": 0
@@ -118,8 +118,8 @@
         "tables": [
           {
             "id": "incentive-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }
@@ -128,29 +128,34 @@
       "page": "SSD/SNDK/reports/industry-position.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
-        "tables": 2,
+        "tables": 3,
         "charts": 0
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
-        "tables": 2,
+        "tables": 3,
         "charts": 0
       },
       "print": {
         "tables": [
           {
+            "id": "peer-capacity-table",
+            "width": 666,
+            "available": 666
+          },
+          {
             "id": "sndk-cycle-answers",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "moat-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }
@@ -159,14 +164,14 @@
       "page": "SSD/SNDK/reports/main.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
         "tables": 2,
         "charts": 0
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
         "tables": 2,
         "charts": 0
@@ -175,13 +180,13 @@
         "tables": [
           {
             "id": "tracking",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "coverage-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }
@@ -190,14 +195,14 @@
       "page": "SSD/SNDK/reports/revenue-profit.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
         "tables": 8,
         "charts": 2
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
         "tables": 8,
         "charts": 2
@@ -206,43 +211,43 @@
         "tables": [
           {
             "id": "guidance-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "annual-revenue",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "quarter-revenue",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "quarter-base",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "volume",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "annual-profit",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "q-profit",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "q-profit-growth",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }
@@ -251,14 +256,14 @@
       "page": "SSD/SNDK/reports/valuation.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
         "tables": 6,
         "charts": 0
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
         "tables": 6,
         "charts": 0
@@ -267,33 +272,33 @@
         "tables": [
           {
             "id": "quote",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "implied-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "required-revenue-values",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "scenarios-table",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "prices",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "cycle-profit-values",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }
@@ -302,14 +307,14 @@
       "page": "行业研究/NAND/reports/cycle.html",
       "desktop": {
         "width": 1440,
-        "scrollWidth": 1440,
+        "scrollWidth": 1425,
         "headings": 1,
         "tables": 6,
         "charts": 0
       },
       "mobile": {
         "width": 390,
-        "scrollWidth": 390,
+        "scrollWidth": 375,
         "headings": 1,
         "tables": 6,
         "charts": 0
@@ -318,33 +323,33 @@
         "tables": [
           {
             "id": "cycle-evidence",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "opposing-views",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "vendor-expansion",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "supply-definitions",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "balance-values",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           },
           {
             "id": "cycle-triggers",
-            "width": 681,
-            "available": 681
+            "width": 666,
+            "available": 666
           }
         ]
       }

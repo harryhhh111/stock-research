@@ -1,0 +1,34 @@
+{
+  "expected_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "verified_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "period_exceptions": {},
+  "bridge_period": "2026-09-30 前九个月",
+  "bridge_totals": {
+    "opening": "251.458",
+    "cfo": "256.684",
+    "investing": "-16.883",
+    "financing": "-132.868",
+    "closing": "358.391"
+  },
+  "errors": [],
+  "entity": "Qualys, Inc.",
+  "unit": "M美元",
+  "report_sha256": "f9920d466e87ee86926c750078fa90820be652e4a9daa4e67c94a626ad7e50aa",
+  "input_sha256": "6acd61d544711ec7c6658391216120e4327cc2d8e512d9bdfbaccabf8131b0db"
+}

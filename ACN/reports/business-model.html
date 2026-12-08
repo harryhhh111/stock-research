@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accenture｜业务模式与客户</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回 ACN 研究首页</a></p>
+    <h1>Accenture｜业务模式与客户</h1>
+    <p class="dek">谁付钱，订单怎样转为营收和回款？</p>
+    <div class="tags"><span>NYSE · ACN · USD</span><span>文档更新 2026-12-04</span><span>财报期末 2026-08-31</span></div>
+  </header>
+  <p class="answer">Accenture 帮大企业把老旧系统换成能继续运转的系统，再受托长期维护这些系统、数据与部分业务流程。比如 FedEx 先请它迁移应用到云端，之后又把更多现代化改造和管理服务交给它。</p>
+<h2 id="transactions">谁付钱，为什么买</h2>
+<p><strong>FedEx。</strong> ACN 在 FY2026 Q4 电话会披露，合作由部分应用迁云分阶段扩展到 One FedEx 的数字底座、员工 AI 培训和额外运营管理。FedEx 是这些服务的企业客户，云商和软件厂商提供底层产品。当前公开披露确认了扩单与交付范围，金额、分包、付款日期及续约单价未公开。 <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a></p>
+<p><strong>Sainsbury’s。</strong> 零售商在公告确认与 SAP、Accenture 和 AWS 推进商用系统改造。客户采购系统现代化，软件、云和实施交付由不同伙伴承担。公告确认选择和项目范围，集团收入贡献及各伙伴合同价格未公开。 <a href="https://corporate.sainsburys.co.uk/news/press-releases/sainsbury-s-collaborates-with-sap-accenture-and-aws-on-transformation-programme/">Sainsbury’s 客户公告</a></p>
+<p><strong>Volkswagen / IAV。</strong> 大众现为 IAV 锚定客户。2026-11-30 拟议交易把工程交付与 ACN 的 AI、数据能力结合，仍待监管和交割。该公告证明交易安排和客户关系，ACN 的最新实绩尚无本交易收入。 <a href="https://newsroom.accenture.com/news/2026/volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture">ACN 与大众 IAV 联合公告，2026-11-30</a></p>
+<h2 id="contracts">报价、履约、收入与收款</h2>
+<p>公司使用按工时材料、固定价格、按交易笔数及混合收费。系统集成咨询通常耗时六个月到两年，按已发生预计总成本的比例确认收入；管理服务通常跨多年，连续交付时按期间确认，按单计费时按交易量确认。账单按月、季或里程碑开具。服务领先于计费形成合同资产，预付款形成递延收入。一部分管理服务需先垫付迁移及交付投入，符合资本化条件的过渡成本按期摊销。FY2026 末 DSO 50 天。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<p>FY2026 新签约 845.4 亿美元，咨询 408.6 亿，管理服务 436.7 亿，四舍五入有差。剩余履约义务 RPO 从期初约 340 亿升至 370 亿；公司预计 62% 在 FY2027 确认（约 229 亿），另 16% 在 FY2028 确认（约 59 亿）。多数合同允许客户在短通知期取消，只有不可取消部分及符合准则的变动对价进入 RPO。签约、履约、开票和收款各有时点，二者不能用比例推集团收入转化率。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<h2 id="segments">收入与并表</h2>
+<p>FY2026 咨询 368.83 亿美元（49.7%），管理服务 373.00 亿（50.3%）。正式报告分部是美洲、EMEA、亚太，两种工作类型跨区，利润按地区披露，工作类型各自利润未公开。Reinvention Services 是能力组合，不能另加到咨询与管理服务。Avanade 是由 ACN 控制的合并子公司，公司合并报表确认相关收入并单列少数权益。FY2026 结束后交割的 OT 安全资产与尚待交割的 IAV 不进入 FY2026 收入。非控制投资的被投公司销售不加进集团销售。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a> <a href="https://newsroom.accenture.com/news/2026/volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture">ACN 与大众 IAV 联合公告，2026-11-30</a> <a href="revenue-profit.html#revenue">工作类型年度与单季营收</a></p>
+<h2 id="moat">护城河与续约压力</h2>
+<p>系统接入数据权限、合规流程和日常业务后，客户更换服务商需要重新转移知识、测试和承担停机风险。FedEx 扩单提供同一机制的证据，年报称已与前 200 家商业客户中的 85% 合作至少 20 年，FY2026 有 317 家 Diamond 客户（FY2022 为 267 家），显示大型关系的覆盖扩大。公司未在已查资料中给出前十大收入权重、续约率或客户级定价，客户数量不能代替这些指标。头部十个生态伙伴相关的工作占集团营收超过 60%，公司得以借平台获客，也面临平台内建 AI 挤压实施范围及伙伴议价。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a></p>
+<p>【我的推演】咨询按工时时 AI 节约可能减少账单，固定价格或成果合同时节省有机会留在供应商。旧服务续约降价可能把节省交还客户。FY2027 优先盯管理服务新单与收入、内生增长及延期或亏损项目，同时找带范围与定价证据的 AI 上线案例。 <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accentures-fy2027-investor-an-analyst-conference-transcript.pdf#page=44">Accenture 投资者日问答，2026-10-14</a> <a href="industry-position.html#evidence">行业反证</a></p>
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p>已追溯 FedEx、Sainsbury’s 与 IAV 的证据和阶段。客户合同金额与续约价未披露。 <a href="#moat">核验位置</a>。接下来跟踪新服务范围与续约条件。</p>
+  </section>
+
+</main>
+</body>
+</html>

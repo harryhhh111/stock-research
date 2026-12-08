@@ -1,0 +1,225 @@
+{
+  "model_version": "0.1.0",
+  "input_sha256": "d2cfe5d799f6892f6f9589fd1634ff804625285b235f805f9e2be74952e325c5",
+  "input": {
+    "schema_version": 1,
+    "company": "Qualys, Inc. (QLYS)",
+    "share_basis": "Nasdaq 美元普通股，一股对应一个证券单位",
+    "currency": "USD",
+    "price": 232.26,
+    "price_date": "2026-12-07",
+    "net_profit": 198.32,
+    "profit_unit": "M",
+    "profit_period_start": "2025-01-01",
+    "profit_period_end": "2025-12-31",
+    "profit_basis": "FY2025 GAAP 合并归属普通股股东的净利润；无优先股分配",
+    "current_shares": 34909416,
+    "target_shares": 34909416,
+    "required_return": 0.1,
+    "target_pe": 25,
+    "sensitivity_pe": [
+      20,
+      25,
+      30
+    ],
+    "assumptions_confirmed": true,
+    "applicability": {
+      "comparable_profit": true,
+      "major_capital_changes": false,
+      "special_industry": false
+    },
+    "evidence": {
+      "price": {
+        "source": "Yahoo Finance / Stocknear 正常时段收盘 https://finance.yahoo.com/quote/QLYS/history/ | https://www.stocknear.com/stocks/QLYS/history",
+        "status": "verified",
+        "source_date": "2026-12-07",
+        "currency": "USD"
+      },
+      "net_profit": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm",
+        "status": "verified",
+        "source_date": "2026-02-20",
+        "currency": "USD"
+      },
+      "current_shares": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm 封面，实际股数日期 2026-10-23",
+        "status": "verified",
+        "source_date": "2026-11-09",
+        "currency": "shares"
+      }
+    },
+    "target_fiscal_year": "FY2031",
+    "target_date": "2031-12-31"
+  },
+  "synthetic": false,
+  "base": {
+    "target_date": "2031-12-31",
+    "target_pe": 25,
+    "return_years": 5.065573770491803,
+    "profit_growth_years": 6.0,
+    "required_price": 376.4021729574623,
+    "required_profit": 525.5992015630401,
+    "profit_multiple": 2.6502581764977817,
+    "profit_cagr": 0.1763810785737871,
+    "price_present_value": 232.26
+  },
+  "delays": [
+    {
+      "target_date": "2031-12-31",
+      "target_pe": 25,
+      "return_years": 5.065573770491803,
+      "profit_growth_years": 6.0,
+      "required_price": 376.4021729574623,
+      "required_profit": 525.5992015630401,
+      "profit_multiple": 2.6502581764977817,
+      "profit_cagr": 0.1763810785737871,
+      "price_present_value": 232.26
+    },
+    {
+      "target_date": "2032-12-31",
+      "target_pe": 25,
+      "return_years": 6.065753424657534,
+      "profit_growth_years": 7.0,
+      "required_price": 414.04947990827594,
+      "required_profit": 578.1690215480659,
+      "profit_multiple": 2.9153339126062217,
+      "profit_cagr": 0.1651559130450272,
+      "price_present_value": 232.26000000000002
+    },
+    {
+      "target_date": "2033-12-31",
+      "target_pe": 25,
+      "return_years": 7.065753424657534,
+      "profit_growth_years": 8.0,
+      "required_price": 455.45442789910356,
+      "required_profit": 635.9859237028725,
+      "profit_multiple": 3.206867303866844,
+      "profit_cagr": 0.15680491112481773,
+      "price_present_value": 232.26
+    }
+  ],
+  "sensitivity": [
+    {
+      "pe": 20,
+      "scenarios": [
+        {
+          "target_date": "2031-12-31",
+          "target_pe": 20,
+          "return_years": 5.065573770491803,
+          "profit_growth_years": 6.0,
+          "required_price": 376.4021729574623,
+          "required_profit": 656.9990019538001,
+          "profit_multiple": 3.3128227206222274,
+          "profit_cagr": 0.22095511704584592,
+          "price_present_value": 232.26
+        },
+        {
+          "target_date": "2032-12-31",
+          "target_pe": 20,
+          "return_years": 6.065753424657534,
+          "profit_growth_years": 7.0,
+          "required_price": 414.04947990827594,
+          "required_profit": 722.7112769350823,
+          "profit_multiple": 3.644167390757777,
+          "profit_cagr": 0.20289669344041933,
+          "price_present_value": 232.26000000000002
+        },
+        {
+          "target_date": "2033-12-31",
+          "target_pe": 20,
+          "return_years": 7.065753424657534,
+          "profit_growth_years": 8.0,
+          "required_price": 455.45442789910356,
+          "required_profit": 794.9824046285905,
+          "profit_multiple": 4.0085841298335545,
+          "profit_cagr": 0.18952582552270061,
+          "price_present_value": 232.26
+        }
+      ]
+    },
+    {
+      "pe": 25,
+      "scenarios": [
+        {
+          "target_date": "2031-12-31",
+          "target_pe": 25,
+          "return_years": 5.065573770491803,
+          "profit_growth_years": 6.0,
+          "required_price": 376.4021729574623,
+          "required_profit": 525.5992015630401,
+          "profit_multiple": 2.6502581764977817,
+          "profit_cagr": 0.1763810785737871,
+          "price_present_value": 232.26
+        },
+        {
+          "target_date": "2032-12-31",
+          "target_pe": 25,
+          "return_years": 6.065753424657534,
+          "profit_growth_years": 7.0,
+          "required_price": 414.04947990827594,
+          "required_profit": 578.1690215480659,
+          "profit_multiple": 2.9153339126062217,
+          "profit_cagr": 0.1651559130450272,
+          "price_present_value": 232.26000000000002
+        },
+        {
+          "target_date": "2033-12-31",
+          "target_pe": 25,
+          "return_years": 7.065753424657534,
+          "profit_growth_years": 8.0,
+          "required_price": 455.45442789910356,
+          "required_profit": 635.9859237028725,
+          "profit_multiple": 3.206867303866844,
+          "profit_cagr": 0.15680491112481773,
+          "price_present_value": 232.26
+        }
+      ]
+    },
+    {
+      "pe": 30,
+      "scenarios": [
+        {
+          "target_date": "2031-12-31",
+          "target_pe": 30,
+          "return_years": 5.065573770491803,
+          "profit_growth_years": 6.0,
+          "required_price": 376.4021729574623,
+          "required_profit": 437.9993346358668,
+          "profit_multiple": 2.2085484804148185,
+          "profit_cagr": 0.14117212870032886,
+          "price_present_value": 232.26
+        },
+        {
+          "target_date": "2032-12-31",
+          "target_pe": 30,
+          "return_years": 6.065753424657534,
+          "profit_growth_years": 7.0,
+          "required_price": 414.04947990827594,
+          "required_profit": 481.80751795672154,
+          "profit_multiple": 2.4294449271718515,
+          "profit_cagr": 0.13520014241595002,
+          "price_present_value": 232.26000000000002
+        },
+        {
+          "target_date": "2033-12-31",
+          "target_pe": 30,
+          "return_years": 7.065753424657534,
+          "profit_growth_years": 8.0,
+          "required_price": 455.45442789910356,
+          "required_profit": 529.9882697523938,
+          "profit_multiple": 2.6723894198890368,
+          "profit_cagr": 0.13073925100379852,
+          "price_present_value": 232.26
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "仅为给定假设的条件反推，不是市场共识、目标价建议或完整DCF。",
+    "期间现金分红未建模；回购/增发仅通过目标股数假设反映。",
+    "延迟情景固定PE、回报率与目标股数，未预测费用、投入及竞争变化。",
+    "本程序只验证输入结构与计算，不验证来源原数；核验标签由输入提供者声明。",
+    "价格日与利润基期末不同：回报年数与利润增长年数分开计算。"
+  ],
+  "calculation_check": "公式计算完成；不代表公司事实或研究质量验收通过"
+}

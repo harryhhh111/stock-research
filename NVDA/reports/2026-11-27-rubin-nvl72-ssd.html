@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NVIDIA NVL72 的 SSD 配置与 SCADA 概念验证</title>
+  <style>
+    :root { color-scheme: light; background: #f4f6f7; color: #192922; }
+    body { margin: 0; font: 16px/1.7 system-ui, sans-serif; }
+    main { box-sizing: border-box; max-width: 950px; margin: 0 auto; padding: 42px clamp(16px, 5vw, 52px); background: #fff; }
+    h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; }
+    h2 { font-size: 1.25rem; margin: 28px 0 8px; }
+    p { margin: 8px 0 14px; }
+    .meta { color: #496056; font-size: .92rem; }
+    .lead { background: #edf5ee; border-left: 4px solid #36724a; padding: 12px 16px; }
+    nav { display: flex; gap: 7px 20px; flex-wrap: wrap; }
+    a { color: #155b40; text-underline-offset: .15em; overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; margin: 12px 0 16px; }
+    table { border-collapse: collapse; width: 100%; min-width: 510px; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 650; margin-bottom: 5px; }
+    th, td { border-bottom: 1px solid #cbd8cf; padding: 8px 10px; text-align: left; }
+    thead { background: #eff3f0; }
+    .num { text-align: right; white-space: nowrap; }
+    @media print {
+      :root, main { background: #fff; }
+      main { padding: 0; }
+      nav { display: none; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>NVIDIA NVL72 的 SSD 配置与 SCADA 概念验证</h1>
+  <p class="meta">2026-11-30 更新 · NVIDIA（NASDAQ: NVDA）机柜专题 · HTML 公司首页待补建</p>
+  <p class="lead"><strong>144 块是铠侠与 NVIDIA 验证 GPU 访问 SSD 时，在一柜 GB200 NVL72 实装的盘数。</strong> 18 个节点各配 8 块 XD8，合计约 1.1 PB 标称容量。90 块对应 Vera Rubin 的本地数据盘与启动盘参考配置，约 576 块对应一套 CMX 共享存储的行业估计。</p>
+  <p><strong>商业化进展。</strong> SSD 向量检索已有实际负载，GPU 主动发起细粒度读取正在做系统验证。以 2027 年 4.8 万柜为规模参照，若 5% 采用接近样机的配置，柜内新增约 1.3–2.7 EB，尚需扣除同一项目因此取消的共享存储采购。5% 是情景输入，实际采用率缺少公开数据。</p>
+  <p><strong>专用盘溢价。</strong> 现有企业 TLC SSD 已能跑通 GPU 发起的读取。GP 系列的付费理由是消除高并发小块随机读造成的 GPU 等待，是否能提高铠侠的毛利还取决于定价、制造成本和销量。144 块样机情景使用 XD8 的盘数与容量估算。</p>
+  <nav aria-label="报告目录"><a href="#scada">SCADA 概念验证</a><a href="#rack-storage-bridge">单柜增量和原数据去向</a><a href="#ssd-economics">专用盘性能与毛利</a><a href="#storage-demand">应用与新增需求</a><a href="#spec">Rubin 本地盘</a><a href="#model">需求复算</a><a href="#cmx">CMX 盘数</a><a href="#review">核验与缺口</a></nav>
+
+  <section id="scada">
+    <h2>GB200 NVL72 实装 144 块 XD8，验证 GPU 按需读取</h2>
+    <p>铠侠于 2026-11-26 在日本公告，双方在一套 GB200 NVL72 上进行概念验证。每节点 8 块 7.68 TB 的 XD8 E1.S NVMe SSD，合计 61.44 TB／节点。整柜 18 × 8 = 144 块，144 × 7.68 TB = 1,105.92 TB，约 1.106 PB。铠侠披露的是这批 SSD 的标称容量，系统另有多少启动盘未披露。<a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠概念验证公告</a> · <a href="https://americas.kioxia.com/en-us/business/ssd/data-center-ssd/xd8.html">XD8 产品规格</a></p>
+    <p>NVIDIA 的 GPUDirect Storage 打通了存储与 GPU 显存之间的数据传输路径，减少经 CPU 内存中转的拷贝。SCADA（Scaled Accelerated Data Access）则让 GPU 发起细粒度存储请求，把所需数据读入显存。这次系统支持 512 字节访问。例如，图神经网络遍历图时可按需取特定节点的特征，无需为这一步将整个图的数据装进 HBM。公告未披露验证系统的完整 PCIe 拓扑、跨节点取数方式或延迟。<a href="https://developer.nvidia.com/gpudirect-storage/">NVIDIA GPUDirect Storage</a> · <a href="https://developer.nvidia.com/blog/expanding-ai-storage-access-with-nvidia-cuobject-and-the-nvidia-scada-server-sdk">NVIDIA SCADA 技术说明，2026-09-30</a> · <a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠概念验证公告</a></p>
+    <p><strong>2 万亿条是公告所说的潜在规模。</strong> 按每条 512 字节计算，向量本身占 1.024 PB，另需考虑索引、元数据等空间。公告没有报告 2 万亿条向量完整建库并运行查询的结果，也未给出端到端吞吐和尾延迟。对照 NVIDIA 的 GB200 NVL72 规格，SSD 标称容量约为整柜 13.4 TB HBM3E 的 83 倍。这个倍数只衡量容量，计算中的活跃数据仍需要高带宽显存。<a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠概念验证公告</a> · <a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/">NVIDIA GB200 NVL72 规格</a></p>
+    <p>这次装的是 PCIe 5.0 TLC 的 XD8。铠侠同日发布的 GP2 是另一个产品，面向 512 字节小块随机读取，披露单盘超过 1,800 万随机读 IOPS，计划到 2027 年底前向部分客户提供评估样品。GP2 的数据用于跟踪专用盘性能，测试柜的整柜性能仍缺公开数据。<a href="https://americas.kioxia.com/en-us/business/ssd/data-center-ssd/xd8.html">XD8 产品规格</a> · <a href="https://www.kioxia.com/ja-jp/business/news/2026/20261126-2.html">铠侠 GP2 公告，2026-11-26</a></p>
+    <p><strong>需求判断。</strong> 144 块可作为已演示的单柜配置。把它变成 2027 年 SSD 需求，需要知道哪些量产机型支持这类配置、客户选装比例，以及这些盘是复用原数据盘位还是增加盘位。CMX 则通过以太网为一个 POD 的 GPU 提供共享 KV cache，需使用独立的部署口径。<a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠概念验证公告</a> · <a href="https://www.nvidia.com/en-us/data-center/ai-storage/cmx/">NVIDIA CMX 产品页</a></p>
+  </section>
+
+  <section id="rack-storage-bridge">
+    <h2>一柜原来装多少，SCADA 改变哪部分</h2>
+    <p>2026 年 8 月 SSD《NAND需求测算》使用约 311 TB／柜估算 GB200／GB300 参考配置，早期 Rubin 也暂沿用这个值。DGX GB200 SuperPOD 的 18 个托盘各装 4 块 3.84 TB 数据盘和 1 块 1.92 TB 系统盘，复算为 <strong>72 块数据盘 276.48 TB ＋ 18 块启动盘 34.56 TB ＝ 311.04 TB</strong>。11 月联想公布 Rubin 规格后，本报告把 Rubin 数据盘更新到 72 块 7.68 TB，含启动盘为 587.52 TB。<a href="https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/dgx-superpod-components.html">NVIDIA DGX GB200 SuperPOD</a> · <a href="#spec">联想 Rubin 规格与换算</a></p>
+    <p>传统启动盘放操作系统。数据盘放从共享文件系统取回的数据副本，便于训练任务多次读同一批数据，也能暂存 checkpoint，再提交到共享存储。原始数据和用于持久恢复的检查点通常在柜外。SCADA 样机盘用作 GPU 可按需访问的工作数据层，例如向量或图节点特征。GPU 在运行时发出小块读取请求，读到显存里参与计算。<a href="https://docs.nvidia.com/dgx/dgxvr-user-guide/storage.html">NVIDIA DGX Rubin 存储手册</a> · <a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠 SCADA 样机公告</a> · <a href="https://developer.nvidia.com/blog/expanding-ai-storage-access-with-nvidia-cuobject-and-the-nvidia-scada-server-sdk">NVIDIA SCADA 技术说明</a></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="相对铠侠样机的每柜数据盘差额">
+      <table>
+        <caption>与 GB200 样机的 144 块、1,105.92 TB 数据盘比较 · 启动盘另计</caption>
+        <thead><tr><th scope="col">原配置对照</th><th scope="col" class="num">原数据盘（块）</th><th scope="col" class="num">原容量（TB）</th><th scope="col" class="num">样机多出的盘（块）</th><th scope="col" class="num">样机多出的容量（TB）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">DGX GB200 参考，4 × 3.84 TB／托盘</th><td class="num">72</td><td class="num">276.48</td><td class="num">72</td><td class="num">829.44</td></tr>
+          <tr><th scope="row">HPE GB200，8 × 3.84 TB／托盘</th><td class="num">144</td><td class="num">552.96</td><td class="num">0</td><td class="num">552.96</td></tr>
+          <tr><th scope="row">联想 Rubin 对照，4 × 7.68 TB／托盘</th><td class="num">72</td><td class="num">552.96</td><td class="num">72</td><td class="num">552.96</td></tr>
+          <tr><th scope="row">联想 GB300 可选满配，8 × 7.68 TB／托盘</th><td class="num">144</td><td class="num">1,105.92</td><td class="num">0</td><td class="num">0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>这是配置差额。HPE 的同代 GB200 已列每托盘 8 个 3.84 TB 数据盘，联想 GB300 则可选 8 个 7.68 TB。联想 Rubin 的这款计算托盘只有 4 个数据盘位，套用样机的 8 盘／托盘须确认有兼容的其他机型或额外的存储布局。如果原有本地盘完整保留，另购一套样机等效存储，才会多采购完整的 1.106 PB。铠侠未披露样机里的 144 块是新增设备、换盘还是复用设备，也没有披露旧应用的实际存储位置。<a href="https://www.hpe.com/int/en/collaterals/collateral.a50009224enw.html">HPE GB200 盘位与规格</a> · <a href="https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai#internal-storage">联想 GB300 可选配置</a> · <a href="https://lenovopress.lenovo.com/lp2527-lenovo-nvidia-vera-rubin-nvl72#internal-storage">联想 Rubin 盘位</a></p>
+    <p><strong>数据原来放在哪里，决定真正新增多少。</strong> 对已用磁盘做检索的业务，原向量库可能已在 CPU 检索服务器的 SSD 或共享存储里。如果柜外原库与柜内高速副本同时保留，副本带来新增。如果用柜内介质接替原定购买的柜外 SSD，项目层面要扣掉这笔采购。对原来靠 CPU DRAM 或 GPU HBM 保持可快速访问的工作数据，只需下沉可按需读取的部分，活跃计算仍使用显存。对原来因容量或成本而未上线的数据集，新部署会创造新用量。CMX 的数据是推理过程中产生、可能复用的 KV cache，另按 POD 的共享存储配置计量。<a href="https://medium.com/pinterest-engineering/evolving-pinterests-embedding-retrieval-platform-aede4e831e01">Pinterest 内存与 SSD 检索实例</a> · <a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠验证用途</a> · <a href="https://www.nvidia.com/en-us/data-center/ai-storage/cmx/">NVIDIA CMX 产品页</a></p>
+  </section>
+
+  <section id="ssd-economics">
+    <h2>现有 TLC 够用到哪里，专用盘能赚什么钱</h2>
+    <p><strong>已有企业盘能跑通，还能完成部分图神经网络测试。</strong> 铠侠整柜验证用 Gen5 TLC 的 XD8。美光用 H100 与 BaM/GIDS，在相同测试平台上用 9550、铠侠 CM7-R 和三星 PM1743 三种 Gen5 企业盘都跑完 GNN 负载，9550 的完成时间比另两种盘分别短约 21% 和 33%。Solidigm 也在 D7-PS1010 上验证了 BaM/GIDS。前两例展示现有硬件的可行性与换盘的潜在收益，厂商自测的工作负载与铠侠整柜的向量验证不同，客户服务标准仍需单独检验。<a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠整柜验证</a> · <a href="https://www.micron.com/content/dam/micron/global/public/products/technical-marketing-brief/micron-9550-bam-tech-brief.pdf#page=2">美光测试图 1、2</a> · <a href="https://www.solidigm.com/products/technology/performance-of-solidigm-ssds-with-bam-and-gids.html">Solidigm 测试</a></p>
+    <p><strong>专用盘的差距出在 512 字节随机读。</strong> XD8 的 230 万 IOPS 是 4 KiB 持续随机读规格，无法与 GP2 的 512 字节峰值直接相除。铠侠给出的同块大小厂商比较是 GP2 对 Gen6 企业 TLC 的 CM10 约 2.5 倍，GP1 和 GP2 分别宣布最高 1,000 万和超过 1,800 万 IOPS。第 3 代 XL-FLASH 原型平均读取延迟 3 微秒，密度较第 2 代提高约 70%。3 微秒是介质原型数据，整盘与 GPU 端的尾延迟还受控制器、队列和互连影响。GP1 计划于 2026 年底前提供评估样品，GP2 的送样计划到 2027 年底前。<a href="https://americas.kioxia.com/en-us/business/ssd/data-center-ssd/xd8.html">XD8 规格</a> · <a href="https://www.kioxia.com/en-jp/business/news/2026/20260804-1.html">GP1 公告</a> · <a href="https://www.kioxia.com/ja-jp/business/news/2026/20261126-2.html">GP2 公告及注 4</a> · <a href="https://apac.kioxia.com/en-apac/business/news/2026/20261125-1.html">XL-FLASH 第 3 代原型</a></p>
+    <p>容量占主导、读取可合并或预取、或者热数据已被缓存时，现有企业 SSD 有较强的替代性。高并发随机读取导致 GPU 等待，且继续增加 TLC 盘受盘位、PCIe、功耗或尾延迟约束时，GP 更可能有溢价。算例假设可优化的存储等待占原任务总耗时的 10% 或 50%，其余耗时固定，等待加速 2.5 倍。总耗时比例为 (1 − 等待占比) + 等待占比 ÷ 2.5，分别减少 6% 或 30%。该倍数是算例输入，单盘 IOPS 的厂商比较无法直接推导任务加速。</p>
+    <p><strong>售价、单盘毛利额、毛利率和整套毛利额各有门槛。</strong> 若客户在相同容量和服务标准下，实测能以 4 块 GP 取代 10 块 TLC，则 GP 单价为 2 倍时，客户盘成本低 20%。厂商单盘毛利率是否上升，取决于成本倍数是否低于售价倍数。假设 TLC 单价 100、成本 60，GP 单价 200、成本 100，毛利率从 40% 升至 50%，但同一项目两种配置的合计毛利额均为 400。若 GP 成本为 140，单盘毛利额仍从 40 升到 60，毛利率却降到 30%，同一项目合计毛利额降为 240。金额为无币种示意值，不代表报价或制造成本。</p>
+    <p>铠侠称 GP 系列使用专用 NAND，能分配部分既有 NAND 产能生产。其机会成本取决于每片晶圆可售容量、良率以及把同一产能用于 TLC 或 QLC 时的收益。现有披露没有 GP 的量产单盘容量、成交价、成本或毛利。更可能的采购组合是 TLC 负责容量，大量细粒度请求集中到少数高性能盘，具体比例有待客户验证。近端机柜模型的 EB 只反映 XD8 等效容量。把这部分容量换算为 GP 销量或毛利，需要另取客户装机与采购数据。<a href="https://www.kioxia-holdings.com/content/dam/kioxia-hd/en-jp/ir/library/event/asset/Investor-Day-2026-Eng-QA.pdf#page=2">铠侠 Investor Day 问答，2026-06-02</a> · <a href="https://www.kioxia.com/ja-jp/business/news/2026/20261126-2.html">GP2 产品披露</a></p>
+  </section>
+
+  <section id="storage-demand">
+    <h2>哪些应用会用到 GPU 直读 SSD，能增加多少需求</h2>
+    <p><strong>应用已有，新的进展是 GPU 发起小块随机读取的方案推进到整柜验证。</strong> 2019 年微软 DiskANN 已展示单机用 SSD 索引十亿向量，2022 年 BaM 也展示了由 GPU 发起细粒度 SSD 读请求。铠侠 2026 年 3 月公布的单机 48 亿向量检索与 GPU 加速建索引，和 11 月 SCADA 验证对应不同环节。AWS 2026 年 8 月的 OpenSearch 商用能力也采用 GPU 建索引，CPU 继续服务查询。即使同一客户用上 GPU 和向量数据库，只有实际走 GPU 发起的存储访问路径才属于这里分析的用途。<a href="https://papers.nips.cc/paper_files/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html">微软 DiskANN 论文，2019</a> · <a href="https://arxiv.org/abs/2203.04910">BaM 论文，2022</a> · <a href="https://apac.kioxia.com/en-apac/business/news/2026/20260317-2.html">铠侠 AiSAQ 公告，2026-03-17</a> · <a href="https://aws.amazon.com/blogs/big-data/how-gpu-acceleration-builds-billion-scale-vector-indexes-on-amazon-opensearch-service/">AWS OpenSearch 技术说明，2026-08-11</a></p>
+    <p>最可能采用的是数据集很大、单次只取一小部分、又有大量并发请求的负载。候选包括大规模搜索和推荐的向量检索、需要搜索大规模知识库的 RAG、以及图神经网络的采样和特征读取。Pinterest 在超过 50 亿向量的推荐用例上评估了 SSD 查询路径，这证明了生产负载的存在。AWS 的 S3 Vectors 在 2025 年 11 月 28 日前已累计接收超过 400 亿个向量，分布在大量索引上。两者均未披露这些工作量采用 SCADA。NVIDIA 公开的是 IBM 原型和 DDN 集成，铠侠公开的是整柜概念验证，尚缺可用于估算采用率的实名生产部署规模。<a href="https://medium.com/pinterest-engineering/evolving-pinterests-embedding-retrieval-platform-aede4e831e01">Pinterest 工程团队，2026-09-11</a> · <a href="https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance/">AWS S3 Vectors，2025-12-02</a> · <a href="https://arxiv.org/abs/2310.00837">Helios 图神经网络研究，2023</a> · <a href="https://developer.nvidia.com/blog/expanding-ai-storage-access-with-nvidia-cuobject-and-the-nvidia-scada-server-sdk">NVIDIA IBM 原型说明，2026-09-30</a> · <a href="https://blogs.nvidia.com/blog/ai-storage-fms/">NVIDIA DDN 集成说明，2026-08</a></p>
+
+    <h3>数据集口径</h3>
+    <p>沿用铠侠样机的 512 字节／向量，原始载荷为向量数 × 512 字节。下表另给一组 3 倍配置情景，合并表达索引、副本和预留空间的影响。3 倍是算例，真实需求由压缩、索引及副本拓扑决定。例如 Faiss 论文的 1.5 万亿向量案例将每个向量压到 54 字节，向量编码本身约 81 TB。<a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">铠侠概念验证公告</a> · <a href="https://arxiv.org/html/2401.08281#S7.SS1">Faiss 论文，第 7.1 节</a></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="向量数据集容量情景">
+      <table>
+        <caption>数据集容量情景 · 每向量 512 字节 · 十进制容量</caption>
+        <thead><tr><th scope="col">向量数</th><th scope="col" class="num">原始载荷</th><th scope="col" class="num">按 3 倍配置</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10 亿</th><td class="num">0.512 TB</td><td class="num">1.536 TB</td></tr>
+          <tr><th scope="row">100 亿</th><td class="num">5.12 TB</td><td class="num">15.36 TB</td></tr>
+          <tr><th scope="row">1,000 亿</th><td class="num">51.2 TB</td><td class="num">153.6 TB</td></tr>
+          <tr><th scope="row">1 万亿</th><td class="num">512 TB</td><td class="num">1.536 PB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>按这个模型，仅靠数据量形成 1 EB 的部署容量，需要约 650 个万亿向量级部署，或约 6,500 个千亿向量级部署。上述部署只有在本年独立配置并实际新购时才形成当年出货。高并发系统也可能为了满足每秒随机读次数和尾延迟而多装盘，即使数据本身占不满。一旦单盘性能提升，同等读负载所需盘数还会变化。铠侠尚未披露 GP2 单盘容量或量产客户配置。</p>
+
+    <h3>2027 年机柜采购口径</h3>
+    <p>沿用本报告的 4.8 万柜旧情景作规模参照，把 GB200 验证的 144 × 7.68 TB 迁移到部分同级机柜作假设。这个柜数来自历史 Rubin NVL72 模型，2027 市场装机和架构适配均待核。每柜有 1.10592 PB 的 SCADA 盘。若 144 块接替基线的 72 块 7.68 TB 数据盘，柜内净增 0.55296 PB。若全部另外购置，柜内净增 1.10592 PB。两种情景启动盘都沿用基线。<a href="#model">旧柜量和本地盘基线</a> · <a href="https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html">GB200 验证配置</a></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="2027 年采用率与柜内新增容量">
+      <table>
+        <caption>2027 年采用率敏感性 · SCADA 购置容量与柜内净增</caption>
+        <thead><tr><th scope="col">采用假设</th><th scope="col" class="num">机柜数</th><th scope="col" class="num">SCADA 盘（万块）</th><th scope="col" class="num">购置容量（EB）</th><th scope="col" class="num">柜内净增（EB）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1%</th><td class="num">480</td><td class="num">6.91</td><td class="num">0.53</td><td class="num">0.27–0.53</td></tr>
+          <tr><th scope="row">5%</th><td class="num">2,400</td><td class="num">34.56</td><td class="num">2.65</td><td class="num">1.33–2.65</td></tr>
+          <tr><th scope="row">10%</th><td class="num">4,800</td><td class="num">69.12</td><td class="num">5.31</td><td class="num">2.65–5.31</td></tr>
+          <tr><th scope="row">20%</th><td class="num">9,600</td><td class="num">138.24</td><td class="num">10.62</td><td class="num">5.31–10.62</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>项目净增还要扣掉由此取消的柜外采购。</strong> 原数据已在共享 SSD 上且柜内需额外保留一份高速副本时，会多买闪存。若装的是已购设备、仅改访问方式，新增采购可为零。若把原定采购的共享闪存迁到计算柜，柜内增加和柜外减少会互相抵消。已有数据从 DRAM 或 HDD 转用 SSD，以及更低成本让原本无法上线的索引得以上线，也会产生 SSD 采购。此处按成品 SSD 标称容量计算，与 CMX 和其他存储的独立估算不可直接相加。</p>
+    <p>以 1%–5% 采用率作早期部署测算，柜内新增约 0.3–2.7 EB。达到 10 EB 柜内净增，需约 9,043 至 18,085 柜，相当于参照柜量的约 19%–38%，且假定 144 盘配置不变。量级参照为 TechInsights 经铠侠转引的 2025 年全球数据中心闪存市场 295 EB、2028 年预测 909 EB。该市场涵盖推理、训练及传统应用，未单列 Storage-Next。铠侠 GP2 到 2027 年底前的目标是提供评估样品。商业化优先看 512 字节下实际吞吐与尾延迟、与 CPU＋SSD 的同等召回率比较、上线配置和付费采购。<a href="https://www.kioxia-holdings.com/content/dam/kioxia-hd/en-jp/ir/library/event/asset/Kioxia-Investor-Day-2026-en.pdf#page=15">铠侠 Investor Day，2026-06-02，第 15 页</a> · <a href="https://www.kioxia.com/ja-jp/business/news/2026/20261126-2.html">GP2 公告，2026-11-26</a></p>
+  </section>
+
+  <section id="spec">
+    <h2>计算柜内的 90 块怎样组成</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="联想计算托盘的盘数与容量">
+      <table>
+        <caption>联想 Vera Rubin NVL72 配置 · 十进制标称容量</caption>
+        <thead><tr><th scope="col">用途</th><th scope="col" class="num">块／托盘</th><th scope="col" class="num">TB／块</th><th scope="col" class="num">块／柜</th><th scope="col" class="num">TB／柜</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">E1.S 本地数据／缓存</th><td class="num">4</td><td class="num">7.68</td><td class="num">72</td><td class="num">552.96</td></tr>
+          <tr><th scope="row">E1.S 系统启动</th><td class="num">1</td><td class="num">1.92</td><td class="num">18</td><td class="num">34.56</td></tr>
+          <tr><th scope="row">合计</th><td class="num">5</td><td class="num">—</td><td class="num">90</td><td class="num">587.52</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>联想指南中每托盘的 30.72 TB 等于 4 × 7.68 TB。再加启动盘，每托盘为 32.64 TB。数据盘选项列有 Micron 9650、Samsung PM1763 和 Solidigm PS1010，属于可选料号，供应商实际分配未见披露。NVIDIA 手册确认了盘数及本地缓存用途，联想指南提供了可复算的容量。<a href="https://lenovopress.lenovo.com/lp2527-lenovo-nvidia-vera-rubin-nvl72#internal-storage">联想产品指南，2026-11-10，表 1、9、10</a> · <a href="https://docs.nvidia.com/dgx/dgxvr-user-guide/hardware.html#compute-trays">NVIDIA DGX 硬件手册</a> · <a href="https://docs.nvidia.com/dgx/dgxvr-user-guide/storage.html">NVIDIA DGX 存储手册</a></p>
+    <p>DGX GB300 的五盘配置为每托盘 4 × 3.84 TB + 1 × 1.92 TB，同样是 90 块／柜，合计 311.04 TB。与该配置相比，联想 Rubin 的缓存盘数量相同、单盘容量翻倍，含启动盘的容量增加 88.9%。NVIDIA 也有 GB300 八块数据盘的企业参考配置，不能把 88.9% 当成全市场的代际增幅。<a href="https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html#compute-trays">NVIDIA DGX GB 硬件手册</a> · <a href="https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/appendix-node-configurations.html">NVIDIA GB300 企业参考架构，表 10</a></p>
+  </section>
+
+  <section id="model">
+    <h2>沿用旧出货假设后，Vera Rubin 本地 SSD 要改多少</h2>
+    <p>只重算 Vera Rubin NVL72。自然年柜数沿用历史研究的情景输入，容量假设该情景下所有柜采用联想规格。块数乘以 90，数据盘块数乘以 72，TB 乘以柜数后除以 1,000,000 得到 EB。容量为成品 SSD 标称容量，未折算为原始 NAND 位元。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Vera Rubin NVL72 本地 SSD 需求情景">
+      <table>
+        <caption>沿用旧柜量假设的复算 · 仅 Vera Rubin NVL72</caption>
+        <thead><tr><th scope="col">自然年情景</th><th scope="col" class="num">物理柜</th><th scope="col" class="num">本地盘（万块）</th><th scope="col" class="num">其中数据盘（万块）</th><th scope="col" class="num">原容量（EB）</th><th scope="col" class="num">新容量（EB）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2026E</th><td class="num">10,000</td><td class="num">90.0</td><td class="num">72.0</td><td class="num">3.11</td><td class="num">5.88</td></tr>
+          <tr><th scope="row">2027E 低</th><td class="num">45,000</td><td class="num">405.0</td><td class="num">324.0</td><td class="num">14.00</td><td class="num">26.44</td></tr>
+          <tr><th scope="row">2027E 基准</th><td class="num">48,000</td><td class="num">432.0</td><td class="num">345.6</td><td class="num">14.93</td><td class="num">28.20</td></tr>
+          <tr><th scope="row">2027E 高</th><td class="num">50,000</td><td class="num">450.0</td><td class="num">360.0</td><td class="num">15.55</td><td class="num">29.38</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>基准情景的容量差是 <strong>+13.27 EB</strong>，其中新配置的数据盘合计 26.54 EB，启动盘 1.66 EB。旧测算的全平台合计另含 Rubin Ultra，并把等效单元当作 144 GPU 物理柜，此处无法用新的 NVL72 参数验证。HGX NVL8 的服务器盘数和机柜装载量也需要单独计量。历史依据为 NVDA《机柜出货量预测》§4–5 和 SSD《NAND需求测算》§1–2。</p>
+    <p>旧稿的每 GW 判断也取决于机房配置。沿用完整 AI Factory 的 3,200 个 Rubin 计算柜／IT GW，上式得到约 1.88 EB／GW。旧 GB300 同类口径用 6,400 个计算柜／IT GW 和 311.04 TB 得到约 1.99 EB／GW。这个对照下缩小到约 6% 的差距，早期 35% 的降幅采用了相同单柜容量及另一套机柜密度，需按项目类型重新对齐。</p>
+  </section>
+
+  <section id="cmx">
+    <h2>“576 块”对应 CMX 独立存储系统</h2>
+    <p>NVIDIA 把 CMX 定义为通过以太网访问、由 POD 共享的 KV cache 闪存层，采用 STX 参考架构。普通共享训练数据、持久检查点与对象存储另计。NVIDIA 的技术说明确认了 CMX 的位置和用途。<a href="https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/">NVIDIA 技术说明，2026-11-05</a> · <a href="https://www.nvidia.com/en-us/data-center/ai-storage/cmx/">NVIDIA CMX 产品页</a></p>
+    <p><strong>约 576 块、9.6 PB 属于行业估计。</strong> TrendForce News 2026-08-18 引述业内估计，把它描述为一套 CMX 配置。若盘数与容量采用同一口径，隐含平均 16.67 TB／盘，料号、盘位分布、标称与可用容量之间的关系均无法从报道复算。作为对照，AIC 公布的 BlueField-4 上下文存储机箱 F2032-G6 最多支持 32 块 E3.S/L SSD，说明可以按不同机箱和盘料号构建。出货预测仍需实际每 POD 装多少存储、多少 POD 部署 CMX。<a href="https://www.trendforce.com/news/2026/08/18/news-nvidia-vera-rubin-spillover-from-hbm-to-nand-cmx-fuels-tlc-spot-price-rebound-from-june-dip/">TrendForce News，2026-08-18，二手转述</a> · <a href="https://www.aicipc.com/resources-detail/184/">AIC 原始配置披露，2026-01-06</a></p>
+  </section>
+
+  <section id="review">
+    <h2>核验记录与剩余缺口</h2>
+    <p>2026-11-30。✅ 对照 8 月旧模型、NVIDIA DGX GB200 同代参考、HPE GB200、联想 GB300 和 Rubin，核对传统缓存与启动用途，复算四组数据盘差额。⚠️ 样机过去的盘数、数据来源、量产的兼容盘位与柜外采购变化尚未披露，不能把配置差额记作订单。年度情景仍由选装率、单柜增配与柜外替代共同决定。</p>
+    <p>2026-11-28。✅ 核对现有企业盘的整柜和 GNN 验证、512 字节 GP2 对照、原型介质延迟和密度、送样阶段与产能归属。复算客户成本和卖方毛利算例，确认原有盘数和 EB 的适用边界。⚠️ 缺同一工作负载和服务标准的 GP／TLC 端到端结果、实际用量、采购价格与制造成本，无法验证真实溢价与毛利率。</p>
+    <p>2026-11-27。✅ 检查了 SSD 向量检索、GPU 建索引和 GPU 发起小块读取的历史与生产披露，复算数据集容量及采用率、置换与增配三项输入对柜内容量的影响。浏览器校验了手机、桌面布局、表格数据与目录跳转，并生成了打印页。⚠️ 各客户的实际 SCADA 采用率、同等召回率下的查询性能与净新购容量未披露。场景表给条件量级，柜量与旧本地盘模型继续按原口径列示。</p>
+    <p>2026-11-27。✅ 以铠侠公告核对 GB200 SCADA 样机、盘数、容量、512 字节访问与向量规模表述，复算每节点和整柜容量、向量载荷与 HBM 容量比，以 NVIDIA 技术说明核对 GPU 发起访问，以铠侠产品公告核对 GP2 的单盘指标和样品计划。⚠️ 2 万亿条向量的端到端实测、量产配置、装机率及增量盘数尚待披露，现有数据可用于单柜情景，年度增量无法核定。</p>
+    <p>2026-11-27。✅ 核对了 DGX 和联想计算托盘盘数、联想容量与料号、GB300 对照配置，并复算了整柜、每 GW 和年度情景。⚠️ 跨 OEM 实际装机加权容量、2027 实际物理柜出货、Rubin Ultra 的可比本地盘配置，以及 CMX 实际部署密度仍缺。可用上述配置进行情景测算，行业总量仍待核。</p>
+    <p>下一轮可以按负载和运营商找已上线的 CMX 项目，核对每个 POD 对应的 GPU 数、CMX 存储节点数、数据盘数量和可用容量。找到实际部署后，才有依据把 CMX 需求和计算柜需求合并。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualys｜营收与盈利质量</title><style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin: 10pt 0 6pt; padding-bottom: 4pt; }
+  p { margin: 6pt 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+@media(max-width: 790px) {
+  .table-wrap { max-width: 100%; }
+  .table-wrap table { min-width: 540px; }
+  .table-wrap th,.table-wrap td { min-width: 0; }
+}
+@media print {
+  .table-wrap table { min-width: 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+}
+.metric-bars { list-style: none; padding: 0; }
+.metric-bars li { margin-bottom: .6em; }
+.metric-bars span { display: block; }
+.metric-bars meter { width: 100%; height: 14px; }
+
+.cash-waterfall { list-style: none; padding: 0; margin: 8px 0; }
+.cash-waterfall li { margin: 5px 0; }
+.cash-waterfall b { font-variant-numeric: tabular-nums; }
+.flow-track { position:relative; height:11px; background:#eaf0f3; border-left:1px solid #8095a0; }
+.flow-track i { position:absolute; height:100%; inset-inline-start:var(--from); width:var(--width); background:#286f93; border:1px solid transparent; }
+.flow-track .inflow { background:#33866e; }
+.flow-track .outflow { background:#a85d34; }
+@media print { .cash-waterfall li { break-inside:avoid; } .flow-track { print-color-adjust:exact; } .chart { break-inside:auto; } }
+</style></head>
+<body><main><header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Qualys｜营收与盈利质量</h1><div class="tags"><span>整理 2026-12-07</span><span>财报截至 2026-09-30</span></div></header>
+<p class="answer">2026Q3 营收 188.049 百万美元，同比增长 10.7%。渠道贡献了全部净增营收。毛利率略降，GAAP 营业利润率维持在约 35%。</p>
+
+<section id="revenue"><h2>实绩与指引</h2>
+<p>截至 2026-09-30 的滚动十二个月，营收 721.144、营业利润 247.912、归属普通股股东的净利润 213.372 百万美元。TTM＝FY2025＋2026 年前九个月－2025 年前九个月，亦等于最近四个单季之和。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026Q3 10-Q</a></p>
+<p>管理层 2026-11-09 指引为 2026Q4 营收 191.0–193.0 百万美元，同比约 9%–10%（基期 175.282 百万），全财年 736.9–738.9 百万（基期 669.125 百万），全年 GAAP 稀释 EPS 6.08–6.15 美元（35.5 百万加权稀释股，22% 预计税率），非 GAAP 稀释 EPS 8.07–8.14 美元。该指引为合并口径，未给分产品区间，非 GAAP EPS 排除股份薪酬等项目。前三季实绩加四季指引为 736.862–738.862 百万，与全年披露区间按舍入勾稽。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000043/qlys-20261109xex991.htm">2026-11-09 业绩及指引</a></p>
+<h2>年度营收</h2><div class="table-wrap" role="region" aria-label="年度合并营收 · 百万美元" tabindex="0"><table id="annual-revenue"><caption>年度合并营收 · 百万美元</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>554.458<br>同比 +13.2%<br>占比 100.0%</td><td>607.571<br>同比 +9.6%<br>占比 100.0%</td><td>669.125<br>同比 +10.1%<br>占比 100.0%</td></tr>
+<tr><th scope="row">美国</th><td>332.315<br>同比 +13.7%<br>占比 59.9%</td><td>354.584<br>同比 +6.7%<br>占比 58.4%</td><td>377.470<br>同比 +6.5%<br>占比 56.4%</td></tr>
+<tr><th scope="row">美国以外</th><td>222.143<br>同比 +12.5%<br>占比 40.1%</td><td>252.987<br>同比 +13.9%<br>占比 41.6%</td><td>291.655<br>同比 +15.3%<br>占比 43.6%</td></tr>
+<tr><th scope="row">直营</th><td>314.988<br>同比 +10.4%<br>占比 56.8%</td><td>325.428<br>同比 +3.3%<br>占比 53.6%</td><td>337.998<br>同比 +3.9%<br>占比 50.5%</td></tr>
+<tr><th scope="row">渠道</th><td>239.470<br>同比 +17.2%<br>占比 43.2%</td><td>282.143<br>同比 +17.8%<br>占比 46.4%</td><td>331.127<br>同比 +17.4%<br>占比 49.5%</td></tr></tbody></table></div>
+<h2>季度营收</h2><div class="table-wrap" role="region" aria-label="近期单季合并营收 · 百万美元" tabindex="0"><table id="quarter-revenue"><caption>近期单季合并营收 · 百万美元</caption><thead><tr><th scope="col">指标</th><th scope="col">2025 Q4</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>175.282<br>同比 +10.1%<br>占比 100.0%</td><td>175.638<br>同比 +9.8%<br>占比 100.0%</td><td>182.175<br>同比 +11.0%<br>占比 100.0%</td><td>188.049<br>同比 +10.7%<br>占比 100.0%</td></tr>
+<tr><th scope="row">美国</th><td>97.821<br>同比 +6.4%<br>占比 55.8%</td><td>96.760<br>同比 +6.1%<br>占比 55.1%</td><td>100.273<br>同比 +8.1%<br>占比 55.0%</td><td>102.483<br>同比 +7.2%<br>占比 54.5%</td></tr>
+<tr><th scope="row">美国以外</th><td>77.461<br>同比 +15.2%<br>占比 44.2%</td><td>78.878<br>同比 +14.9%<br>占比 44.9%</td><td>81.902<br>同比 +14.9%<br>占比 45.0%</td><td>85.566<br>同比 +15.2%<br>占比 45.5%</td></tr>
+<tr><th scope="row">直营</th><td>86.694<br>同比 +4.0%<br>占比 49.5%</td><td>83.898<br>同比 +2.7%<br>占比 47.8%</td><td>84.199<br>同比 +0.4%<br>占比 46.2%</td><td>84.004<br>同比 -2.0%<br>占比 44.7%</td></tr>
+<tr><th scope="row">渠道</th><td>88.588<br>同比 +16.8%<br>占比 50.5%</td><td>91.740<br>同比 +17.4%<br>占比 52.2%</td><td>97.976<br>同比 +22.2%<br>占比 53.8%</td><td>104.045<br>同比 +23.6%<br>占比 55.3%</td></tr></tbody></table></div>
+<p>收入按客户账单地址分地区；直营和渠道为独立的第二种分法，两组各自加总到集团。2025Q4 金额＝全年减前三季，2024Q4 集团同比基数为 159.191 百万美元。2022 年和 2024Q4 的地区与渠道基数来自 FY2024 10-K 及 2024Q3 10-Q。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784325000009/qlys-20241231.htm">FY2024 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784324000038/qlys-20240930.htm">2024Q3 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000015/qlys-20260331.htm">2026Q1 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000035/qlys-20260630.htm">2026Q2 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026Q3 10-Q</a></p>
+</section>
+<section id="drivers"><h2>增长从哪里来</h2>
+<p>2026Q3 合并营收同比增加 18.167 百万美元。渠道增加 19.885，直营减少 1.718，两者勾稽净增。按地区重看同一增量，美国增加 6.854、美国以外增加 11.313 百万。公司称本季净增约 96% 来自既有客户。公司称 2026 前九个月净增营收 52.019 百万中约 86% 来自原有客户，按比例约 44.7 百万；2025 年净增的 76% 来自原有客户。管理层披露支持扩容和增购，价格、设备量和各模块的独立同比贡献仍无法拆分。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Q3 10-Q，附注 5、11 与 MD&A</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K，MD&A</a></p>
+<figure class="chart"><figcaption>2026Q3 营收同比变化 · 百万美元 · 各条按绝对金额，方向见标签</figcaption><ul class="metric-bars">
+<li><span>渠道 +19.885</span><meter value="19.885" max="20">19.885</meter></li>
+<li><span>直营 −1.718</span><meter value="1.718" max="20">1.718</meter></li>
+<li><span>合并净增 +18.167</span><meter value="18.167" max="20">18.167</meter></li></ul></figure>
+<figure class="chart" id="revenue-to-profit"><figcaption>Qualys 2026Q3 · 营收来源与 GAAP 营业利润 · 百万美元</figcaption><p class="note">金额轴从 0 到 188.049。整条蓝色为小计，绿色为增加，橙色为扣减。金额及方向见每行标记。</p><ul class="cash-waterfall"><li><span>美国收入 <b>+102.483</b></span><div aria-hidden="true" class="flow-track"><i class="inflow" style="--from:0.000%;--width:54.498%"></i></div></li>
+<li><span>美国以外收入 <b>+85.566</b></span><div aria-hidden="true" class="flow-track"><i class="inflow" style="--from:54.498%;--width:45.502%"></i></div></li>
+<li><span>集团营收 <b>188.049</b></span><div aria-hidden="true" class="flow-track"><i class="total" style="--from:0.000%;--width:100.000%"></i></div></li>
+<li><span>营收成本 <b>−31.362</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:83.322%;--width:16.678%"></i></div></li>
+<li><span>毛利 <b>156.687</b></span><div aria-hidden="true" class="flow-track"><i class="total" style="--from:0.000%;--width:83.322%"></i></div></li>
+<li><span>研发 <b>−30.222</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:67.251%;--width:16.071%"></i></div></li>
+<li><span>销售与营销 <b>−40.948</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:45.476%;--width:21.775%"></i></div></li>
+<li><span>管理费用 <b>−19.227</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:35.251%;--width:10.224%"></i></div></li>
+<li><span>营业利润 <b>66.290</b></span><div aria-hidden="true" class="flow-track"><i class="total" style="--from:0.000%;--width:35.251%"></i></div></li></ul></figure>
+<p>收入从地域汇总到集团后再列费用。10-Q 提供合并费用，无法将每项费用分配给美国与海外，改用保留正负方向的瀑布，避免暗示各地区盈利。公司将折旧等计入相关成本及费用，股权薪酬包含在 GAAP 科目内。</p>
+<p>同季现金接续：经营现金流 101.776 − 现金 CapEx 1.815 = FCF 99.961；再减回购现金 54.240，余 45.721 百万美元。差额未含证券投资净流量、员工股权收款与代扣等项目。<a href="cash-capital.html#cash-uses">现金用途对比</a> · <a href="cash-capital.html#bridge">截至 Q3 的完整累计现金桥</a></p>
+<p>公司只报告一个分部。产品组合用订单占比观察，漏洞管理 48%、ETM／CSAM 12%、补丁 9%，各项确认营收和利润未披露。<a href="https://investor.qualys.com/static-files/2a13f2ea-8eb8-4e77-b87d-9e50ef1de22b#page=19">Q3 投资者材料</a> · <a href="business-model.html#moat">模块、客户和产品口径</a></p>
+</section>
+<section id="profit"><h2>利润率和费用</h2><div class="table-wrap" role="region" aria-label="年度利润 · 百万美元" tabindex="0"><table id="annual-profit"><caption>年度利润 · 百万美元</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th></tr></thead><tbody><tr><th scope="row">毛利</th><td>446.973</td><td>496.089</td><td>554.357</td></tr>
+<tr><th scope="row">研发</th><td>110.472</td><td>111.852</td><td>117.284</td></tr>
+<tr><th scope="row">销售与营销</th><td>111.691</td><td>128.303</td><td>143.505</td></tr>
+<tr><th scope="row">管理费用</th><td>61.741</td><td>68.738</td><td>71.616</td></tr>
+<tr><th scope="row">营业利润</th><td>163.069</td><td>187.196</td><td>221.952</td></tr>
+<tr><th scope="row">净利润</th><td>151.595</td><td>173.680</td><td>198.320</td></tr>
+<tr><th scope="row">营业利润同比</th><td>+24.9%</td><td>+14.8%</td><td>+18.6%</td></tr>
+<tr><th scope="row">净利润同比</th><td>+40.4%</td><td>+14.6%</td><td>+14.2%</td></tr>
+<tr><th scope="row">毛利率</th><td>80.6%</td><td>81.7%</td><td>82.8%</td></tr>
+<tr><th scope="row">GAAP 营业利润率</th><td>29.4%</td><td>30.8%</td><td>33.2%</td></tr>
+<tr><th scope="row">GAAP 净利率</th><td>27.3%</td><td>28.6%</td><td>29.6%</td></tr>
+<tr><th scope="row">股权薪酬／营收</th><td>12.5%</td><td>12.7%</td><td>11.5%</td></tr></tbody></table></div><div class="table-wrap" role="region" aria-label="近期单季利润 · 百万美元" tabindex="0"><table id="quarter-profit"><caption>近期单季利润 · 百万美元</caption><thead><tr><th scope="col">指标</th><th scope="col">2025 Q4</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">毛利</th><td>146.115</td><td>145.648</td><td>151.931</td><td>156.687</td></tr>
+<tr><th scope="row">研发</th><td>28.954</td><td>29.020</td><td>30.685</td><td>30.222</td></tr>
+<tr><th scope="row">销售与营销</th><td>39.755</td><td>38.760</td><td>41.024</td><td>40.948</td></tr>
+<tr><th scope="row">管理费用</th><td>18.571</td><td>16.983</td><td>18.320</td><td>19.227</td></tr>
+<tr><th scope="row">营业利润</th><td>58.835</td><td>60.885</td><td>61.902</td><td>66.290</td></tr>
+<tr><th scope="row">净利润</th><td>53.150</td><td>50.643</td><td>52.405</td><td>57.174</td></tr>
+<tr><th scope="row">营业利润同比</th><td>+19.1%</td><td>+17.6%</td><td>+20.4%</td><td>+10.6%</td></tr>
+<tr><th scope="row">净利润同比</th><td>+20.9%</td><td>+6.5%</td><td>+10.8%</td><td>+13.6%</td></tr>
+<tr><th scope="row">毛利率</th><td>83.4%</td><td>82.9%</td><td>83.4%</td><td>83.3%</td></tr>
+<tr><th scope="row">GAAP 营业利润率</th><td>33.6%</td><td>34.7%</td><td>34.0%</td><td>35.3%</td></tr>
+<tr><th scope="row">GAAP 净利率</th><td>30.3%</td><td>28.8%</td><td>28.8%</td><td>30.4%</td></tr>
+<tr><th scope="row">股权薪酬／营收</th><td>11.8%</td><td>11.0%</td><td>10.3%</td><td>10.8%</td></tr></tbody></table></div><div class="table-wrap" role="region" aria-label="近期经营环比 · 含季节性" tabindex="0"><table id="sequential"><caption>近期经营环比 · 含季节性</caption><thead><tr><th scope="col">指标</th><th scope="col">2025 Q4</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">营收</th><td>+3.2%</td><td>+0.2%</td><td>+3.7%</td><td>+3.2%</td></tr>
+<tr><th scope="row">营业利润</th><td>-1.9%</td><td>+3.5%</td><td>+1.7%</td><td>+7.1%</td></tr></tbody></table></div>
+<p>2026Q3 同比毛利增 14.603 百万美元。研发、销售、管理费用分别增加 1.295、5.668、1.305 百万，营业利润增加 6.335 百万。营收成本同比多 3.564 百万，销售费用的招聘、激励和活动投入抵消部分毛利扩张。净利润同比增加 6.828 百万，其中营业利润贡献 6.335 百万，其他净收入增 1.033 百万，所得税多 0.540 百万。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">10-Q，损益表与费用归因</a></p>
+<p>年报平均股东权益 ROE（FY2023–FY2025）依次为 46.1%, 41.1%, 38.2%。股份回购缩小权益基数，净利同时含现金证券利息，ROE 用于看股东账面回报。若把净现金从投入资本中全扣，会得到偏低甚至非正的企业经营资本，传统 ROIC 在该口径下不作比较。股权薪酬 FY2025 为 76.966 百万，影响 GAAP 利润和股数，估值以 GAAP 利润为基准。<a href="cash-capital.html#buybacks">股权薪酬与回购</a></p></section>
+<section class="review" id="module-review"><h2>覆盖与核验</h2><p>单一并表范围。覆盖 FY2023–FY2025 和 2025Q4–2026Q3 四个连续单季度，向前年份与季度用于可得同比基数。已核对渠道、地区、费用、单季拆分和滚动加总。产品收入、成交价与分模块毛利仍无法据公开披露复算。<a href="../factcheck/revenue-coverage.json">营收覆盖检查及正文哈希（本地）</a></p></section>
+
+</main></body></html>

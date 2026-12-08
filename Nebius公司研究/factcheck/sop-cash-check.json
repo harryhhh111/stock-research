@@ -1,0 +1,35 @@
+{
+  "expected_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "verified_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "period_exceptions": {},
+  "bridge_period": "2026Q3",
+  "bridge_totals": {
+    "opening": "9098.1",
+    "cfo": "-273.0",
+    "investing": "-7635.2",
+    "financing": "7457.6",
+    "fx": "-6.4",
+    "closing": "8641.1"
+  },
+  "errors": [],
+  "entity": "Nebius",
+  "unit": "M美元",
+  "report_sha256": "c22074a6f8d1393f995db525a82196cf0366f41d1941ce0197938f0fa70c083f",
+  "input_sha256": "bdbaf71b74c72af416d2cfb8d6a589a80834cac872a0d69ff33d30e78010c2f9"
+}

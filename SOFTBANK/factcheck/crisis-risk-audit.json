@@ -1,0 +1,37 @@
+{
+  "scope": "抵押融资敏感性，非违约预测",
+  "scenarios": [
+    {
+      "price_USD": 176.67,
+      "further_change_pct": 0,
+      "collateral_value_B_USD": 135.86435343,
+      "facility_fully_drawn_LTV_pct": 18.400705828170373
+    },
+    {
+      "price_USD": 88.335,
+      "further_change_pct": -50.0,
+      "collateral_value_B_USD": 67.932176715,
+      "facility_fully_drawn_LTV_pct": 36.80141165634075
+    }
+  ],
+  "september_baseline": {
+    "as_of": "2026-09-30",
+    "price_USD": 289.66,
+    "collateral_B_USD": 222.75694014000004,
+    "loan_book_USD_B": 24.76606291706387,
+    "book_loan_to_collateral_pct": 11.1179758985281,
+    "full_facility_to_collateral_pct": 11.222994885945104,
+    "book_balance_div_facility_pct": 99.06425166825548,
+    "after_50pct_fall_book_LTV_pct": 22.2359517970562
+  },
+  "single_loan_half_price": {
+    "reference_as_of": "2026-11-23",
+    "price_USD": 88.335,
+    "collateral_B_USD": 67.932176715,
+    "fully_drawn_loan_B_USD": 25,
+    "market_value_less_loan_B_USD": 42.932176715,
+    "shares_to_repay_full_facility_at_screen_price": 283013528.04664063,
+    "limitations": "仅按屏幕价格、不计税费与冲击成本；不证明可以按期成交或不会追保。"
+  },
+  "result": "复算通过；未取得精确追保门槛，不据此判断已追保或触发价"
+}

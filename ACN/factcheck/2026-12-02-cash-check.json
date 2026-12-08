@@ -1,0 +1,35 @@
+{
+  "expected_periods": [
+    "2024",
+    "2025",
+    "2026",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3",
+    "2026Q4"
+  ],
+  "verified_periods": [
+    "2024",
+    "2025",
+    "2026",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3",
+    "2026Q4"
+  ],
+  "period_exceptions": {},
+  "bridge_period": "2026Q4",
+  "bridge_totals": {
+    "opening": "10165.245",
+    "cfo": "3095.399",
+    "investing": "-2184.383",
+    "financing": "1776.064",
+    "fx": "-20.854",
+    "closing": "12831.471"
+  },
+  "errors": [],
+  "entity": "Accenture plc 合并",
+  "unit": "M 美元",
+  "report_sha256": "258a1484c0f2b6580bfa1e65f5afbc4ae5019d78a8099b981e2ee1b8ebbd83d5",
+  "input_sha256": "ff30b9bd5823b06d5c743765f0ca79f703ebafe4bea0a30dcff8ee7789ff5c48"
+}

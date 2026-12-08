@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accenture｜营收与盈利质量</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回 ACN 研究首页</a></p>
+    <h1>Accenture｜营收与盈利质量</h1>
+    <p class="dek">增长从哪来，利润质量如何？</p>
+    <div class="tags"><span>NYSE · ACN · USD</span><span>文档更新 2026-12-04</span><span>财报期末 2026-08-31</span></div>
+  </header>
+  <p class="answer">FY2026 营收 741.83 亿美元，美元同比 +6.47%，GAAP 营业利润率 15.38%。管理服务贡献 60.61% 的美元营收增量。调整后营业利润率约 15.8%，同比仅增约 0.2 个百分点。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<h2 id="guidance">最新单季实绩与管理层指引</h2>
+<p>FY2026 Q4 营收 186.79 亿美元，本币 +7%，高于上一轮本币 +1% 至 +5% 的指引。管理层称小单、动员速度、部分联邦收购表现与假期结转均有贡献，未量化单项。2026-10-01 指引为 FY2027 Q1 189.5–196.0 亿美元（FY2026 Q1 基数 187.42 亿，本币 +2% 至 +6%，汇率约 −1 个百分点）；FY2027 全年本币 +3% 至 +6%（基数 741.83 亿美元，汇率约持平，并购约 +2 至 +2.5 个百分点），营业利润率 15.9%–16.1%，GAAP 稀释 EPS 14.39–14.81 美元。两种工作类型无独立数值指引。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a></p>
+<section id="revenue"><h2>营收结构与增长</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="annual-revenue"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>64,896.464<br>同比 +1.22%<br>占比 100.00%</td><td>69,672.977<br>同比 +7.36%<br>占比 100.00%</td><td>74,183.445<br>同比 +6.47%<br>占比 100.00%</td></tr><tr><th scope="row">集团营收上年基数</th><td>64,111.745</td><td>64,896.464</td><td>69,672.977</td></tr><tr><th scope="row">咨询</th><td>33,195.104<br>同比 -1.24%<br>占比 51.15%</td><td>35,106.786<br>同比 +5.76%<br>占比 50.39%</td><td>36,883.316<br>同比 +5.06%<br>占比 49.72%</td></tr><tr><th scope="row">咨询上年基数</th><td>33,613.008</td><td>33,195.104</td><td>35,106.786</td></tr><tr><th scope="row">管理服务</th><td>31,701.360<br>同比 +3.94%<br>占比 48.85%</td><td>34,566.191<br>同比 +9.04%<br>占比 49.61%</td><td>37,300.129<br>同比 +7.91%<br>占比 50.28%</td></tr><tr><th scope="row">管理服务上年基数</th><td>30,498.737</td><td>31,701.360</td><td>34,566.191</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="quarter-revenue"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">2026 Q4</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>18,742.125<br>同比 +5.95%<br>占比 100.00%</td><td>18,044.066<br>同比 +8.31%<br>占比 100.00%</td><td>18,718.144<br>同比 +5.59%<br>占比 100.00%</td><td>18,679.110<br>同比 +6.15%<br>占比 100.00%</td></tr><tr><th scope="row">集团营收上年基数</th><td>17,689.545</td><td>16,659.301</td><td>17,727.871</td><td>17,596.260</td></tr><tr><th scope="row">咨询</th><td>9,414.567<br>同比 +4.08%<br>占比 50.23%</td><td>8,859.641<br>同比 +6.97%<br>占比 49.10%</td><td>9,328.494<br>同比 +3.57%<br>占比 49.84%</td><td>9,280.614<br>同比 +5.79%<br>占比 49.68%</td></tr><tr><th scope="row">咨询上年基数</th><td>9,045.228</td><td>8,282.260</td><td>9,007.033</td><td>8,772.265</td></tr><tr><th scope="row">管理服务</th><td>9,327.558<br>同比 +7.90%<br>占比 49.77%</td><td>9,184.425<br>同比 +9.64%<br>占比 50.90%</td><td>9,389.650<br>同比 +7.67%<br>占比 50.16%</td><td>9,398.496<br>同比 +6.51%<br>占比 50.32%</td></tr><tr><th scope="row">管理服务上年基数</th><td>8,644.317</td><td>8,377.041</td><td>8,720.838</td><td>8,823.995</td></tr></tbody></table></div>
+<p>工作类型互斥且逐期加总勾稽。单季实际期末为 2025-11-30、2026-02-28、05-31、08-31。TTM 截至 2026-08-31，四个单季求和恰等于 FY2026。年度 FY2024 基数来自 2024 年报附注 16（其余年度和季度来源如下）。美元同比包括汇率和并购。FY2026 咨询净增 17.77 亿美元，管理服务净增 27.34 亿美元。美洲、EMEA、亚太分别净增 14.90、23.15、7.06 亿美元，对净增贡献约 33.0%、51.3%、15.6%；EMEA 美元 +9% 而本币 +4%。管理层口径估计集团并购贡献约 1.5 个百分点，集团本币 +5% 粗扣得约 3.5% 内生增长。常量工作量、费率与客户组合未单独量化。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737324000278/acn-20240831.htm">FY2024 10-K</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737325000222/acn-20251130.htm">FY2026 Q1 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000014/acn-20260228.htm">FY2026 Q2 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000032/acn-20260531.htm">FY2026 Q3 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a></p>
+</section><h2 id="income-flow">收入与经营利润的形成</h2>
+<figure style="margin:1em 0;break-inside:avoid"><figcaption><strong>FY2026 收入如何成为营业利润</strong> · 单位 M 美元（1 M＝100 万美元），股数及每股数据另标</figcaption><svg viewBox="0 0 725 375" width="100%" aria-label="FY2026 收入如何成为营业利润" role="img"><text x="363" y="25" text-anchor="middle">集团营收</text><rect x="355" y="50" height="230" width="16" fill="#355969"/><path d="M145,102.18 C240,102.18 270,107.18 355,107.18" stroke="#38828b" stroke-opacity=".60" stroke-width="114.354" fill="none"/><text x="126" y="107.18" text-anchor="end">1</text><path d="M145,235.18 C240,235.18 270,222.18 355,222.18" stroke="#557eae" stroke-opacity=".60" stroke-width="115.646" fill="none"/><text x="126" y="240.18" text-anchor="end">2</text><path d="M371,128.14 C455,128.14 500,123.14 580,123.14" stroke="#38828b" stroke-opacity=".60" stroke-width="156.286" fill="none"/><text x="600" y="128.14" text-anchor="start">1</text><path d="M371,217.51 C455,217.51 500,230.51 580,230.51" stroke="#557eae" stroke-opacity=".60" stroke-width="22.458" fill="none"/><text x="600" y="235.51" text-anchor="start">2</text><path d="M371,236.21 C455,236.21 500,267.21 580,267.21" stroke="#a5754e" stroke-opacity=".60" stroke-width="14.940" fill="none"/><text x="600" y="272.21" text-anchor="start">3</text><path d="M371,244.16 C455,244.16 500,293.16 580,293.16" stroke="#607c53" stroke-opacity=".60" stroke-width="0.954" fill="none"/><text x="600" y="298.16" text-anchor="start">4</text><path d="M371,262.32 C455,262.32 500,329.32 580,329.32" stroke="#8a639a" stroke-opacity=".60" stroke-width="35.363" fill="none"/><text x="600" y="334.32" text-anchor="start">5</text></svg><ul style="columns:2;margin-top:0"><li>来源 1 咨询 36,883.316</li><li>来源 2 管理服务 37,300.129</li><li>去向 1 服务成本 50,407.847</li><li>去向 2 销售营销 7,243.476</li><li>去向 3 管理费用 4,818.621</li><li>去向 4 业务优化 307.541</li><li>去向 5 营业利润 11,405.960</li></ul></figure>
+<p>集团成本共用节点只表达合并关系。咨询与管理服务的成本和利润未单列，无法把集团利润边分配给两类业务。毛利为营收减服务成本。薪酬含股权激励，内部投入会在当期费用或资产与摊销中体现，具体合同成本按附注 1。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a></p>
+<p><strong>现金用途。</strong> FY2026 CFO 123.63 亿美元，减现金资本开支 7.43 亿得到 FCF 116.21 亿，再扣分红和回购 115.08 亿仍余 1.13 亿美元，尚未扣除并购与投资。<a href="cash-capital.html#cash-uses">现金用途图</a> · <a href="cash-capital.html#cash-bridge">完整现金桥</a>。</p>
+<h2 id="profit">盈利底表</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="annual-profit"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">毛利</th><td>21,162.317</td><td>22,235.401</td><td>23,775.598</td></tr><tr><th scope="row">毛利率</th><td>32.61%</td><td>31.91%</td><td>32.05%</td></tr><tr><th scope="row">营业利润</th><td>9,595.847</td><td>10,225.664</td><td>11,405.960</td></tr><tr><th scope="row">营业利润率</th><td>14.79%</td><td>14.68%</td><td>15.38%</td></tr><tr><th scope="row">归母净利润</th><td>7,264.787</td><td>7,678.433</td><td>8,367.056</td></tr><tr><th scope="row">归母净利润率</th><td>11.19%</td><td>11.02%</td><td>11.28%</td></tr><tr><th scope="row">GAAP 稀释 EPS（美元）</th><td>11.44</td><td>12.15</td><td>13.56</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="quarter-profit"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">2026 Q4</th></tr></thead><tbody><tr><th scope="row">毛利</th><td>6,197.118</td><td>5,459.361</td><td>6,134.335</td><td>5,984.784</td></tr><tr><th scope="row">毛利率</th><td>33.07%</td><td>30.26%</td><td>32.77%</td><td>32.04%</td></tr><tr><th scope="row">毛利同比</th><td>+6.43%</td><td>+9.74%</td><td>+5.28%</td><td>+6.66%</td></tr><tr><th scope="row">毛利环比</th><td>+10.45%</td><td>-11.90%</td><td>+12.36%</td><td>-2.44%</td></tr><tr><th scope="row">营业利润</th><td>2,873.698</td><td>2,493.547</td><td>3,175.298</td><td>2,863.417</td></tr><tr><th scope="row">营业利润率</th><td>15.33%</td><td>13.82%</td><td>16.96%</td><td>15.33%</td></tr><tr><th scope="row">营业利润同比</th><td>-2.54%</td><td>+11.09%</td><td>+6.45%</td><td>+39.70%</td></tr><tr><th scope="row">营业利润环比</th><td>+40.20%</td><td>-13.23%</td><td>+27.34%</td><td>-9.82%</td></tr><tr><th scope="row">归母净利润</th><td>2,211.561</td><td>1,825.239</td><td>2,338.989</td><td>1,991.267</td></tr><tr><th scope="row">归母净利润率</th><td>11.80%</td><td>10.12%</td><td>12.50%</td><td>10.66%</td></tr><tr><th scope="row">归母净利润同比</th><td>-2.95%</td><td>+2.08%</td><td>+6.44%</td><td>+40.83%</td></tr><tr><th scope="row">归母净利润环比</th><td>+56.41%</td><td>-17.47%</td><td>+28.15%</td><td>-14.87%</td></tr><tr><th scope="row">GAAP 稀释 EPS（美元）</th><td>3.54</td><td>2.93</td><td>3.80</td><td>3.29</td></tr><tr><th scope="row">GAAP 稀释 EPS（美元）同比</th><td>-1.39%</td><td>+3.90%</td><td>+8.88%</td><td>+46.22%</td></tr><tr><th scope="row">GAAP 稀释 EPS（美元）环比</th><td>+57.33%</td><td>-17.23%</td><td>+29.69%</td><td>-13.42%</td></tr></tbody></table></div>
+<p>FY2026 营业利润增加 11.80 亿美元。毛利增加 15.40 亿美元，营销增加 2.00 亿、管理费用增加 4.68 亿，业务优化支出减少 3.08 亿。Q4 营业利润同比增 8.14 亿，约 6.15 亿来自上年 Q4 的优化费基数；扣掉该影响后经营利润同比约 +7.4%。FY2026 Q1 营收增、营业利润跌约 0.75 亿，原因为当季确认 3.075 亿优化费且上年同期无此费用。公司在该季度结束该轮方案，费用以遣散为主，FY2025 的部分为资产减值。期间 GAAP 税率从 FY2025 23.74% 上升至 FY2026 25.06%，税费增加 4.11 亿美元，部分抵消营业利润增长。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737325000222/acn-20251130.htm">FY2026 Q1 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+
+<h2 id="geography">正式报告分部</h2>
+<p>FY2025 起拉美转入美洲并重列 FY2024；FY2024 对 FY2023 的分部同比缺少本报告已核的重列基数。集团与工作类型同比可比。区内利润率按区内营收计算。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="annual-region"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">美洲营收</th><td>32,552.489<br>口径调整<br>占比 50.16%</td><td>35,056.715<br>+7.69%<br>占比 50.32%</td><td>36,546.614<br>+4.25%<br>占比 49.27%</td></tr><tr><th scope="row">美洲营业利润</th><td>5,079.651<br>利润率 15.60%</td><td>5,324.339<br>利润率 15.19%</td><td>6,244.303<br>利润率 17.09%</td></tr><tr><th scope="row">EMEA营收</th><td>22,817.879<br>口径调整<br>占比 35.16%</td><td>24,643.957<br>+8.00%<br>占比 35.37%</td><td>26,958.994<br>+9.39%<br>占比 36.34%</td></tr><tr><th scope="row">EMEA营业利润</th><td>2,803.610<br>利润率 12.29%</td><td>3,090.993<br>利润率 12.54%</td><td>3,436.425<br>利润率 12.75%</td></tr><tr><th scope="row">亚太营收</th><td>9,526.096<br>口径调整<br>占比 14.68%</td><td>9,972.305<br>+4.68%<br>占比 14.31%</td><td>10,677.837<br>+7.07%<br>占比 14.39%</td></tr><tr><th scope="row">亚太营业利润</th><td>1,712.586<br>利润率 17.98%</td><td>1,810.332<br>利润率 18.15%</td><td>1,725.232<br>利润率 16.16%</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="quarter-region"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">2026 Q4</th></tr></thead><tbody><tr><th scope="row">美洲营收</th><td>9,080.059<br>+3.97%<br>占比 48.45%</td><td>8,896.402<br>+4.01%<br>占比 49.30%</td><td>9,137.772<br>+1.91%<br>占比 48.82%</td><td>9,432.381<br>+7.13%<br>占比 50.50%</td></tr><tr><th scope="row">美洲营业利润</th><td>1,527.335<br>利润率 16.82%</td><td>1,393.059<br>利润率 15.66%</td><td>1,708.098<br>利润率 18.69%</td><td>1,615.811<br>利润率 17.13%</td></tr><tr><th scope="row">EMEA营收</th><td>6,935.233<br>+8.16%<br>占比 37.00%</td><td>6,569.391<br>+13.19%<br>占比 36.41%</td><td>6,873.448<br>+10.30%<br>占比 36.72%</td><td>6,580.922<br>+6.21%<br>占比 35.23%</td></tr><tr><th scope="row">EMEA营业利润</th><td>900.491<br>利润率 12.98%</td><td>676.747<br>利润率 10.30%</td><td>994.006<br>利润率 14.46%</td><td>865.181<br>利润率 13.15%</td></tr><tr><th scope="row">亚太营收</th><td>2,726.833<br>+7.17%<br>占比 14.55%</td><td>2,578.273<br>+11.99%<br>占比 14.29%</td><td>2,706.924<br>+7.00%<br>占比 14.46%</td><td>2,665.807<br>+2.71%<br>占比 14.27%</td></tr><tr><th scope="row">亚太营业利润</th><td>445.872<br>利润率 16.35%</td><td>423.741<br>利润率 16.44%</td><td>473.194<br>利润率 17.48%</td><td>382.425<br>利润率 14.35%</td></tr></tbody></table></div>
+<p>FY2026 美洲营业利润增加约 9.20 亿美元，部分反映上年优化费用，亚太下降约 0.85 亿；亚太的用工、非工资及折旧摊销成本分别较上年增加约 4.19、3.26、0.37 亿美元，合计超过营收增幅。工作类型与地区分部是交叉口径。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737325000222/acn-20251130.htm">FY2026 Q1 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000014/acn-20260228.htm">FY2026 Q2 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000032/acn-20260531.htm">FY2026 Q3 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<h2 id="capital-efficiency">资金效率</h2>
+<p>FY2024–26 ROE 分别为 26.92%、25.82%、26.66%。公式为归母净利润 ÷ 期初期末归母权益均值。FY2026 粗算 ROIC 30.29%，NOPAT 为营业利润乘以（1−合并有效税率），分母为 FY2025/26 平均（归母权益＋少数权益与可赎回少数权益＋计息债务−现金及等价物）。含商誉，排除经营租赁负债并保留租赁成本，相同定义用于两个期末；回购和超额现金假设推高读数，不能当作新并购的回报率。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737324000278/acn-20240831.htm">FY2024 10-K</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a></p>
+<p>核验定位：10-K 合并利润表及附注 16、17；季度 10-Q 附注分拆与 Q4 8-K。业务分项利润未披露；追踪重点是内生增长与续约价格。<a href="business-model.html#contracts">订单口径与转化</a>。</p>
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p>已核三年四季营收覆盖和工作类型、地区勾稽。工作类型各自利润未披露。 <a href="#revenue">核验位置</a>。接下来核对管理服务和集团内生增长。</p>
+  </section>
+
+</main>
+</body>
+</html>

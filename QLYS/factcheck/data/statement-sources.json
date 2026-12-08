@@ -1,0 +1,10 @@
+{
+  "unit": "USD thousands; share count in balance table is in thousands",
+  "FY2024_10K": "https://www.sec.gov/Archives/edgar/data/1107843/000110784325000009/qlys-20241231.htm",
+  "FY2025_10K": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm",
+  "2024Q3_10Q": "https://www.sec.gov/Archives/edgar/data/1107843/000110784324000038/qlys-20240930.htm",
+  "2026Q1_10Q": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000015/qlys-20260331.htm",
+  "2026Q2_10Q": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000035/qlys-20260630.htm",
+  "2026Q3_10Q": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm",
+  "cash_bridge_basis": "2026Q3 10-Q consolidated cash flow statement, nine months ended September 30, 2026"
+}

@@ -1,0 +1,35 @@
+{
+  "input": "data/arm-impact-2026-11-24.json",
+  "six_month_return_pct": -42.36077126358031,
+  "may_end_return_pct": -49.99292366044893,
+  "scenarios": [
+    {
+      "name": "九月末原始基准",
+      "arm_price_USD": 289.66,
+      "loss_T_JPY": 0.0,
+      "holdings_T_JPY": 71.14,
+      "nav_T_JPY": 59.84,
+      "nav_loss_pct": 0.0,
+      "ltv_pct": 15.884172055102615
+    },
+    {
+      "name": "只将Arm改用11月23日报价",
+      "arm_price_USD": 176.67,
+      "loss_T_JPY": 16.406681626734798,
+      "holdings_T_JPY": 54.733318373265206,
+      "nav_T_JPY": 43.43331837326521,
+      "nav_loss_pct": 27.41758293237767,
+      "ltv_pct": 20.64555984517019
+    },
+    {
+      "name": "自九月末下跌50%压力情景",
+      "arm_price_USD": 144.83,
+      "loss_T_JPY": 21.03,
+      "holdings_T_JPY": 50.11,
+      "nav_T_JPY": 38.81,
+      "nav_loss_pct": 35.143716577540104,
+      "ltv_pct": 22.55038914388346
+    }
+  ],
+  "result": "通过；时点、场景及非当前资产负债限制需与表格同时阅读"
+}

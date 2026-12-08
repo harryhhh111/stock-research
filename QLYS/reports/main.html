@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualys（QLYS）公司研究</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin: 10pt 0 6pt; padding-bottom: 4pt; }
+  p { margin: 6pt 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 6pt 0; }
+  .nav-grid .card { padding: 6pt; }
+  .nav-grid strong { font-size: 10pt; }
+  .nav-grid .card > :last-child { font-size: 8pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+<header class="hero">
+
+  <h1>Qualys（QLYS）公司研究</h1>
+  <p class="dek">客户合并采购漏洞管理与修复工具时，Qualys 能否拿到更多预算？</p>
+  <div class="tags"><span>整理 2026-12-08</span><span>纳斯达克 · 财报截至 2026-09-30</span><span>行情 2026-12-07 美股收盘</span></div>
+</header>
+
+<section id="judgment">
+  <p class="answer">【我的推演】Qualys 的核心价值在持续掌握企业设备暴露并推动整改。AI 的近期直接冲击集中在源码安全，核心扫描业务面临的是一体化套件和同行更快整合模型。2026Q3 营收增长 10.7%，GAAP 营业利润率 35.3%。现价约 38 倍滚动 GAAP 利润。在 10% 年化回报和 25 倍终值 PE 下，FY2029 需约 4.34 亿美元 GAAP 净利润，相当于 FY2025 的 2.19 倍。</p>
+</section>
+<nav class="nav-grid" id="contents" aria-label="已完成的研究模块">
+  <a class="card" href="industry-position.html"><strong>行业与竞争</strong><span class="question">Qualys 在漏洞与暴露管理处于什么位置？</span><span>历史份额排名第二，修复模块在新订单中的占比高于其在总订单中的占比。</span></a>
+<a class="card" href="business-model.html"><strong>业务模式与客户</strong><span class="question">企业为什么续费和购买更多模块？</span><span>Cintas 使用原有 VMDR 后加购补丁、资产管理与 TruRisk。</span></a>
+<a class="card" href="revenue-profit.html"><strong>营收与盈利质量</strong><span class="question">增长来自哪些地区、渠道和客户？</span><span>2026Q3 渠道贡献全部净增营收。</span></a>
+<a class="card" href="cash-capital.html"><strong>现金、融资与资本配置</strong><span class="question">现金流和回购如何影响每股回报？</span><span>滚动 FCF 324.437 百万美元，披露股数较年初下降。</span></a>
+<a class="card" href="governance.html"><strong>主体沿革与治理</strong><span class="question">谁控制公司，管理层凭什么获得激励？</span><span>董事长独立，季度奖励衡量订单、收入和非 GAAP EPS。</span></a>
+<a class="card" href="valuation.html"><strong>估值与反证</strong><span class="question">现价需要怎样的业绩，什么证据会改变判断？</span><span>现价约 38 倍滚动 GAAP 利润。</span></a>
+</nav>
+<p><strong>Anthropic 与 OpenAI 的冲击。</strong>Qualys 已参与两家的安全研究计划，ETM 也有 Claude Security 结果导入。竞争力仍取决于能否用生产资产清单推动整改，以及客户愿为这套流程付多少。<a href="industry-position.html#model-integrations">看合作、产品接入与竞争边界</a></p>
+<p>行业参照见<a href="../../行业研究/漏洞与暴露管理/reports/vulnerability-management.html">漏洞与暴露管理行业研究</a>。</p>
+<section class="lookup" id="next-question">
+  <h2>接下来最值得追问</h2>
+  <p>现在继续跟踪。12 月 7 日以 232.26 美元收盘。FY2031 平台增购情景每股现值约 209.87 美元，较该收盘价低 9.6%。重点比较 QFlex 和补丁附加销售能否提高合同净额，以及核心扫描覆盖或续约折扣是否恶化。<a href="valuation.html#investment-decision">查看投资决策和复评条件</a></p>
+</section>
+<section class="review" id="verification">
+  <h2>本轮核验</h2>
+  <p>2026-12-07 按 SOP 复核六个模块。行业核对 IDC 年份、同季同行及模型产品边界。业务核查实名采用和 RPO 短期合同豁免；治理以原始代理声明与 10-Q 核对激励、持股及收购。财务覆盖 FY2023–FY2025 与 2025Q4–2026Q3。<a href="business-model.html#customers">客户及履约口径</a> · <a href="revenue-profit.html#module-review">营收期间及核验</a> · <a href="cash-capital.html#module-review">现金流与现金桥核验</a> · <a href="governance.html#module-review">治理证据</a></p>
+  <p>剩余缺口有按产品确认收入／利润、终端续约价格、核心订单绝对额和新版 IDC 份额。估值复核现价、滚动实绩及 FY2029／FY2031 反推，覆盖终值压缩与延期一至两年，均已复算。<a href="valuation.html#module-review">估值核验</a></p>
+  <p>2026-12-08 复算 Qualys 与 Tenable 同季的毛利和各经营费率。最大差异来自销售与营销；仅加回股权薪酬后仍有 21.43 个百分点差距。<a href="industry-position.html#peer-margin">同行利润率桥</a></p>
+  <p>2026-12-08 专题补核 Qualys 对两家安全研究计划的参与，区分模型研发访问、扫描结果导入与产品内置模型，并同步摘要。<a href="industry-position.html#model-integrations">原始披露与产品文档</a></p>
+  <p>2026-12-08 核对 12 月 7 日正常时段收盘，按已确认的条件重算估值、业绩情景及延迟测试，更新首页和估值页。<a href="valuation.html#module-review">行情来源与复算口径</a></p>
+  <p>七页已检查 1100／375 像素离线布局、键盘打开各模块、跨页锚点及 A4 打印。索引的全公司结构检查通过。证据见 QLYS/factcheck/visual/。</p>
+  <p>本项目以 HTML 索引建立入口。无历史 Markdown 主文档，HTML 未接入旧 Markdown 章节提取。</p>
+</section>
+<section class="sources" id="sources">
+  <h2>来源与口径</h2>
+  <p>Qualys, Inc. 普通股在纳斯达克上市（US · XNAS · QLYS）。财年截至 12 月 31 日，财务以美元计，口径为 Qualys 及其全资子公司合并报表，单一报告分部。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026 年第三季度 10-Q，2026-11-09</a> · <a href="https://investor.qualys.com/static-files/d12a1bf4-5ebf-4a13-b899-ba9fb161e6b3">2025 财年 10-K，2026-02-20</a></p>
+</section>
+</main>
+</body>
+</html>

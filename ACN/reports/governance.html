@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accenture｜主体沿革与治理</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回 ACN 研究首页</a></p>
+    <h1>Accenture｜主体沿革与治理</h1>
+    <p class="dek">谁控制、承担风险和分享回报？</p>
+    <div class="tags"><span>NYSE · ACN · USD</span><span>文档更新 2026-12-04</span><span>财报期末 2026-08-31</span></div>
+  </header>
+  <p class="answer">ACN 从合伙制转为上市公司，现由爱尔兰注册的 Accenture plc 控股。近年的关键变化是统一交付组织和扩大收购，股东回报越来越依赖管理层能否把跨业务收购转成有机增长。</p>
+<h2 id="control">主体、控制与股类</h2>
+<p>原合伙人转为公司结构，2001 年进入公开市场，2009 年以爱尔兰注册的 Accenture plc 作为上市控股公司。NYSE Class A 一股一票并享有分红和剩余权益；遗留 Class X 有一票、无分红及剩余资产权益，通常配合加拿大可交换股，可交换权与投票权应分开读。10-K 封面 2026-10-02 Class X 仅约 30.1 万股；Class A 扣库存为 5.907 亿股。未见创始股东依靠高票权锁定集团控制。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737324000278/acn-20240831.htm">FY2024 10-K</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000130817925000651/acn-20251210.htm">2025 Proxy Statement，2025-12</a></p>
+<h2 id="board">权力、激励和行为证据</h2>
+<p>Julie Sweet 自 2019 年任 CEO，2021 年起兼董事长。2025 代理声明披露独立首席董事与董事会委员会监督。年度和长期激励兼用财务指标、战略执行和限制性股票，以三年累计营业利润相对计划和同业相对股东回报衡量主要绩效股。FY2025 代理声明列示 CEO 股权授予价值约 2,288 万美元、报告薪酬合计约 2,964 万美元，授予价值与已落袋薪酬口径不同。公司 FY2026 确认 21.00 亿美元 SBC，须与回购后净股数一起读。Sweet 的 2026-11-05 Form 4 披露通过自愿股权投资计划向公司购买，交易机制与公开市场自主买卖不同，能证明持股动作，无法证明管理层对估值见底的判断。以 FY2026 年报和目前已取得的 FY2025 代理声明为证，FY2026 新一轮代理披露中的薪酬兑现及关连交易表仍待更新。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000130817925000651/acn-20251210.htm">2025 Proxy Statement，2025-12</a> <a href="https://www.sec.gov/Archives/edgar/data/1487630/000148763026000023/wk-form4_1794259153.xml">Julie Sweet Form 4，2026-11-05</a></p>
+<h2 id="transactions">组织和交易</h2>
+<p>公司整合 Reinvention Services，把原战略、技术、运营等能力统一面向客户，便于组合交付。FY2026 在六个月优化项目结束前确认当年 3.08 亿美元优化费，体现重配团队的现金和会计成本。IAV 已签约拟取得 70%，大众保留 30% 并是锚定客户；监管与交割待完成，对价、付款安排、少数保护权及未来目标利润未在联合公告量化。合并范围须依据实际控制与交易会计；交割后继续检查大众交易条款及少数股东分润。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://newsroom.accenture.com/news/2026/volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture">ACN 与大众 IAV 联合公告，2026-11-30</a> <a href="cash-capital.html#allocation">资本配置与并购资金</a></p>
+<h2 id="audit">审计与后续核验</h2>
+<p>KPMG 把部分集成合同的完工成本估计、跨公司交易的转移定价不确定税务利益列为关键审计事项。前者关系固定价项目估计毛利，后者关系有效税率及潜在现金税。以 10-K 审计报告和附注为证，未由此推出会计违规或确定处罚。持续核对合同估计调整、重大税务变化与收购后的资金回报。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a></p>
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p>核对年报、代理声明和交易公告。FY2026 薪酬兑现和 IAV 具体权利待核。 <a href="#audit">核验位置</a>。接下来核对新代理声明和交割后的少数股东权利。</p>
+  </section>
+
+</main>
+</body>
+</html>

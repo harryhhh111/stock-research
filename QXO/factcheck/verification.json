@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "historical_content_audit_matches_current_checklist": false,
   "scope": "financial arithmetic, provenance, valuation reconstruction and HTML local structure only",
   "all_passed": true,
@@ -1537,6 +1537,13 @@
       "check": "valuation.html unique HTML ids",
       "actual": 6,
       "expected": 6,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "check": "investment decision is the last section heading",
+      "actual": 1,
+      "expected": 1,
       "tolerance": 1e-06,
       "passed": true
     },

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accenture｜行业与竞争</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">Accenture 研究首页</a></p>
+    <h1>Accenture｜行业与竞争</h1>
+    <p class="dek">公司站在哪个环节，行业景气怎样，跟谁可比？</p>
+    <div class="tags"><span>NYSE · ACN · USD</span><span>文档更新 2026-12-04</span><span>财报期末 2026-08-31</span></div>
+  </header>
+  <p class="answer">【我的推演】Accenture 是大型企业从系统改造到长期代运营的综合服务商。管理服务已成为 FY2026 最大的收入来源，并贡献了约六成新增营收。现有证据支持企业改造延伸到运营，尚无法量化 AI 新服务对旧合同压价的净抵消。</p>
+<h2 id="position">行业地位、生态位与份额</h2>
+<p>Accenture plc 在纽约证券交易所上市，以美元报告合并财务数据，财年为 9 月至次年 8 月。它介于技术平台和企业客户之间，在数字化、系统集成和管理服务上形成交付规模。FY2026 美洲营收占约 49%，EMEA 约 36%，亚太约 14%（各地区营收除以合并营收，舍入）。公司财季美元营收约为 TCS 的 2.44 倍、Cognizant 的约 3.3 倍，可作规模参照。公司投资者日披露约 3 万亿美元的可服务市场估计，范围包含扩展业务。可验证的同期间、同业务市场份额缺少匹配分母。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a> <a href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-financial-results-q2-fy-2027">TCS FY2027 Q2 业绩，2026-10-08</a> <a href="https://www.sec.gov/Archives/edgar/data/1058290/000105829026000039/exhibit9919302026.htm">Cognizant 2026 Q3 业绩，2026-10-29</a></p>
+<h2 id="industry">行业景气与公司暴露</h2>
+<p>沿企业预算观察三类信号：用云基础设施投入判断底层需求，用项目签约判断客户是否启动改造，用外包合同年值及数量判断长期运营需求。盈利取决于可计费工作量、价格与交付成本，自动化提高效率后，节省由客户还是服务商取得取决于合同。行业定义和实据见 <a href="../../行业研究/企业IT服务/reports/demand-metrics.html#framework">企业 IT 服务的行业边界与利润变量</a> 和 <a href="../../行业研究/企业IT服务/reports/demand-metrics.html#contract-demand">外包合同数据</a>。</p>
+<p>ISG 在 2026 自然年 Q3 记录到全球 IaaS 合同年值同比 +115%、传统管理服务 +2.1%、应用开发与维护 −8%。Gartner 对 2027 年全球服务支出增速预测为 +4.9%。ACN 承接数据与系统改造并争取后续代运营，也承受旧应用维护合同议价压力。行业合同年值与公司合并收入的期间、覆盖与确认口径不同，适合判断需求结构。 <a href="https://ir.isg-one.com/news-market-information/press-releases/news-details/2026/Infrastructure-Spending-More-Than-Doubles-in-Q3-on-Growing-AI-Momentum-ISG-Index-Finds/default.aspx">ISG 全球 3Q26 指数，2026-10-08 发布会</a> <a href="https://www.gartner.com/en/newsroom/press-releases/2026-10-21-gartner-forecasts-worldwide-it-spending-to-grow-15-percent-in-2027-totaling-7-point-35-trillion">Gartner 全球 IT 支出预测，2026-10-21</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accentures-fy2027-investor-an-analyst-conference-transcript.pdf#page=44">Accenture 投资者日问答，2026-10-14</a></p>
+<div class="table-wrap"><table><caption>Accenture 合并口径，财年截至 8 月 31 日，营收单位为百万美元</caption><thead><tr><th scope="col">工作类型</th><th scope="col">FY2025</th><th scope="col">FY2026</th><th scope="col">美元净增</th><th scope="col">当地货币同比</th></tr></thead><tbody><tr><th scope="row">咨询</th><td>35,106.786</td><td>36,883.316</td><td>1,776.530</td><td>+3%</td></tr><tr><th scope="row">管理服务</th><td>34,566.191</td><td>37,300.129</td><td>2,733.938</td><td>+6%</td></tr><tr><th scope="row">合计</th><td>69,672.977</td><td>74,183.445</td><td>4,510.468</td><td>+5%</td></tr></tbody></table></div>
+<p>✅ 复算属实。FY2026 管理服务收入占比 37,300.129 ÷ 74,183.445 = 50.3%，高于咨询 4.168 亿美元。管理服务占合并美元净增量 2,733.938 ÷ 4,510.468 = 60.6%。两种工作类型均有增长。公司披露 FY2026 合并并购增长贡献约 1.5 个百分点，从本币 +5% 粗扣后约为 3.5%，仅作集团有机增速近似。管理服务单独的并购贡献无法用集团数拆分。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a></p>
+<h2 id="peers">竞争比较</h2>
+<div class="table-wrap"><table><caption>最近相近财季，合并营收使用各公司披露币种，增速为当地货币或固定汇率同比</caption><thead><tr><th scope="col">公司与期末</th><th scope="col">营收与同比</th><th scope="col">与 ACN 重叠及比较限制</th></tr></thead><tbody><tr><th scope="row">Accenture<br><span class='nowrap'>2026-08-31</span></th><td>186.8 亿美元<br><span class='nowrap'>+7.0%</span></td><td>咨询和管理服务均 +7%。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></td></tr><tr><th scope="row">TCS<br><span class='nowrap'>2026-09-30</span></th><td>76.42 亿美元<br><span class='nowrap'>+2.8%</span></td><td>应用维护、全球交付和系统改造，印度市场与垂直行业权重不同。 <a href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-financial-results-q2-fy-2027">TCS FY2027 Q2 业绩，2026-10-08</a></td></tr><tr><th scope="row">Cognizant<br><span class='nowrap'>2026-09-30</span></th><td>约 57 亿美元<br><span class='nowrap'>+4.8%</span></td><td>应用现代化、托管服务与金融、医疗行业有重叠。当季订单同比 −7%，滚动十二月 +4%。 <a href="https://www.sec.gov/Archives/edgar/data/1058290/000105829026000039/exhibit9919302026.htm">Cognizant 2026 Q3 业绩，2026-10-29</a></td></tr><tr><th scope="row">Capgemini<br><span class='nowrap'>2026-09-30</span></th><td>60.73 亿欧元<br><span class='nowrap'>+11.7%</span></td><td>咨询与 IT 集成高度重叠，也包含工程服务。WNS 和 Cloud4C 并表显著贡献增长。 <a href="https://www.capgemini.com/news/press-releases/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/">Capgemini 2026 Q3 业绩，2026-10-30</a></td></tr></tbody></table></div>
+<p>这组窗口相差一个月，比较的是规模与增速方向。行业、区域和并购结构均有差异。TCS 与 Cognizant 是交付和维护的参照，Capgemini 更适合观察咨询、集成与运营的组合。各公司签约指标以不同期限及确认规则统计，TCS 披露 31 亿美元年化 AI 营收，ACN 单独的 Advanced AI 季度营收序列在 FY2026 Q1 后停止披露，两者的 AI 口径也无法直接匹配。 <a href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-financial-results-q2-fy-2027">TCS FY2027 Q2 业绩，2026-10-08</a> <a href="https://www.sec.gov/Archives/edgar/data/1058290/000105829026000039/exhibit9919302026.htm">Cognizant 2026 Q3 业绩，2026-10-29</a> <a href="https://www.capgemini.com/news/press-releases/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/">Capgemini 2026 Q3 业绩，2026-10-30</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/first-quarter-fiscal-2026-earnings-presentation.pdf#page=9">Accenture FY2026 Q1 演示材料，2025-12-18</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a></p>
+<h2 id="evidence">支持信号与反证</h2>
+<ul>
+<li><strong>合同支持。</strong> FY2026 Q4 管理服务新签 127.7 亿美元、收入 94.0 亿美元，复算签约额与营收之比为 1.36 倍。咨询新签 94.0 亿美元、收入 92.8 亿美元，约 1.01 倍。公司披露 FedEx 的合作从云迁移扩展到现代化及额外管理服务，说明改造可以延伸至代运营。新签包含多年合同，且既往签约额不追溯扣除后续重大取消或缩减，转收入的节奏需要后续检验。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a></li>
+<li><strong>价格和内生增速仍待验证。</strong> 管理层在投资者日指出部分旧管理服务面临更大价格压力，并观察到新外包范围的机会。FY2027 集团本币增速指引 +3% 至 +6%，其中并购贡献预计约 2 至 2.5 个百分点。指引中点 4.5% 减去并购贡献中点 2.25 个百分点，约为 2.25% 的有机增速情景。它是对指引的粗扣，尚需实绩验证。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accentures-fy2027-investor-an-analyst-conference-transcript.pdf#page=44">Accenture 投资者日问答，2026-10-14</a></li>
+<li><strong>转化和利润。</strong> 10-K、Q4 业绩稿及投资者日材料未给出管理服务新旧合同的价格和利润桥。集团调整后营业利润率 FY2026 为 15.8%，同比 +0.2 个百分点。这一结果无法定位管理服务的盈利变化，也无法从 FedEx 单例外推。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a></li>
+</ul>
+<h2 id="next">下一轮问题</h2>
+<p><strong>管理服务续约时，ACN 能否靠新增 AI、数据与治理工作扩大合同范围，并保留一部分自动化收益？</strong> 优先核对实名项目的客户付费、工作范围、定价和已上线阶段，然后跟踪两个工作类型的签约与收入。若管理服务签约仍强而内生营收持续放缓，优先检验期限、续约压价和并购贡献。下一次财报会定于 2026-12-17（纽约时间）。 <a href="https://investor.accenture.com/investor-resources/investor-faqs">Accenture 投资者问答</a></p>
+<p><a href="business-model.html#moat">续约、自动化收益与客户证据</a></p><p><a href="main.html">返回 ACN 首页</a> · <a href="../../行业研究/企业IT服务/reports/enterprise-it-services.html">企业 IT 服务行业首页</a></p>
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p>已对照全球外包合同年值和同业披露。细分份额缺匹配分母。 <a href="#next">核验位置</a>。下一轮核对续约定价与自动化收益。</p>
+  </section>
+
+</main>
+</body>
+</html>

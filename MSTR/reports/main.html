@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategy（MSTR）公司研究</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.simple-chart{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.simple-chart figcaption{font-weight:700;margin-bottom:10px}.chart-row{display:grid;grid-template-columns:minmax(88px,0.9fr) 3fr minmax(66px,0.6fr);gap:8px;align-items:center;margin:5px 0;font-size:13px}.chart-row b{text-align:right;font-variant-numeric:tabular-nums}.bar-track{position:relative;height:15px;background:#edf1f3}.bar-track i{position:absolute;top:0;bottom:0}.bar-track.diverge:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #687982}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.scenario-grid article{padding:8px 12px;background:#eef6f8;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.scenario-grid h3,.scenario-grid p{margin:6px 0}.scenario-grid span{display:inline-block}.table-wrap caption{font-weight:650}.table-wrap small{color:var(--muted);white-space:nowrap}@media print{.simple-chart,.scenario-grid article{-webkit-print-color-adjust:exact;print-color-adjust:exact}.chart-row b{color:#111}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Strategy（MSTR）公司研究</h1>
+    <div class="tags"><span>整理 2026-12-07</span><span>财报 2026 Q3 · 2026-09-30</span><span>行情 2026-12-04 美东收盘</span></div>
+  </header>
+<section id="judgment">
+<p class="answer">Strategy 的利润表由 BTC 重估主导，普通股价值取决于持币价值扣除高顺位索取权后还剩多少，以及每股剩余资产在增发和分派后能否增加。按 12 月 4 日收盘重估，64.40 美元约为每股净储备的 1.03 倍。</p>
+<p><strong>主问题</strong> 若 BTC 低位徘徊且新融资受阻，优先股股息与债券回售将如何影响普通股，等美元配对又能对冲掉多少 BTC 风险？</p>
+<p>当前继续跟踪，重点看每周融资、美元储备和 2027 年 9 月首笔回售。<a href="valuation.html#investment-decision">投资决策及复评条件</a></p>
+</section>
+<nav class="nav-grid" id="contents" aria-label="六项研究模块">
+<a class="card" href="industry-position.html"><strong>行业与竞争</strong><span class="question">Strategy 和矿企、ETF 争夺什么？</span><span>观察能否持续用可接受的条件发行证券。</span></a>
+<a class="card" href="business-model.html"><strong>业务模式与客户</strong><span class="question">谁付钱，股东拿到什么？</span><span>企业购买软件服务，融资条款决定 BTC 敞口的分配。</span></a>
+<a class="card" href="revenue-profit.html"><strong>营收与盈利质量</strong><span class="question">订阅增长能否弥补旧业务下滑？</span><span>2026 Q3 订阅同比 +49.20%，集团营收 −2.54%。</span></a>
+<a class="card" href="cash-capital.html"><strong>现金、融资与资本配置</strong><span class="question">公司什么时候必须交付现金？</span><span>首笔可转债现金回售最早为 2027-09-15。</span></a>
+<a class="card" href="governance.html"><strong>主体沿革与治理</strong><span class="question">谁决定发行、股息和储备政策？</span><span>Saylor 在 9 月特别会议基准日持约 32.9% 表决权。</span></a>
+<a class="card" href="valuation.html"><strong>估值与反证</strong><span class="question">64.40 美元要求怎样的 BTC 与融资结果？</span><span>12% 年化情景下，2027 年底 BTC 门槛约 55,259 美元。</span></a>
+</nav>
+<section class="lookup" id="bubble-risk"><h2>泡沫与偿付风险专题</h2><p>普通股接近净储备价值，STRC 折价使边际融资变贵。新专项已纳入 9 月末近 4,000 万美元有担保贷款本金，并将付款窗口推至 2028 年。<a href="bubble-risk.html#risk-verdict">打开融资反馈与偿付风险专题</a></p></section>
+<section class="lookup" id="next-question"><h2>接下来最值得追问</h2><p>在每周披露里，优先看美元资产是否净下降，以及发行 MSTR、回购 STRC 和持币变化合在一起是否增厚每股净储备。把 2027 年首笔回售与 2028 年集中回售当作两个付款窗口观察。<a href="valuation.html#tracking">跟踪指标</a></p></section>
+<section class="review" id="verification"><h2>本轮核验</h2>
+<p>报告覆盖行业、业务、年度及单季财务、现金资本结构、治理与估值。财报截至 2026-09-30，最新财库和股本可比快照截至 2026-11-29，美股及 BTC 行情截至 2026-12-04 美东 16:00。</p>
+<ul><li><a href="revenue-profit.html#revenue">收入及盈利</a>对照 FY2023–FY2025 与 2025 Q4–2026 Q3 的合并报表，核对集团、产品加总、同比及 BTC 异常损益。<a href="../factcheck/2026-12-07-revenue-check.json">营收覆盖核验</a></li>
+<li><a href="cash-capital.html#cash-bridge">现金底表与现金桥</a>复核同一期间现金 CapEx 和 FCF，2026 9M 分类现金勾稽，现金用途独立展开。<a href="../factcheck/2026-12-07-cash-check.json">现金流核验</a></li>
+<li><a href="cash-capital.html#liquidity">信用情景</a>已按公开数据复算。<a href="valuation.html#scenarios">估值</a>用资产法替代不适用的 PE 条件反推。配对回测仅有一年，全年实际借券费和盘中融资缺口仍未知。</li>
+<li>用 1280 与 375 CSS 像素宽离线加载七页，复核卡片、决策锚点和估值情景读数，检查 A4 打印预览。MSTR 专项与全库索引、旧入口结构校验通过。</li>
+<li>软件独立现金流、产品级利润和逐日合同付款金额未见披露；缺少同口径信用利差序列。模型保留边界，报告对可核口径给出结论。</li></ul>
+</section>
+<section class="sources" id="sources"><h2>来源与口径</h2><p>对象为 Strategy Inc（旧名 MicroStrategy），纳斯达克 XNAS 的 MSTR A 类普通股。公司注册地特拉华，报表及行情币种为美元，财年 1 月 1 日至 12 月 31 日。合并报表包含公司及受控制子公司，财库与软件按季度报告的分部口径。研究正文通过 HTML 索引维护；旧 Markdown 章节提取目前不接入本报告。</p><p><a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm">FY2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">Q3 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm">11 月 30 日 8-K</a> · <a href="../factcheck/data/2026-12-07-filing-extract.json">财报底表摘录</a></p></section>
+</main>
+</body>
+</html>

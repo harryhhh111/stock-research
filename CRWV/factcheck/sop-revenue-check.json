@@ -1,0 +1,32 @@
+{
+  "report": "CRWV/reports/revenue-profit.html",
+  "sha256": "51d58310f62ce412f955e40e60326a5c4201b20692aff4736aa238983d12d586",
+  "expected": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "actual": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "period_exceptions": {},
+  "errors": []
+}

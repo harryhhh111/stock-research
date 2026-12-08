@@ -1,0 +1,844 @@
+{
+  "dram": {
+    "5": {
+      "end": "2026-09-30",
+      "last_observation": 336.97,
+      "last_fit": 360.85,
+      "endpoint_slope_pct_per_90_days": 37.76,
+      "historical_extrema": [
+        [
+          "2018Q3",
+          "peak"
+        ],
+        [
+          "2020Q2",
+          "trough"
+        ],
+        [
+          "2020Q3",
+          "peak"
+        ],
+        [
+          "2021Q1",
+          "trough"
+        ],
+        [
+          "2021Q4",
+          "peak"
+        ],
+        [
+          "2023Q4",
+          "trough"
+        ]
+      ]
+    },
+    "7": {
+      "end": "2026-09-30",
+      "last_observation": 336.97,
+      "last_fit": 363.87,
+      "endpoint_slope_pct_per_90_days": 40.58,
+      "historical_extrema": [
+        [
+          "2018Q3",
+          "peak"
+        ],
+        [
+          "2020Q4",
+          "trough"
+        ],
+        [
+          "2022Q1",
+          "peak"
+        ],
+        [
+          "2023Q4",
+          "trough"
+        ]
+      ]
+    },
+    "9": {
+      "end": "2026-09-30",
+      "last_observation": 336.97,
+      "last_fit": 339.31,
+      "endpoint_slope_pct_per_90_days": 34.31,
+      "historical_extrema": [
+        [
+          "2018Q3",
+          "peak"
+        ],
+        [
+          "2020Q3",
+          "trough"
+        ],
+        [
+          "2022Q1",
+          "peak"
+        ],
+        [
+          "2023Q4",
+          "trough"
+        ]
+      ]
+    }
+  },
+  "nand": {
+    "5": {
+      "end": "2026-09-30",
+      "last_observation": 134.38,
+      "last_fit": 144.49,
+      "endpoint_slope_pct_per_90_days": 52.63,
+      "historical_extrema": [
+        [
+          "2019Q4",
+          "trough"
+        ],
+        [
+          "2020Q3",
+          "peak"
+        ],
+        [
+          "2021Q2",
+          "trough"
+        ],
+        [
+          "2022Q2",
+          "peak"
+        ],
+        [
+          "2023Q4",
+          "trough"
+        ],
+        [
+          "2024Q4",
+          "peak"
+        ],
+        [
+          "2025Q3",
+          "trough"
+        ]
+      ]
+    },
+    "7": {
+      "end": "2026-09-30",
+      "last_observation": 134.38,
+      "last_fit": 141.77,
+      "endpoint_slope_pct_per_90_days": 51.56,
+      "historical_extrema": [
+        [
+          "2020Q1",
+          "trough"
+        ],
+        [
+          "2020Q3",
+          "peak"
+        ],
+        [
+          "2021Q2",
+          "trough"
+        ],
+        [
+          "2022Q1",
+          "peak"
+        ],
+        [
+          "2023Q4",
+          "trough"
+        ],
+        [
+          "2024Q4",
+          "peak"
+        ],
+        [
+          "2025Q3",
+          "trough"
+        ]
+      ]
+    },
+    "9": {
+      "end": "2026-09-30",
+      "last_observation": 134.38,
+      "last_fit": 126.53,
+      "endpoint_slope_pct_per_90_days": 40.44,
+      "historical_extrema": [
+        [
+          "2021Q3",
+          "trough"
+        ],
+        [
+          "2022Q1",
+          "peak"
+        ],
+        [
+          "2023Q4",
+          "trough"
+        ],
+        [
+          "2024Q4",
+          "peak"
+        ],
+        [
+          "2025Q2",
+          "trough"
+        ]
+      ]
+    }
+  },
+  "stock": {
+    "5": {
+      "end": "2026-10-30",
+      "last_observation": 884.74,
+      "last_fit": 948.02,
+      "endpoint_slope_pct_per_90_days": -2.19,
+      "historical_extrema": [
+        [
+          "2017-05",
+          "peak"
+        ],
+        [
+          "2017-06",
+          "trough"
+        ],
+        [
+          "2017-11",
+          "peak"
+        ],
+        [
+          "2017-12",
+          "trough"
+        ],
+        [
+          "2018-06",
+          "peak"
+        ],
+        [
+          "2018-12",
+          "trough"
+        ],
+        [
+          "2019-03",
+          "peak"
+        ],
+        [
+          "2019-05",
+          "trough"
+        ],
+        [
+          "2020-01",
+          "peak"
+        ],
+        [
+          "2020-04",
+          "trough"
+        ],
+        [
+          "2020-06",
+          "peak"
+        ],
+        [
+          "2020-08",
+          "trough"
+        ],
+        [
+          "2021-03",
+          "peak"
+        ],
+        [
+          "2021-09",
+          "trough"
+        ],
+        [
+          "2021-12",
+          "peak"
+        ],
+        [
+          "2022-09",
+          "trough"
+        ],
+        [
+          "2023-08",
+          "peak"
+        ],
+        [
+          "2023-09",
+          "trough"
+        ],
+        [
+          "2024-05",
+          "peak"
+        ],
+        [
+          "2024-12",
+          "trough"
+        ],
+        [
+          "2025-02",
+          "peak"
+        ],
+        [
+          "2025-04",
+          "trough"
+        ],
+        [
+          "2026-06",
+          "peak"
+        ],
+        [
+          "2026-08",
+          "trough"
+        ],
+        [
+          "2026-09",
+          "peak"
+        ]
+      ]
+    },
+    "7": {
+      "end": "2026-10-30",
+      "last_observation": 884.74,
+      "last_fit": 937.95,
+      "endpoint_slope_pct_per_90_days": -3.28,
+      "historical_extrema": [
+        [
+          "2018-06",
+          "peak"
+        ],
+        [
+          "2018-12",
+          "trough"
+        ],
+        [
+          "2019-03",
+          "peak"
+        ],
+        [
+          "2019-05",
+          "trough"
+        ],
+        [
+          "2020-01",
+          "peak"
+        ],
+        [
+          "2020-04",
+          "trough"
+        ],
+        [
+          "2020-06",
+          "peak"
+        ],
+        [
+          "2020-08",
+          "trough"
+        ],
+        [
+          "2021-03",
+          "peak"
+        ],
+        [
+          "2021-09",
+          "trough"
+        ],
+        [
+          "2022-01",
+          "peak"
+        ],
+        [
+          "2022-10",
+          "trough"
+        ],
+        [
+          "2024-05",
+          "peak"
+        ],
+        [
+          "2025-03",
+          "trough"
+        ],
+        [
+          "2026-07",
+          "peak"
+        ]
+      ]
+    },
+    "9": {
+      "end": "2026-10-30",
+      "last_observation": 884.74,
+      "last_fit": 996.13,
+      "endpoint_slope_pct_per_90_days": 8.85,
+      "historical_extrema": [
+        [
+          "2018-06",
+          "peak"
+        ],
+        [
+          "2018-12",
+          "trough"
+        ],
+        [
+          "2019-12",
+          "peak"
+        ],
+        [
+          "2020-05",
+          "trough"
+        ],
+        [
+          "2021-04",
+          "peak"
+        ],
+        [
+          "2021-09",
+          "trough"
+        ],
+        [
+          "2022-01",
+          "peak"
+        ],
+        [
+          "2022-10",
+          "trough"
+        ],
+        [
+          "2024-05",
+          "peak"
+        ],
+        [
+          "2025-02",
+          "trough"
+        ]
+      ]
+    },
+    "21": {
+      "end": "2026-10-30",
+      "last_observation": 884.74,
+      "last_fit": 1317.12,
+      "endpoint_slope_pct_per_90_days": 55.61,
+      "historical_extrema": [
+        [
+          "2018-04",
+          "peak"
+        ],
+        [
+          "2019-03",
+          "trough"
+        ],
+        [
+          "2021-08",
+          "peak"
+        ],
+        [
+          "2022-11",
+          "trough"
+        ],
+        [
+          "2024-07",
+          "peak"
+        ],
+        [
+          "2024-12",
+          "trough"
+        ]
+      ]
+    }
+  },
+  "asp_bound_sensitivity_7q": {
+    "dram": {
+      "low": {
+        "end": "2026-09-30",
+        "last_observation": 229.63,
+        "last_fit": 247.94,
+        "endpoint_slope_pct_per_90_days": 39.47,
+        "historical_extrema": [
+          [
+            "2018Q3",
+            "peak"
+          ],
+          [
+            "2020Q4",
+            "trough"
+          ],
+          [
+            "2022Q1",
+            "peak"
+          ],
+          [
+            "2023Q4",
+            "trough"
+          ]
+        ]
+      },
+      "high": {
+        "end": "2026-09-30",
+        "last_observation": 492.18,
+        "last_fit": 531.5,
+        "endpoint_slope_pct_per_90_days": 41.69,
+        "historical_extrema": [
+          [
+            "2018Q3",
+            "peak"
+          ],
+          [
+            "2020Q2",
+            "trough"
+          ],
+          [
+            "2022Q1",
+            "peak"
+          ],
+          [
+            "2023Q4",
+            "trough"
+          ]
+        ]
+      }
+    },
+    "nand": {
+      "low": {
+        "end": "2026-09-30",
+        "last_observation": 87.88,
+        "last_fit": 92.71,
+        "endpoint_slope_pct_per_90_days": 50.6,
+        "historical_extrema": [
+          [
+            "2020Q1",
+            "trough"
+          ],
+          [
+            "2020Q3",
+            "peak"
+          ],
+          [
+            "2021Q2",
+            "trough"
+          ],
+          [
+            "2022Q1",
+            "peak"
+          ],
+          [
+            "2023Q4",
+            "trough"
+          ],
+          [
+            "2024Q4",
+            "peak"
+          ],
+          [
+            "2025Q3",
+            "trough"
+          ]
+        ]
+      },
+      "high": {
+        "end": "2026-09-30",
+        "last_observation": 235.65,
+        "last_fit": 248.61,
+        "endpoint_slope_pct_per_90_days": 52.52,
+        "historical_extrema": [
+          [
+            "2019Q4",
+            "trough"
+          ],
+          [
+            "2020Q3",
+            "peak"
+          ],
+          [
+            "2021Q2",
+            "trough"
+          ],
+          [
+            "2022Q2",
+            "peak"
+          ],
+          [
+            "2023Q4",
+            "trough"
+          ],
+          [
+            "2024Q4",
+            "peak"
+          ],
+          [
+            "2025Q3",
+            "trough"
+          ]
+        ]
+      }
+    }
+  },
+  "selected_historical_dram_endpoint_replay": {
+    "2018Q4": {
+      "5": "2019Q1",
+      "7": "2019Q2",
+      "9": "2019Q2"
+    },
+    "2021Q4": {
+      "5": "2022Q2",
+      "7": "2022Q3",
+      "9": "2022Q4"
+    }
+  },
+  "stock_including_partial": {
+    "5": {
+      "end": "2026-11-25",
+      "last_observation": 601.25,
+      "last_fit": 654.95,
+      "endpoint_slope_pct_per_90_days": -49.39,
+      "historical_extrema": [
+        [
+          "2017-05",
+          "peak"
+        ],
+        [
+          "2017-06",
+          "trough"
+        ],
+        [
+          "2017-11",
+          "peak"
+        ],
+        [
+          "2017-12",
+          "trough"
+        ],
+        [
+          "2018-06",
+          "peak"
+        ],
+        [
+          "2018-12",
+          "trough"
+        ],
+        [
+          "2019-03",
+          "peak"
+        ],
+        [
+          "2019-05",
+          "trough"
+        ],
+        [
+          "2020-01",
+          "peak"
+        ],
+        [
+          "2020-04",
+          "trough"
+        ],
+        [
+          "2020-06",
+          "peak"
+        ],
+        [
+          "2020-08",
+          "trough"
+        ],
+        [
+          "2021-03",
+          "peak"
+        ],
+        [
+          "2021-09",
+          "trough"
+        ],
+        [
+          "2021-12",
+          "peak"
+        ],
+        [
+          "2022-09",
+          "trough"
+        ],
+        [
+          "2023-08",
+          "peak"
+        ],
+        [
+          "2023-09",
+          "trough"
+        ],
+        [
+          "2024-05",
+          "peak"
+        ],
+        [
+          "2024-12",
+          "trough"
+        ],
+        [
+          "2025-02",
+          "peak"
+        ],
+        [
+          "2025-04",
+          "trough"
+        ],
+        [
+          "2026-06",
+          "peak"
+        ],
+        [
+          "2026-08",
+          "trough"
+        ],
+        [
+          "2026-09",
+          "peak"
+        ]
+      ]
+    },
+    "7": {
+      "end": "2026-11-25",
+      "last_observation": 601.25,
+      "last_fit": 721.26,
+      "endpoint_slope_pct_per_90_days": -26.53,
+      "historical_extrema": [
+        [
+          "2018-06",
+          "peak"
+        ],
+        [
+          "2018-12",
+          "trough"
+        ],
+        [
+          "2019-03",
+          "peak"
+        ],
+        [
+          "2019-05",
+          "trough"
+        ],
+        [
+          "2020-01",
+          "peak"
+        ],
+        [
+          "2020-04",
+          "trough"
+        ],
+        [
+          "2020-06",
+          "peak"
+        ],
+        [
+          "2020-08",
+          "trough"
+        ],
+        [
+          "2021-03",
+          "peak"
+        ],
+        [
+          "2021-09",
+          "trough"
+        ],
+        [
+          "2022-01",
+          "peak"
+        ],
+        [
+          "2022-10",
+          "trough"
+        ],
+        [
+          "2024-05",
+          "peak"
+        ],
+        [
+          "2025-03",
+          "trough"
+        ],
+        [
+          "2026-07",
+          "peak"
+        ]
+      ]
+    },
+    "9": {
+      "end": "2026-11-25",
+      "last_observation": 601.25,
+      "last_fit": 755.08,
+      "endpoint_slope_pct_per_90_days": -17.9,
+      "historical_extrema": [
+        [
+          "2018-06",
+          "peak"
+        ],
+        [
+          "2018-12",
+          "trough"
+        ],
+        [
+          "2019-12",
+          "peak"
+        ],
+        [
+          "2020-05",
+          "trough"
+        ],
+        [
+          "2021-04",
+          "peak"
+        ],
+        [
+          "2021-09",
+          "trough"
+        ],
+        [
+          "2022-01",
+          "peak"
+        ],
+        [
+          "2022-10",
+          "trough"
+        ],
+        [
+          "2024-05",
+          "peak"
+        ],
+        [
+          "2025-02",
+          "trough"
+        ],
+        [
+          "2026-07",
+          "peak"
+        ]
+      ]
+    },
+    "21": {
+      "end": "2026-11-25",
+      "last_observation": 601.25,
+      "last_fit": 1181.16,
+      "endpoint_slope_pct_per_90_days": 43.38,
+      "historical_extrema": [
+        [
+          "2018-04",
+          "peak"
+        ],
+        [
+          "2019-03",
+          "trough"
+        ],
+        [
+          "2021-08",
+          "peak"
+        ],
+        [
+          "2022-11",
+          "trough"
+        ],
+        [
+          "2024-07",
+          "peak"
+        ],
+        [
+          "2024-12",
+          "trough"
+        ]
+      ]
+    }
+  }
+}

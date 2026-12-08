@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualys｜业务模式与客户</title><style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin: 10pt 0 6pt; padding-bottom: 4pt; }
+  p { margin: 6pt 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+@media(max-width: 790px) {
+  .table-wrap { max-width: 100%; }
+  .table-wrap table { min-width: 540px; }
+  .table-wrap th,.table-wrap td { min-width: 0; }
+}
+@media print {
+  .table-wrap table { min-width: 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+}
+.metric-bars { list-style: none; padding: 0; }
+.metric-bars li { margin-bottom: .6em; }
+.metric-bars span { display: block; }
+.metric-bars meter { width: 100%; height: 14px; }
+</style></head>
+<body><main><header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Qualys｜业务模式与客户</h1><div class="tags"><span>整理 2026-12-07</span><span>财报截至 2026-09-30</span></div></header>
+<p class="answer">Qualys 给企业安全和 IT 运维团队卖云订阅。软件持续盘点电脑、服务器、网络设备和应用，找出哪些资产受已知漏洞影响，再帮助团队判断先修什么、下发补丁并验证结果。</p>
+
+<section id="payment"><h2>一笔订阅怎样变成收入</h2>
+<p>以 Cintas 为例，原有 VMDR 已承担漏洞管理，旧工具的人工补丁工作仍耗时。客户继续使用 VMDR，并购买补丁管理、资产管理及 TruRisk。理由是把漏洞结果与补丁优先级、实际部署放到同一套流程。案例是已使用的实名采用；成交日期、采购渠道、金额和实际付款周期未公开。<a href="https://www.qualys.com/customers/success-stories/cintas-replaces-manual-patching-tasks-with-risk-based-from-qualys-enterprise-trurisk-platform">Qualys 客户案例，核对 2026-12-07</a></p>
+<p>企业可以直接下单，也可由渠道转售或以托管服务采购。Qualys 通常按设备或网站应用范围、启用模块及订阅期限收费。订阅一般按年，有多年合同。直接销售向客户开票，渠道销售向渠道收取折后订阅价，转售价格由伙伴决定。公司按履约期逐步确认订阅收入，预先开票在履约前计入递延收入，开票与收款有时差。订阅交付依赖云平台、设备代理、扫描器、威胁研究和客户支持。一些合同包含物理或虚拟扫描设备。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K，业务与收入确认</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026Q3 10-Q，附注 5 与 MD&A</a></p>
+<p>QFlex 允许客户承诺一定平台消费、之后在模块间重新分配。管理层称开放后首个完整季度的 QFlex 客户平均年度订单较其上年提高逾 20%。样本量、选择偏差、净折扣与确认收入未披露。一家存量美国联邦机构扩容并增购 ETM 和 TruRisk Eliminate，管理层披露带来七位数美元的年度订单增量，扩容与模块价格拆分待核。<a href="https://investor.qualys.com/static-files/8c6aabee-cab9-47b1-94f2-40e0ff2b563d#page=4">2026Q3 电话会讲稿</a></p>
+</section>
+<section id="customers"><h2>客户、订单和集中度</h2>
+<ul><li>在 Qualys 公布的历史部署案例中，Aflac 在美国和日本设定约 5 万项资产每周扫描，并部署 4,500 个代理用于笔记本与云环境。公开案例说明部署，未列交易金额或当期营收占比。<a href="https://www.qualys.com/customers/success-stories/aflac-incorporated-accelerates-vulnerability-management-processes-boost-audit-efficiency-strengthen-security">Aflac 客户案例</a></li>
+<li>Imperial Brands 替换原工具，采用 VMDR 与补丁管理应对第三方应用的修补。公开案例说明替换，未列合同金额。<a href="https://www.qualys.com/customers/success-stories/imperial-brands-remediation-third-party-vulnerabilities-qualys-patch-management">Imperial Brands 客户案例</a></li>
+<li>Cognizant 将 Qualys 模块嵌入托管风险服务，属于渠道和交付合作。公告未披露客户数或合约价值。<a href="https://investor.qualys.com/news-releases/news-release-details/cognizant-joins-qualys-global-mroc-alliance-deliver-managed-risk">2026-11-18 合作公告</a></li></ul>
+<p>FY2025 与 FY2024 的 10-K 披露没有单一客户或渠道伙伴超过营收和应收余额的 10%。2026Q3 渠道占营收 55.3%，较上年 49.5% 上升。平台可以借合作伙伴触达客户，同时让出转售利润，并降低对终端报价的掌握。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K，信用集中度</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026Q3 10-Q，渠道收入</a></p>
+<p>2026-09-30 剩余履约义务（RPO）约 480.757 百万美元，其中 2026 剩余三个月 84.279、2027 年 246.891、2028 年 115.678。期末递延收入 426.390 百万美元，比 RPO 少 54.367 百万美元。递延收入反映已收到或到期应收、但尚未确认的款项。RPO 按附注 5 取不可取消合同尚待履约的交易价格，包含适用合同的递延和未来开票金额，排除尚未行使的续约，并适用原预计期限不超过一年的短期合同豁免。由于两者覆盖范围可能不同，54.367 百万美元只是披露口径间的算术差，无法当作未开票订单余额，也不能用 RPO 测算季度收入覆盖率。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">10-Q，附注 5 与资产负债表</a></p>
+</section>
+<section id="moat"><h2>产品组合与转换成本</h2>
+<p>VMDR 是入口，ETM／CSAM 为跨工具的资产与风险排序，补丁管理连接修复，TotalCloud 和 TotalAppSec 扩到邻接用途。2026Q3 滚动十二个月订单构成为漏洞管理 48%、ETM／CSAM 12%、补丁 9%、TotalCloud 5%、TotalAppSec 9%、政策审计 8%、其他约 8%（舍入合计 99%）。Qualys 与全资子公司合并为一个报告分部，订单结构无法用来推算各产品确认收入或利润。<a href="https://investor.qualys.com/static-files/2a13f2ea-8eb8-4e77-b87d-9e50ef1de22b#page=19">Q3 投资者材料，第 19 页</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">10-Q，附注 11</a></p>
+<p>已经铺开的代理、资产历史、工单和补丁审批增加更换成本。Cintas 的扩购和 Aflac 的部署规模提供行为证据，整体净美元扩张率由 2024Q3 的 103% 到 2026Q3 的 105%，显示现有客户温和净扩张。第三方资产清单可接入同类平台，Microsoft 套件和接入 Mythos 的 Tenable 仍能削弱独立扫描品牌的定价。<a href="https://investor.qualys.com/static-files/2a13f2ea-8eb8-4e77-b87d-9e50ef1de22b#page=19">净扩张率口径</a> · <a href="industry-position.html#ai-impact">模型厂商与同行竞争</a></p>
+</section>
+<section class="review" id="module-review"><h2>核验与未决项</h2><p>实名采用经厂商案例确认，样本偏向成功项目。最新增购金额为管理层自报且客户匿名。折扣、分模块绝对收入与利润、客户级实付及留存队列未披露，故无法判断 QFlex 的净提价或增购贡献。<a href="revenue-profit.html#revenue">收入与盈利证据</a></p></section>
+
+</main></body></html>

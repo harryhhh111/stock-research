@@ -1,0 +1,112 @@
+{
+  "entity": "Nebius",
+  "unit": "M美元",
+  "latest_annual": 2025,
+  "latest_period": "2026Q3",
+  "annual": {
+    "table": {
+      "id": "annual-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流（CFO）",
+      "cash_capex": "现金CapEx",
+      "fcf": "自算FCF"
+    },
+    "source": "FY2025法定年报现金流量表，原表见factcheck/data/annual-table-extracts.json",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2023": {
+        "cfo": -222.0,
+        "cash_capex": 82.9,
+        "fcf": -304.9
+      },
+      "2024": {
+        "cfo": -269.9,
+        "cash_capex": 807.5,
+        "fcf": -1077.4
+      },
+      "2025": {
+        "cfo": 401.9,
+        "cash_capex": 4066.0,
+        "fcf": -3664.1
+      }
+    }
+  },
+  "interim": {
+    "table": {
+      "id": "quarter-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流（CFO）",
+      "cash_capex": "现金CapEx",
+      "fcf": "自算FCF"
+    },
+    "source": "https://nebius.com/newsroom/nebius-reports-fourth-quarter-and-full-year-2025-financial-results；Q1至Q3业绩稿及法定报表；Q2用H1−Q1",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2025Q4": {
+        "cfo": 834.3,
+        "cash_capex": 2056,
+        "fcf": -1221.7
+      },
+      "2026Q1": {
+        "cfo": 2258.0,
+        "cash_capex": 2472.9,
+        "fcf": -214.9
+      },
+      "2026Q2": {
+        "cfo": 2246.1,
+        "cash_capex": 5657.4,
+        "fcf": -3411.3
+      },
+      "2026Q3": {
+        "cfo": -273.0,
+        "cash_capex": 7300.4,
+        "fcf": -7573.4
+      }
+    }
+  },
+  "bridge": {
+    "table": {
+      "id": "quarter-cash-bridge"
+    },
+    "period": "2026Q3",
+    "cash_scope": "现金及现金等价物和受限现金",
+    "source": "Q3现金流量表；NBIS季度由9M和H1差分核对",
+    "required_roles": [
+      "fx"
+    ],
+    "items": [
+      {
+        "role": "opening",
+        "label": "期初现金及受限现金",
+        "expected": 9098.1
+      },
+      {
+        "role": "cfo",
+        "label": "CFO",
+        "expected": -273
+      },
+      {
+        "role": "investing",
+        "label": "投资现金流",
+        "expected": -7635.2
+      },
+      {
+        "role": "financing",
+        "label": "融资现金流",
+        "expected": 7457.6
+      },
+      {
+        "role": "fx",
+        "label": "汇率影响",
+        "expected": -6.4
+      },
+      {
+        "role": "closing",
+        "label": "期末现金及受限现金",
+        "expected": 8641.1
+      }
+    ]
+  }
+}

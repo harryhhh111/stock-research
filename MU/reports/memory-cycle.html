@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美光｜服务器 DRAM 与 NAND 周期</title>
+<style>
+:root{color-scheme:light;--ink:#182635;--muted:#4d5e6b;--line:#d9e1e3;--accent:#12655c;--wash:#eaf4f0}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}
+main{max-width:980px;margin:auto;padding:42px 30px 54px}
+h1,h2,h3{line-height:1.25} h1{font-size:clamp(30px,5vw,46px);margin:0 0 10px} h2{font-size:25px;margin:0 0 12px} h3{font-size:18px}
+section{margin-top:35px} p{margin:10px 0} a{color:#075952;text-underline-offset:3px}
+.meta,.note,caption{color:var(--muted);font-size:14px}
+.lead{margin-top:19px;padding:15px 20px;border-left:4px solid var(--accent);background:var(--wash)}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:15px}
+.scroll{overflow-x:auto;margin:12px 0} table{border-collapse:collapse;width:100%;min-width:580px}
+caption{text-align:left;padding-bottom:7px} th,td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead{background:#eef2f3} #spot tbody th{min-width:155px} td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+li{margin-bottom:6px}
+.cycle-chart{margin:12px 0 16px}.cycle-chart img{display:block;width:100%;height:auto}.cycle-chart figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:560px){main{padding:24px 16px 42px}.lead{padding:12px 15px}code{overflow-wrap:anywhere}}
+@media print{
+main{max-width:none;padding:0} body{font-size:10.5pt;line-height:1.45}
+h1{font-size:26pt} h2{font-size:16pt} h3{font-size:13pt} section{margin-top:20px}
+h2,h3{break-after:avoid} .cycle-chart{break-inside:avoid} tr,.lead{break-inside:avoid} thead{display:table-header-group}
+.scroll{overflow:visible} table{min-width:0} th,td{padding:5px 6px}
+nav{display:none} a{color:#182635} #long-cycle,#cycle-regimes,#contracts,#spot,#asp-backtest,#stock-fit{break-before:page}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>服务器 DRAM 与 NAND 周期</h1>
+<p class="meta">美光（NASDAQ: MU）研究专题 · 整理 2026-11-27 · 行业证据截止 2026-11-25 · 最近财报为 FY2026 Q4，实际期末 2026-09-03</p>
+<p class="lead"><strong>美光较最高月末收盘回撤 47.9%，实际售价涨幅已放缓，经营顶部待确认。</strong> 三季度固定规格的合同价仍上涨。入秋后，32GB RDIMM 现货较 10 月快照下跌 13.9%，512Gb TLC 现货下跌 23.4%。截至 11 月 25 日，NAND 已有明确的合同价转弱预测，服务器 DDR5 仍有合同价上涨的调查证据，同时出现中国云厂削减部分需求的信号。</p>
+<nav aria-label="页内导航"><a href="#stock-lead">股价是否提前跌</a><a href="#cycle-methodology">结论与研究过程</a><a href="#cycle-curves">十年拟合曲线</a><a href="#long-cycle">十年周期位置</a><a href="#cycle-regimes">机器学习拟合</a><a href="#contracts">季度合同价</a><a href="#spot">现货报价</a><a href="#regression">线性回归</a><a href="#micron">美光判断</a><a href="#asp-backtest">十年回测</a><a href="#stock-fit">股价拟合</a><a href="#verification">本轮核验</a></nav>
+</header>
+
+<section id="cycle-curves">
+<h2>内存和股价的十年拟合曲线</h2>
+<figure class="cycle-chart">
+<img src="assets/memory-cycle-curves.png" width="1955" height="1632" alt="三张共用年份横轴的对数图。DRAM 在 FY2018、FY2021 有高位，DRAM 与 NAND 在 FY2023 低位之后恢复，至 FY2026 两者拟合线仍向上。美光股价的七个月拟合线在 2026 年夏季形成局部高点，11 月 25 日收盘 601.25 美元，比拟合线终点更低。">
+<figcaption>灰点是披露数据或收盘价对应的点位，粗线是历史拟合。图中 ASP 是美光综合售价指数，股价是月末收盘。11 月 25 日股价以空心点标出。<a href="assets/memory-cycle-curves.png">查看原图</a></figcaption>
+</figure>
+<p><strong>这次直接拟合价格随时间的曲线。</strong> 先把每季披露的 ASP 环比连乘为指数，对指数和股价取对数，再用局部加权线性回归（LOESS），让离当前点更近的数据权重更大。主图每次用就近 7 个财季拟合 ASP、7 个月拟合股价。历史内部点可借助前后数据看形状，末端只有过去数据，因此更容易受窗口变化影响。<a href="https://itl.nist.gov/div898/handbook/pmd/section1/pmd144.htm">NIST 方法说明</a></p>
+<ul>
+<li><strong>内存售价。</strong> DRAM 的 FY2018、FY2021 高位和 FY2023 低位在曲线上可见。两条 ASP 线到 FY2026 Q4 仍向上，改用 5 或 9 季窗口，末端方向也一致。可确认的是到最新财季仍处上行，未来何时见顶留待观察。</li>
+<li><strong>美光股价。</strong> 7 个月拟合线在 2026 年 7 月形成一个局部高点，10 月末收盘 884.74 美元。11 月 25 日收在 601.25 美元，较 10 月末低约 32.0%。如果把 11 月快照作为灵敏度检验加入，5、7、9 个月拟合的末端均向下，21 个月拟合仍向上。股价已经出现一轮明显回撤，更长周期是否拐头对窗口敏感。<a href="https://www.nasdaq.com/market-activity/stocks/mu/historical">Nasdaq 历史行情</a></li>
+</ul>
+<p class="note">ASP 实绩截至 FY2026 Q4（期末 2026-09-03，发布 2026-09-30）。指数用披露区间中点链式计算，NAND FY2024 Q2 以披露下限 +30% 接续，此后指数水平受该假设影响。历史平滑曲线用于描述，不延至未来，也不能拿事后拐点当作当时的交易信号。识别拐点若用于预测，还需仅用当时可见数据做滚动回测。<a href="../factcheck/data/micron_cycle_quarters.csv">财报底表</a> · <a href="../factcheck/data/micron_cycle_stock_monthly.csv">月度取价</a> · <a href="../factcheck/plot_memory_cycle_curves.py">绘图脚本</a> · <a href="../factcheck/results/micron_cycle_curves.json">窗口复算</a></p>
+</section>
+
+<section id="cycle-methodology">
+<h2>周期结论与可复核的研究过程</h2>
+<p class="lead"><strong>截至 2026-11-27，美光处于 FY2023 低点后的高位扩张阶段。股价已经出现中期回撤。美光综合售价尚未出现可确认的顶部，行业 NAND 的转弱证据领先于服务器 DRAM。</strong> “高位”指相对过去两轮的累计涨幅和历史位置。“扩张”指最新披露综合售价仍涨。“后段”只能作为历史比较的描述，剩余时间和拐点日期无法由当前曲线估出。</p>
+
+<h3>1. 数据从哪里来，缺什么</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="周期研究数据覆盖表"><table>
+<thead><tr><th scope="col">系列</th><th scope="col">已核实数据与在本研究中的用途</th><th scope="col">仍缺什么</th></tr></thead>
+<tbody>
+<tr><th scope="row">美光 DRAM 和 NAND 售价</th><td>FY2017–FY2026 的原始财报和业绩会材料。DRAM 40 季方向、40 个可量化环比；NAND 38 季方向、37 个可量化环比。主图分别从 FY17 Q1、FY17 Q3 设为 100，画出 40、38 个指数点。<a href="../factcheck/data/micron_cycle_quarters.csv">逐季出处与披露措辞</a></td><td>公司绝对每 bit 售价、连续分产品 ASP、客户库存和出货结构。综合 ASP 包含产品组合变化。</td></tr>
+<tr><th scope="row">行业合同价与现货</th><td>Counterpoint 同规格 RDIMM 与企业 SSD 合同价公开环比覆盖 2026 年前三季；TrendForce 现货有若干日期明确的快照。2027 年供需预测作为独立交叉证据，未输入曲线。<a href="#contracts">合同价</a> · <a href="#spot">现货</a></td><td>同规格、同交易渠道的长历史，尤其服务器 DDR5 RDIMM、企业 SSD、HBM。还需实际提货、交期、客户库存和可售 bit 供给验证行业范围与原因。</td></tr>
+<tr><th scope="row">美光库存</th><td>40 季合并库存天数，用平均库存 ÷ GAAP 单季销售成本 × 财季天数。用于基本面交叉验证和前一轮状态模型。<a href="#asp-backtest">财报与库存口径</a></td><td>按 DRAM／NAND 拆分的渠道及终端库存。合并库存不能直接定位某一产品的供过于求。</td></tr>
+<tr><th scope="row">美光股价</th><td>Nasdaq 日收盘聚合成 119 个完整月末，2016-12 至 2026-10。11 月 25 日为单独的月内读数；价格不含股息。<a href="../factcheck/data/micron_cycle_stock_monthly.csv">取价底表</a></td><td>股价能定价盈利、风险和估值，三条价格曲线不足以定量归因，也不能反推出投资者各自的预期。</td></tr>
+</tbody></table></div>
+
+<h3>2. 把披露做成可以重算的曲线</h3>
+<ol>
+<li>记录财季结束日和公开日；图按公开日摆放 ASP 数据，历史回放也以披露时点为信息边界。FY26 Q4 在 9 月 3 日结束，9 月 30 日公布，11 月行业报价属于另一数据层。</li>
+<li>用 <code>本季指数 = 上季指数 × (1 + 本季环比)</code> 连乘。例如基准 100，随后 +10% 和 −10%，指数依次为 110、99。财报措辞区间用中点，NAND FY24 Q2 只给超过 30%，图用 +30% 作接续假设；+50% 只用于敏感性。按上下界复算，ASP 拟合末端方向保持向上。</li>
+<li>用真实间隔天数作横轴，对指数或股价取自然对数。为每个点选最近的 7 个观测，在局部拟合 <code>log(价格) = a + b × 相对天数</code>。按距中心的远近赋三次立方权重 <code>(1−|距离/带宽|³)³</code>，带宽是入选点的最大距离。回归的中心值取指数得到拟合点。它是局部线性 LOESS，未做 Cleveland 1979 鲁棒重加权迭代。7 点是观察尺度，另测 5、9 点；股价加测 21 个月作长尺度参照。<a href="https://doi.org/10.1080/01621459.1988.10478639">Cleveland 与 Devlin（1988）</a> · <a href="https://itl.nist.gov/div898/handbook/pmd/section1/pmd144.htm">NIST 实务说明</a></li>
+</ol>
+
+<h3>3. 读图、标历史峰谷和当时预警各有检验</h3>
+<p><strong>读图</strong>用 LOESS 看总体形态。<strong>事后定峰谷</strong>可以用 Bry–Boschan 或 Harding–Pagan 的规则，要求峰谷交替，并约束最短阶段或周期长度。这是有明确文献的参照，本研究尚未套用完整算法。<strong>实时预警</strong>必须用每个历史时点已经公开的数据重跑。平滑图的内部点会使用其后数据，不能拿图上的高点证明当时能提前看出来。<a href="https://www.nber.org/books-and-chapters/cyclical-analysis-time-series-selected-procedures-and-computer-programs/programmed-selection-cyclical-turning-points">Bry 与 Boschan（1971）</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0304393201001088">Harding 与 Pagan（2002）</a></p>
+<div class="scroll" tabindex="0" role="region" aria-label="历史端点复核表"><table>
+<caption>对两个已知 DRAM 高位做只用当时数据的定点复核。表中是高位之后，局部拟合右端斜率首次转负的财季。</caption>
+<thead><tr><th scope="col">历史高位参照</th><th scope="col">5 季窗口</th><th scope="col">7 季窗口</th><th scope="col">9 季窗口</th></tr></thead>
+<tbody><tr><th scope="row">FY2018 Q4</th><td>FY2019 Q1</td><td>FY2019 Q2</td><td>FY2019 Q2</td></tr>
+<tr><th scope="row">FY2021 Q4</th><td>FY2022 Q2</td><td>FY2022 Q3</td><td>FY2022 Q4</td></tr></tbody>
+</table></div>
+<p>这两个已知高位的检测滞后为 1 至 4 个财季。它显示“线还向上”可能落后于真实价格拐点。这项定点测试未统计全历史误报。完整预警比较和股价样本外检验见<a href="#asp-backtest">十年回测</a>与<a href="#stock-fit">股价拟合</a>。</p>
+
+<h3>4. 现在怎么定性，什么证据会改变判断</h3>
+<ul>
+<li><strong>美光 ASP。</strong> 从 FY23 Q4 到 FY26 Q4 走了 12 季，DRAM 综合售价估算到低点的 7.0–8.7 倍，中途有回撤。末端在 5、7、9 季均向上，说明最新已披露阶段仍在上行。由于平滑有滞后，不能据此判断 11 月价格。高位之后若新披露 ASP 实际转跌，会重新定位；若连续两季下跌且行业同规格合同价同步走弱，确认更有力。</li>
+<li><strong>行业。</strong> NAND 的渠道现货、客户削单和机构合同价预测更早转弱；TrendForce 对 1Q27 整体 NAND 合同价预测为持平至下跌 5%。服务器 DRAM 有需求下修，但仍缺多个规格合同实绩一起转跌。优先补固定规格合同成交及提货，届时仍按 NAND 与服务器 DRAM 各自判断。<a href="https://www.trendforce.com/presscenter/news/20261119-13314.html">NAND 行业调查</a> · <a href="https://www.trendforce.com/presscenter/news/20261125-13321.html">DRAM 与 NAND 对照</a></li>
+<li><strong>股价。</strong> 11 月 25 日收盘较 10 月末低 32.0%。把 11 月快照放入敏感性检验，5／7／9 个月末端方向均为负，21 个月仍为正。可以确认中期回撤，长期顶点及其与经营数据的领先关系还没有足够历史事件可证。<a href="https://www.nasdaq.com/market-activity/stocks/mu/historical">Nasdaq 收盘价</a></li>
+</ul>
+<p class="note">用 <code>python3 MU/factcheck/plot_memory_cycle_curves.py --summarize</code> 复算窗口结果；去掉参数并安装 NumPy 与 Matplotlib 可重画报告图。<a href="../factcheck/plot_memory_cycle_curves.py">脚本</a> · <a href="../factcheck/results/micron_cycle_curves.json">窗口、上下界与历史端点结果</a>。</p>
+</section>
+
+<section id="long-cycle">
+<h2>放在过去十年的周期里看</h2>
+<p><strong>截至最新可比财季，美光处在 FY2023 低谷以来的第二段上行，景气已到历史高位，价格顶部仍待确认。</strong> 这一判断来自复苏的持续时间、累计 ASP 涨幅和合并毛利率。连续上涨的季度数也用于区分当前这段加速与 FY2024 开始的整轮复苏。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="美光跨周期对照">
+<table>
+<caption>财季口径。累计 ASP 按公司披露的环比幅度连乘，区间为文字披露映射后的估算范围。</caption>
+<thead><tr><th scope="col">历史位置</th><th scope="col">美光 DRAM ASP</th><th class="num" scope="col">GAAP 毛利率</th><th class="num" scope="col">库存天数</th><th scope="col">后续走势</th></tr></thead>
+<tbody>
+<tr><th scope="row">FY2018 Q4 高位</th><td>样本内先连涨 7 季，累计 +86% 至 +104%，本季持平</td><td class="num">61.0%</td><td class="num">96.3</td><td>随后连跌 5 季，累计 −60% 至 −54%</td></tr>
+<tr><th scope="row">FY2021 Q4 高位</th><td>连涨 3 季，累计 +29% 至 +36%</td><td class="num">47.3%</td><td class="num">94.1</td><td>随后连跌 8 季，累计 −62% 至 −54%</td></tr>
+<tr><th scope="row">FY2023 Q4 价格低点</th><td>上轮连续下跌的最后一季，次季回升</td><td class="num">−10.8%</td><td class="num">170.2</td><td>FY2024 起回升，FY2025 中间有回撤</td></tr>
+<tr><th scope="row">FY2026 Q4 本轮最新</th><td>FY2025 Q4 起连涨 5 季，累计 +302% 至 +340%</td><td class="num">86.8%</td><td class="num">129.2</td><td>最近披露的 ASP 环比仍涨，后续实绩待披露</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">库存天数按平均库存、单季 GAAP 销售成本与财季实际天数复算。FY2023 的库存减记会影响可比性。FY2018 上行的 7 季仅指本样本可见段，起点可能更早。<a href="../factcheck/data/micron_cycle_quarters.csv">FY2017–FY2026 逐季底表</a> · <a href="https://investors.micron.com/news/press-release/2018/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2018-09-20-2018/default.aspx">FY2018 Q4</a> · <a href="https://investors.micron.com/news/press-release/2021/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2021-09-28-2021/default.aspx">FY2021 Q4</a> · <a href="https://investors.micron.com/news/press-release/2023/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2023-09-27-2023/default.aspx">FY2023 Q4</a> · <a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm">FY2026 Q4</a></p>
+<p>从 FY2023 Q4 低点到 FY2026 Q4，复苏已走了 <strong>12 个季度</strong>，美光 DRAM 综合 ASP 约为低点的 <strong>7.0–8.7 倍</strong>。DRAM 在 FY2025 Q3 短暂回落，NAND 则在 FY2025 Q1–Q3 连跌三季。自 FY2025 Q4 起，两条线又连涨五季。以这段第二次上行为基准，NAND 累计上涨约 <strong>412%–451%</strong>。DRAM 与 NAND 的累计数使用各自上轮回落后的本品类均价基准，包含产品组合变化。高涨幅和高毛利率说明景气位置很高，历史涨幅与季度数无法给本轮划出一个固定顶部。</p>
+<p><strong>和旧周期最有用的区别在于价格方向。</strong> FY2018 Q4 的 DRAM 价格已走平，之后开始连续下跌。FY2021 Q4 的 DRAM 仍涨，随后一个季度才看见转负，因此那个高点也是后来确认的。本轮截至 9 月 3 日的美光 DRAM 和 NAND 综合售价仍同涨，11 月的行业证据已出现分化。TrendForce 预计 NAND 合同价先转弱、DRAM 仍偏紧。将当前归入高位扩张后段比称为已过峰更符合现有数据。<a href="https://www.trendforce.com/presscenter/news/20261125-13321.html">TrendForce 11 月 25 日展望</a></p>
+</section>
+
+<section id="cycle-regimes">
+<h2>机器学习复核长期周期位置</h2>
+<p><strong>DRAM 最接近历史上的上行状态，涨幅已超出训练样本。NAND 的价格与库存组合也超出了历史状态覆盖。</strong> 聚类给出历史相似度。它无法判断还剩几个季度，也无法仅凭极端涨幅判定已过顶。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="历史周期与最新四季动量对照">
+<table>
+<caption>美光综合 ASP，财季口径。滚动四季环比连乘，库存为四季间的天数变化。</caption>
+<thead><tr><th scope="col">对照期</th><th class="num" scope="col">DRAM 四季累计</th><th class="num" scope="col">NAND 四季累计</th><th class="num" scope="col">合并库存天数变化</th></tr></thead>
+<tbody>
+<tr><th scope="row">FY2018 Q4 高位</th><td class="num">+24.7%</td><td class="num">−24.6%</td><td class="num">+3.3 天</td></tr>
+<tr><th scope="row">FY2021 Q4 高位</th><td class="num">+25.6%</td><td class="num">−1.7%</td><td class="num">−41.2 天</td></tr>
+<tr><th scope="row">FY2023 Q4 低位</th><td class="num">−48.0%</td><td class="num">−57.5%</td><td class="num">+31.1 天</td></tr>
+<tr><th scope="row">FY2026 Q4 留出样本</th><td class="num">+277.3%</td><td class="num">+392.3%</td><td class="num">+5.1 天</td></tr>
+</tbody>
+</table>
+</div>
+<p>训练只用截至 FY2025 Q3 的数据，DRAM 有 31 个、NAND 有 26 个有效滚动窗口。以四季 ASP 累计对数变动和同期库存天数变化做两个特征，分别用训练样本的中位数和四分位距标准化，再用 K-means 拟合三种历史状态。FY2025 Q4 起留出，不参与拟合。两类产品共享合并库存指标。每条历史序列有重叠窗口，窗口数不能解读成独立周期数。</p>
+<ul>
+<li><strong>DRAM。</strong> FY2026 Q4 与 FY2018 Q4 同属主模型中四季 ASP 增长最高的一组。最新四季累计涨 277.3%，远超训练窗口可比报价中的最高涨幅 75.9%。判断整个价格与库存组合是否超出历史距离时，三类模型和四类模型结果不同，因此仅用价格维度超历史作为稳健结论。</li>
+<li><strong>NAND。</strong> FY2026 Q4 离最近历史状态的距离为 3.55，训练期最大距离为 1.72。将窗口改为三季、分成四类或改变文字区间取值，仍超出历史距离。主模型跳过包含 FY2024 Q2 单边报价的窗口。假设该季为 +30%（披露下限）或 +50%（敏感性假设），恢复这段历史后，训练期最高累计涨幅约为 102%–133%，仍低于本轮 392.3%，最新组合仍超出历史距离。这里的距离只作模型诊断。</li>
+</ul>
+<p class="note">范围为美光综合售价，受产品组合影响。统计截至 FY2026 Q4，实际期末 2026-09-03。<a href="../factcheck/data/micron_cycle_quarters.csv">原始底表</a> · <a href="../factcheck/fit_memory_cycle_regimes.py">模型脚本</a> · <a href="../factcheck/results/micron_cycle_regimes.json">历史归类和敏感性</a></p>
+</section>
+
+<section id="contracts">
+<h2>三季度合同价继续涨，涨幅已低于年初</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="季度合同价数据表">
+<table>
+<caption>固定规格合同均价环比。各季均为已结束自然季度的机构估计，数据更新于 2026-11-06。</caption>
+<thead><tr><th scope="col">产品规格</th><th class="num" scope="col">1Q26</th><th class="num" scope="col">2Q26</th><th class="num" scope="col">3Q26</th><th class="num" scope="col">3Q26 指数</th></tr></thead>
+<tbody>
+<tr><th scope="row">服务器 DDR5 RDIMM 64GB</th><td class="num">+106.0%</td><td class="num">+45.9%</td><td class="num">+18.3%</td><td class="num">355.6</td></tr>
+<tr><th scope="row">3.84TB NVMe 企业 SSD</th><td class="num">+110.0%</td><td class="num">+40.5%</td><td class="num">+19.8%</td><td class="num">353.5</td></tr>
+<tr><th scope="row">1TB NVMe 无 DRAM 客户端 SSD</th><td class="num">+126.1%</td><td class="num">+44.2%</td><td class="num">+29.5%</td><td class="num">422.2</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">指数以各产品 4Q25 = 100 为基期，逐季连乘并舍入。例如 RDIMM 为 100 × 2.060 × 1.459 × 1.183 = 355.6。美元均价及这些规格的 4Q26／1Q27 数字需订阅。<a href="https://dir.counterpointresearch.com/memory/dram/server/64gb-rdimm-ddr5">Counterpoint RDIMM</a> · <a href="https://dir.counterpointresearch.com/memory/nand/server/3-84tb-nvme-essd">企业 SSD</a> · <a href="https://dir.counterpointresearch.com/memory/nand/pc/1tb-nvme-dram-less-cssd">客户端 SSD</a></p>
+<p>三季度其他容量的服务器 DDR5 RDIMM 合同价也有上涨，96GB 环比 +16.2%，128GB +11.9%。涨幅随规格而异。<a href="https://dir.counterpointresearch.com/memory/dram/server">Counterpoint 服务器 DRAM</a></p>
+
+<h3>四季度到明年初的最新证据</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="四季度及明年初行业证据表">
+<table>
+<thead><tr><th scope="col">范围</th><th scope="col">4Q26</th><th scope="col">1Q27／2027</th></tr></thead>
+<tbody>
+<tr><th scope="row">服务器 DDR5 RDIMM</th><td>11 月 4 日调查仍显示合同价上升，涨幅因容量而异。固定 64GB 规格的当季结算未核实。 <a href="https://www.trendforce.com/research/download/RP261104XL">TrendForce</a></td><td>11 月 25 日报告指出中国云厂削减部分服务器 DRAM 需求，并下修 2027 年合同价涨幅预期。公开摘要未给 64GB 的 1Q27 环比。 <a href="https://www.trendforce.com/research/download/RP261125ZA">TrendForce</a></td></tr>
+<tr><th scope="row">企业 SSD</th><td>10 月 30 日行业报告给出类别合同价上涨 15%–20% 的估计，北美需求支持涨价，中国买家抵触涨价。 <a href="https://www.trendforce.com/research/download/RP261030MH">TrendForce</a></td><td>11 月 25 日报告指出增单集中于北美 AI 买家，中国云厂削减采购。缺固定 3.84TB 规格的环比预测及结算。 <a href="https://www.trendforce.com/research/download/RP261125QD">TrendForce</a></td></tr>
+<tr><th scope="row">整体 NAND</th><td>9 月 30 日预测 +15%–20%，11 月 19 日下修至 +8%–13%，区间两端各降 7 个百分点。 <a href="https://www.trendforce.com/presscenter/news/20260930-13258.html">9 月预测</a> · <a href="https://www.trendforce.com/presscenter/news/20261119-13314.html">11 月修订</a></td><td>11 月 19 日预测 1Q27 合同价环比 −5% 至 0%，并预计 2Q27 跌势扩散至各类产品。 <a href="https://www.trendforce.com/presscenter/news/20261119-13314.html">TrendForce</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>整体 NAND 的预测涵盖企业、客户端和其他产品，3.84TB 企业 SSD 有自己的议价与客户结构。11 月最新调查支持企业 SSD 涨价动力减弱，具体转跌季度仍待核实。NAND 的供给与库存机制见<a href="../../行业研究/NAND/reports/cycle.html">行业周期研究</a>。</p>
+</section>
+
+<section id="spot">
+<h2>现货已经回落，NAND 跌得更深</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="同规格现货报价数据表">
+<table>
+<caption>TrendForce／DRAMeXchange 同规格公开现货报价，美元。两次快照均为对应页面子表的 14:40（北京时间）。</caption>
+<thead><tr><th scope="col">报价项目</th><th class="num" scope="col">2026-10-19</th><th class="num" scope="col">2026-11-16</th><th class="num" scope="col">11-16 高低区间</th><th class="num" scope="col">期间变化</th></tr></thead>
+<tbody>
+<tr><th scope="row">DDR5 RDIMM 32GB 4800/5600（每条）</th><td class="num">2,165</td><td class="num">1,865</td><td class="num">1,750–2,000</td><td class="num">−13.9%</td></tr>
+<tr><th scope="row">512Gb TLC（Wafer Spot 报价项）</th><td class="num">18.592</td><td class="num">14.238</td><td class="num">12.000–19.000</td><td class="num">−23.4%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">变化 = 11-16 均价 ÷ 10-19 均价 − 1。512Gb TLC 延用来源的容量报价项目，整片物理晶圆价格不在此表。<a href="../factcheck/data/price_snapshot_2026-10-27.json">10 月存档</a> · <a href="https://www.trendforce.com/price/dram/module_spot">DRAM 现货</a> · <a href="https://www.trendforce.com/price/flash/flash_spot">NAND 现货</a></p>
+<p>11 月 25 日的独立文章还将 13.786 美元的 512Gb TLC 读数标为 11 月 16 日，与行情子表同日的 14.238 美元不同。上表采用与 10 月存档相同的行情子表口径。两份公开来源都指向下跌，精确的最新价仍有出处冲突。<a href="https://www.trendforce.com/news/2026/11/25/insights-memory-spot-price-update-ddr4-ddr3-bear-the-brunt-of-weak-consumer-demand-mainstream-ddr4-down-1-61/">TrendForce 11 月 25 日文章</a></p>
+</section>
+
+<section id="regression">
+<h2>线性回归复核周期位置</h2>
+<p>把<strong>合同价涨幅是否减速</strong>和<strong>近期现货价格是否下行</strong>作为两个问题分别拟合。合同数据截至 2026 年三季度，现货报价截至 11 月 16 日。机构对 4Q26 和 2027 年的预测仅作外部对照。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="固定规格合同价回归表">
+<table>
+<caption>对合同均价的季度环比涨幅做最小二乘回归。每个规格只有 3 个自然季度，斜率单位为百分点／季度。</caption>
+<thead><tr><th scope="col">规格</th><th class="num" scope="col">1Q26</th><th class="num" scope="col">2Q26</th><th class="num" scope="col">3Q26</th><th class="num" scope="col">回归斜率</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://dir.counterpointresearch.com/memory/dram/server/64gb-rdimm-ddr5">64GB DDR5 RDIMM</a></th><td class="num">+106.0%</td><td class="num">+45.9%</td><td class="num">+18.3%</td><td class="num">−43.85</td></tr>
+<tr><th scope="row"><a href="https://dir.counterpointresearch.com/memory/dram/server/96gb-rdimm-ddr5">96GB DDR5 RDIMM</a></th><td class="num">+112.4%</td><td class="num">+43.2%</td><td class="num">+16.2%</td><td class="num">−48.10</td></tr>
+<tr><th scope="row"><a href="https://dir.counterpointresearch.com/memory/dram/server/128gb-rdimm-ddr5">128GB DDR5 RDIMM</a></th><td class="num">+96.6%</td><td class="num">+41.8%</td><td class="num">+11.9%</td><td class="num">−42.35</td></tr>
+<tr><th scope="row"><a href="https://dir.counterpointresearch.com/memory/nand/server/3-84tb-nvme-essd">3.84TB 企业 SSD</a></th><td class="num">+110.0%</td><td class="num">+40.5%</td><td class="num">+19.8%</td><td class="num">−45.10</td></tr>
+<tr><th scope="row"><a href="https://dir.counterpointresearch.com/memory/nand/server/7-68tb-nvme-essd">7.68TB 企业 SSD</a></th><td class="num">+109.1%</td><td class="num">+49.5%</td><td class="num">+20.0%</td><td class="num">−44.55</td></tr>
+<tr><th scope="row"><a href="https://dir.counterpointresearch.com/memory/nand/pc/1tb-nvme-dram-less-cssd">1TB 无 DRAM 客户端 SSD</a></th><td class="num">+126.1%</td><td class="num">+44.2%</td><td class="num">+29.5%</td><td class="num">−48.30</td></tr>
+</tbody>
+</table>
+</div>
+<p>三季度六个规格的环比均为正，回归斜率均为负，支持<strong>合同价上涨、涨幅收窄</strong>。三点等间隔回归的斜率等于（3Q26 涨幅 − 1Q26 涨幅）÷ 2，容易受一季度暴涨影响。以 64GB 为例，只看二至三季度，降速是 27.6 个百分点，弱于三点拟合的 43.85 个百分点。几条规格共享市场因素，不能当作独立的周期观察。两类产品斜率有重叠，无法凭这张表判定哪边先跌。</p>
+
+<div class="scroll" tabindex="0" role="region" aria-label="现货回归及样本窗口比较">
+<table>
+<caption>对美元现货价取自然对数，以实际相隔天数 ÷ 7 作时间变量。每周等效变动为 100 × (e<sup>斜率</sup> − 1)。</caption>
+<thead><tr><th scope="col">规格及窗口</th><th scope="col">原始报价（2026 年，月-日）</th><th class="num" scope="col">每周等效变动</th></tr></thead>
+<tbody>
+<tr><th scope="row">32GB RDIMM，近四周</th><td>10-19 2,165；11-02 2,025；11-09 1,950；11-16 1,865</td><td class="num">−3.62%</td></tr>
+<tr><th scope="row">32GB RDIMM，加入 9 月快照</th><td>加入 09-07 1,900，共 5 点</td><td class="num">+0.02%</td></tr>
+<tr><th scope="row">512Gb TLC，全部 3 点</th><td>08-31 20.708；10-19 18.592；11-16 14.238</td><td class="num">−3.14%</td></tr>
+<tr><th scope="row">256Gb TLC，同期对照 3 点</th><td>08-31 16.808；10-19 18.365；11-16 18.142</td><td class="num">+0.76%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">8–10 月历史快照及 11-16 原始报价见<a href="#spot">现货证据</a>。RDIMM 的 11-02、11-09 来自 <a href="https://memorypricetracker.com/products/server-memory/">Memory Price Tracker 留存的 TrendForce 快照</a>。同源的 256Gb TLC 见 <a href="https://www.trendforce.com/price/flash/flash_spot">TrendForce NAND 报价表</a>。</p>
+<p><strong>周期判断。</strong> RDIMM 是秋季涨到高位后的短期回落，加入 9 月后斜率接近零。512Gb TLC 的走弱持续更久，但 256Gb 同期斜率仍为正，不能推广到所有 NAND 规格。结合 NAND 合同价预测下修和企业 SSD 削单，NAND 的转弱证据更强。当前数据足以复核涨势降温，尚无法识别精确峰值、估计周期长度或外推合同价转负的季度。本轮不以小样本显著性检验确认拐点。</p>
+</section>
+
+<section id="micron">
+<h2>对美光盈利预期的影响</h2>
+<p><strong>暂按 NAND 先承压、服务器 DRAM 继续支撑来跟踪。</strong> NAND 有现货回落、买家削单和合同价预测下修三个信号。服务器 DRAM 已有现货回落和个别需求调降，但仍缺同规格合同价实际转跌、提货普遍减弱的证据。32GB 现货和 64GB 合同来自不同规格与渠道，这两条线不能合成一个价格，也无法从价差定量推导美光 ASP。</p>
+<ol>
+<li><strong>NAND 转弱确认。</strong> 跟 1Q27 企业与客户端 SSD 分规格的实际合同价，核对北美增单能否抵消中国云厂削单。若企业合同价仍涨，压力主要体现在消费端与渠道。</li>
+<li><strong>DRAM 判断下修条件。</strong> 跟 64GB、96GB、128GB 固定规格合同价及客户提货。若多个规格连续议价停涨或转跌，并伴随交期缩短或提货走弱，下修服务器 DRAM 对美光的涨价贡献；仅有现货回落时保留观察。</li>
+<li><strong>12 月财报验证。</strong> 美光按美东 12 月 17 日盘后、北京时间 12 月 18 日凌晨公布 FY2027 Q1。分开看 DRAM 与 NAND 的 bit 出货、ASP 和管理层对未来季度的看法。若综合 DRAM ASP 仍涨，还要核对产品组合是否贡献了上涨。财季与自然季度分别对照。 <a href="https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx">下次财报公告</a> · <a href="https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx">上次财报</a></li>
+</ol>
+</section>
+
+<section id="asp-backtest">
+<h2>美光十年量价回测</h2>
+<p><strong>样本外结果支持用简单规则跟踪，机器学习尚未显示稳定的预警增量。</strong> 截至 2026-11-25，公开财报底表覆盖 FY2017–FY2026。最后一季实绩为 2026-09-30 公布的 FY2026 Q4。这一轮判断的是美光各技术产品的综合售价，里面也有产品组合的影响。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="十年财报数据覆盖">
+<table>
+<caption>来源覆盖和可验证标签。期间为美光财季。</caption>
+<thead><tr><th scope="col">系列</th><th class="num" scope="col">ASP 方向</th><th class="num" scope="col">可转成数值特征</th><th class="num" scope="col">bit 出货</th><th class="num" scope="col">两季标签</th><th scope="col">历史下行起点</th></tr></thead>
+<tbody>
+<tr><th scope="row">美光 DRAM</th><td class="num">40 / 40</td><td class="num">40 / 40</td><td class="num">40 / 40</td><td class="num">38</td><td>FY19 Q1、FY20 Q4、FY22 Q1</td></tr>
+<tr><th scope="row">美光 NAND</th><td class="num">38 / 40</td><td class="num">37 / 40</td><td class="num">40 / 40</td><td class="num">37</td><td>FY18 Q1、FY18 Q4、FY20 Q4、FY22 Q3、FY25 Q1</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">合并库存和单季 GAAP 销售成本均覆盖 40 季。平均库存天数按期初期末均值 ÷ 单季成本 × 实际财季天数计算，FY20 和 FY26 的第四季为 98 天。底表保留每季财报日、出处和量价披露口径。<a href="../factcheck/data/micron_cycle_quarters.csv">逐季数据与来源</a> · <a href="https://investors.micron.com/financials/quarterly-results/">美光季度财报档案</a></p>
+<p>FY17 Q1、Q2 未核到同口径 NAND ASP，Q2 演示的 Non-Volatile ASP 包含 3D XPoint。FY24 Q2 NAND 只披露上涨超过 30%，足以标方向，缺数值上界。对「低个位数」这类措辞，主回测用约定区间的中点，例如 1%–3% 取 2%，再分别用上下界复跑。FY20 Q1 产品归类调整、FY21 Q2 库存重分类处跳过特征断点。<a href="https://investors.micron.com/static-files/a113fe36-d904-4539-ab00-f143d0f7a86e">FY17 Q2 演示</a> · <a href="https://investors.micron.com/static-files/1a8d6c22-3b89-4806-930c-d30cbcd270d5">FY24 Q2 书面发言</a></p>
+<h3>回测方法和结果</h3>
+<p>每次财报发布时，预测随后两个财季的 ASP 是否都环比下降。在每个历史时点，训练集只用当时已公布且两季标签已兑现的数据，至少 12 条已知标签且含两个类别。动量＋库存规则在 ASP 涨幅下滑且库存天数环比上升时发信号。逻辑回归用本季 ASP 环比、环比涨幅变化、库存天数变化三个变量，训练窗内标准化，固定 L2 惩罚和 0.5 阈值。各方法在相同可用季度上比较。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="模型样本外成绩">
+<table>
+<caption>主回测首个计分季度为 DRAM FY2021 Q1、NAND FY2021 Q3，均至 FY2026 Q2。命中、误报、漏报按季度计，提前命中按独立下行事件计。</caption>
+<thead><tr><th scope="col">业务及方法</th><th class="num" scope="col">计分季度</th><th class="num" scope="col">命中</th><th class="num" scope="col">误报</th><th class="num" scope="col">漏报</th><th class="num" scope="col">提前命中</th></tr></thead>
+<tbody>
+<tr><th scope="row">DRAM · 方向延续</th><td class="num">21</td><td class="num">6</td><td class="num">4</td><td class="num">1</td><td class="num">0 / 1</td></tr>
+<tr><th scope="row">DRAM · 动量＋库存</th><td class="num">21</td><td class="num">4</td><td class="num">2</td><td class="num">3</td><td class="num">0 / 1</td></tr>
+<tr><th scope="row">DRAM · 逻辑回归</th><td class="num">21</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">0 / 1</td></tr>
+<tr><th scope="row">NAND · 方向延续</th><td class="num">18</td><td class="num">5</td><td class="num">5</td><td class="num">2</td><td class="num">0 / 2</td></tr>
+<tr><th scope="row">NAND · 动量＋库存</th><td class="num">18</td><td class="num">3</td><td class="num">2</td><td class="num">4</td><td class="num">1 / 2</td></tr>
+<tr><th scope="row">NAND · 逻辑回归</th><td class="num">18</td><td class="num">4</td><td class="num">6</td><td class="num">3</td><td class="num">1 / 2</td></tr>
+</tbody>
+</table>
+</div>
+<p>一个事件是从持平或上涨转入至少连续两季下跌。首次跌价前一份财报触发才计提前命中。DRAM 的三个规则都漏掉 FY22 Q1 起点；NAND 的动量＋库存和逻辑回归都漏掉 FY22 Q3，但在 FY24 Q4 提醒了下一次跌价，比 FY25 Q1 财报早 <strong>84 天</strong>。用区间上界时，NAND 逻辑回归会额外命中 FY22 Q3，季度误报也从 6 次增到 7 次。改变回测起点或排除 FY23 主要库存减记及其滞后影响，主判断维持。<a href="../factcheck/results/micron_cycle_walk_forward.json">逐季样本外预测与敏感性</a> · <a href="../factcheck/backtest_memory_cycle.py">复算脚本</a></p>
+<h3>最近一季怎么读</h3>
+<p>FY26 Q4 美光 DRAM ASP 环比仍涨高十位数百分比，NAND 仍涨约 30%，但上一季分别涨低 60% 和中 80% 区间。同时合并库存天数由约 <strong>119.7 天</strong>升到 <strong>129.2 天</strong>。两条线都触发了「涨势放慢＋库存天数上升」观察信号。下一份财报可先核对该信号有没有延续。两季跌价标签仍待实际结果，现有样本无法校准见顶概率。<a href="https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf">FY26 Q4</a> · <a href="https://investors.micron.com/static-files/631b1a32-5537-46ae-8f40-82e42fc79dfe">FY26 Q3</a></p>
+<p class="note">行业侧已核实 64GB RDIMM、3.84TB 企业 SSD 的公开同规格合同实绩估计各 3 季。服务器 DIMM 月度、企业 SSD 季度和 HBM 有专项数据产品，十年可比起点未核实。价格范围见<a href="#contracts">行业报价表</a>。行业报价与美光 ASP 各自保留。<a href="https://www.trendforce.com/membership/DRAMeXchange">行业数据覆盖</a></p>
+</section>
+
+<section id="stock-lead">
+<h2>股价是否提前内存售价下跌</h2>
+<p class="lead"><strong>股价可以领先几个月，领先时间随产品和周期变化。</strong> 本轮截至 11 月 25 日，美光相对 6 月最高月末收盘价回撤 <strong>47.9%</strong>，但截至 9 月 3 日的最新公司实际售价仍上涨。当前最先兑现的是涨幅放缓、部分现货走弱和 2027 年行业预期下修。美光 DRAM 实际售价持续下跌尚未确认。</p>
+
+<h3>历次股价高点与美光售价首次下跌</h3>
+<p>扫描十年财报，按产品找出从上涨或持平转为<strong>连续两季环比下跌</strong>的起点。取首个跌价季期末所在月份前后各 6 个月中最高的 MU 月末收盘，与期末和财报公开日各比较一次。前后各 4 个月的结果也列出。正数表示股价高点在前，负数表示股价高点在后。该配对使用后来数据描述历史，经营端只能定位到一个财季，季内确切跌价日未披露。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="股价高点与售价转跌的历史时间差">
+<table>
+<caption>美光公司综合售价与 Nasdaq 月末收盘，单位为自然日。2026 年 11 月月内收盘未参加历史配对。</caption>
+<thead><tr><th scope="col">产品与首跌财季</th><th scope="col">首跌财季期末／公布</th><th scope="col">窗口内最高月末</th><th scope="col">领先期末／公布<br>±6 个月</th><th scope="col">领先期末／公布<br>±4 个月</th></tr></thead>
+<tbody>
+<tr><th scope="row">DRAM FY2019 Q1</th><td>2018-11-29／12-18</td><td>2018-05-31</td><td>+182／+201</td><td>+121／+140</td></tr>
+<tr><th scope="row">DRAM FY2020 Q4</th><td>2020-09-03／09-29</td><td>2021-02-26</td><td>−176／−150</td><td>−148／−122</td></tr>
+<tr><th scope="row">DRAM FY2022 Q1</th><td>2021-12-02／12-20</td><td>2021-12-31</td><td>−29／−11</td><td>−29／−11</td></tr>
+<tr><th scope="row">NAND FY2018 Q1</th><td>2017-11-30／12-19</td><td>2018-05-31</td><td>−182／−163</td><td>−119／−100</td></tr>
+<tr><th scope="row">NAND FY2018 Q4</th><td>2018-08-30／09-20</td><td>2018-05-31</td><td>+91／+112</td><td>+91／+112</td></tr>
+<tr><th scope="row">NAND FY2020 Q4</th><td>2020-09-03／09-29</td><td>2021-02-26</td><td>−176／−150</td><td>−148／−122</td></tr>
+<tr><th scope="row">NAND FY2022 Q3</th><td>2022-06-02／06-30</td><td>2021-12-31</td><td>+153／+181</td><td>+94／+122</td></tr>
+<tr><th scope="row">NAND FY2025 Q1</th><td>2024-11-28／12-18</td><td>2024-06-28</td><td>+153／+173</td><td>+120／+140</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>2018 年和 2024 年最能说明这次看到的背离。</strong> 2018 年 5 月末股价见高，DRAM 随后一季持平，再下一季首次转跌，首跌季期末相距 6 个月，股价也早于该季开始约 3 个月。2024 年 6 月末股价见高，到 8 月末已跌 26.8%，同一个 8 月末结束的财季 NAND 仍上涨，随后一季才转跌。与此同时，DRAM 继续涨了两季，之后也只跌一季就回升。2021 年末则是反例，DRAM 首次跌价已在 12 月 20 日公开，股价 12 月 31 日仍创该配对窗口的最高月末收盘。</p>
+<p>两个窗口的先后方向一致。DRAM 有 1／3 次股价在前，NAND 有 3／5 次。各行可能共享同一次股市转折，边界月份的最高收盘也可能落入相邻阶段。这些计数用于展示历史上确有领先和滞后两种情况，无法换算成本轮见顶概率。<a href="https://www.nasdaq.com/market-activity/stocks/mu/historical">Nasdaq 行情</a> · <a href="../factcheck/data/micron_cycle_quarters.csv">逐季原始披露</a> · <a href="../factcheck/verify_memory_stock_lead.py">复算脚本</a> · <a href="../factcheck/results/micron_memory_stock_lead.json">逐次结果</a></p>
+
+<h3>从股价信号出发的检验</h3>
+<p>再换一个角度，只用当时的月末行情触发预警。月末首次跌破过去 12 个完整月最高月末收盘的 20%、25% 或 30% 门槛后，同门槛 6 个月内不重复报警。检验随后 6 个日历月内是否出现新的连续两季跌价起点，另外观察其后 3 个完整月的收盘价先距信号日下跌 15%、先反弹 15%，还是两者都未发生。分别等到观察窗走完再计分。</p>
+<p>历史上三个回撤门槛分别有 <strong>5／5、3／3、1／4</strong> 次随后出现至少一种产品的跌价起点。20% 组的 5 次预警中，三个月内股价先再跌的有 2 次，先反弹的也有 2 次，另 1 次未触及任一门槛。偶尔出现经营转折，与还能预测下一段股价是两个不同问题。计数对门槛敏感，而且样本有限。本轮 2026 年 7 月末已触发 20% 和 25% 预警，随后 8 月末较 7 月末先反弹 16.5%，9 月末进一步反弹，进入 10 月后才再跌。最新 11 月读数仍是月内快照，经营预警也尚未走完观察窗。<a href="../factcheck/data/micron_cycle_stock_monthly.csv">月末行情底表</a> · <a href="../factcheck/results/micron_memory_stock_lead.json">各门槛结果</a></p>
+
+<h3>本轮的背离怎么解释</h3>
+<p>6 月末收盘 <strong>1,154.29 美元</strong>，11 月 25 日 <strong>601.25 美元</strong>。两次股价之间，截至 9 月 3 日的美光实际 ASP 仍在涨，DRAM 涨幅从前一季约六成放缓至接近两成，NAND 从约八成半放缓至约三成。9 月 30 日管理层仍预计 FY2027 Q1 营收和调整后每股收益再创新高。到 11 月，部分同规格现货已回落。TrendForce 下调 2027 年 DRAM 合约涨幅预期，仍预计供给偏紧，并预计 NAND 合约价在 2027 年一季度开始走弱。<a href="https://nz.finance.yahoo.com/quote/MU/history/">两日收盘交叉核对</a> · <a href="https://investors.micron.com/static-files/631b1a32-5537-46ae-8f40-82e42fc79dfe">美光 FY2026 Q3</a> · <a href="https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf">美光 FY2026 Q4</a> · <a href="#spot">现货快照</a> · <a href="https://www.trendforce.com/presscenter/news/20261125-13321.html">TrendForce 最新展望</a></p>
+<p><strong>过去已经签订和正在交付的订单可以继续抬高当季售价，股价同时可以下调对下一年利润和高利润能持续多久的预期。</strong> 涨价只要比原先期待的慢，未来盈利预估或投资者愿付的估值倍数就可能下降。11 月市场还出现了 AI 与半导体股共同抛售，跌幅也包含板块因素。现有证据可解释为什么两者能同时发生，无法量化各原因对 MU 跌幅的贡献。2027 年 NAND 先转弱的外部证据比 DRAM 强。若新一季财报仍涨但指引和同规格合约价继续放缓，证据指向景气减速。若美光 ASP 与同规格合约价先后转跌，且持续多个观察期，才能进一步确认经营转折。美光下次财报电话会为美国时间 12 月 17 日。<a href="https://www.kiplinger.com/investing/stocks/nasdaq-dives-1-261-points-as-anthropic-ai-stocks-sink-stock-market-today">11 月板块行情报道</a> · <a href="https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx">美光财报日历</a></p>
+</section>
+
+<section id="stock-fit">
+<h2>内存周期能否预测美光股价</h2>
+<p><strong>在这次样本外检验里，内存周期指标未稳定改善美光股价涨跌幅预测。</strong> 预测目标是财报后 63 或 126 个交易日的价格收益。把 DRAM 和 NAND 的四季累计 ASP 变动、同期库存天数变化作为输入，跟不预测价格变动、历史平均收益、只用股价动量比较。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="美光股价样本外误差">
+<table>
+<caption>平均绝对误差，单位为百分点，越低越好。各列内的模型使用同一组样本。</caption>
+<thead><tr><th scope="col">模型</th><th class="num" scope="col">MU 63 日 · 17 次</th><th class="num" scope="col">MU 126 日 · 15 次</th><th class="num" scope="col">相对 QQQ 63 日 · 17 次</th><th class="num" scope="col">相对 QQQ 126 日 · 15 次</th></tr></thead>
+<tbody>
+<tr><th scope="row">零收益</th><td class="num">32.05</td><td class="num">74.08</td><td class="num">23.10</td><td class="num">51.93</td></tr>
+<tr><th scope="row">历史平均</th><td class="num">31.82</td><td class="num">71.42</td><td class="num">23.93</td><td class="num">53.33</td></tr>
+<tr><th scope="row">股价动量</th><td class="num">35.67</td><td class="num">72.18</td><td class="num">27.56</td><td class="num">54.61</td></tr>
+<tr><th scope="row">内存周期</th><td class="num">35.35</td><td class="num">75.49</td><td class="num">26.45</td><td class="num">56.85</td></tr>
+<tr><th scope="row">动量＋内存周期</th><td class="num">39.52</td><td class="num">77.44</td><td class="num">29.09</td><td class="num">59.20</td></tr>
+</tbody>
+</table>
+</div>
+<p>仅用内存周期，63 日方向猜中 11 / 17，历史平均基准为 8 / 17。这 17 次中实际有 11 次上涨，全部预测上涨也能猜中 11 次。看 126 日则分别为 7 / 15 和 9 / 15。把 63 日主样本截在 FY2025 Q3，内存周期误差仍为 19.96 个百分点，高于历史平均的 18.73。把 FY2024 Q2 NAND 的单边披露按 +30% 或 +50% 补作敏感性，63 日计分样本增至 21 次，内存周期误差仍高于同样本的零变动和历史平均基准。</p>
+<p><strong>价格与经营周期可以错开。</strong> Nasdaq 记录 FY2026 Q4 财报后首个交易日（10 月 1 日）收盘为 1,097.39 美元，11 月 25 日收盘为 601.25 美元，期间回落 45.2%。这个阶段尚无下一份美光财报可确认经营拐点，股价变动也可能反映未来盈利与市场愿给的估值倍数变化。若要估股价区间，应另外设未来 EPS 与估值倍数情景。<a href="https://www.nasdaq.com/market-activity/stocks/mu/historical">Nasdaq MU 行情</a> · <a href="https://finance.yahoo.com/quote/MU/history/">11 月 25 日收盘交叉核对</a></p>
+<p class="note">行情样本为 2016-12-01 至 2026-11-25 的 Nasdaq 日收盘价，价格收益不含股息。建模起点取财报公开后的下一交易日收盘，训练只用此时已走完的收益窗口，至少 12 条。岭回归固定 L2 系数 4，按训练期标准化。相对 QQQ 以两者价格涨跌因子之比减一计。63 日计分财季为 FY2021 Q3 至 FY2026 Q3 的可用观测。财季和收益窗口数有限，126 日窗口相互重叠。<a href="https://www.nasdaq.com/market-activity/etf/qqq/historical">Nasdaq QQQ 行情</a> · <a href="../factcheck/data/micron_cycle_event_prices.csv">逐财季行情</a> · <a href="../factcheck/fit_memory_cycle_stock.py">复算脚本</a> · <a href="../factcheck/results/micron_cycle_stock.json">逐次结果</a></p>
+</section>
+
+<section id="verification">
+<h2>本轮核验</h2>
+<p>2026-11-27。复算股价回撤、八个 ASP 首跌事件的期末与披露日差值、三组股价预警门槛与样本成熟时间。历史领先有反例，预警样本小且对门槛敏感。新一季实际 ASP 与同规格当季合同结算仍待披露。<a href="#stock-lead">股价与售价转折核验</a>。</p>
+<p>2026-11-27。补齐数据覆盖、方法文献、两次历史单边回放及 ASP 端点取值复核。回放展示滞后，未统计全历史误报或验证实时峰值预测。<a href="#cycle-methodology">结论与研究过程</a>。</p>
+<p>2026-11-27。复核月度取点、指数连乘、拟合线末端方向和窗口敏感性。图在正文离线显示，股价部分月快照明确标出。<a href="#cycle-curves">十年拟合曲线</a>。</p>
+<p>2026-11-26。已核对两只证券的样本交易日、财报后取价、训练目标可知时间及误差复算。公开行情截至 2026-11-25。样本外收益估计未证明可用作目标价。<a href="#stock-fit">股价拟合</a>。</p>
+<p>2026-11-26。已复跑历史状态拟合，核对留出边界、四季数值和敏感性。样本外价格量级的超出较稳健，DRAM 联合距离对模型结构敏感，未估计峰值时点。<a href="#cycle-regimes">机器学习拟合</a>。</p>
+<p>2026-11-26。按可见价格段复算累计变动和持续季度，与过去两轮高位对照。用原始财报核对所列 GAAP 毛利率，库存天数沿用同口径复算。<a href="#long-cycle">十年周期位置</a>。</p>
+<p>2026-11-25。核对了第三方已结束季度估计、行业预测发布时间与修订、现货规格与子表报价日期，复算价格指数、涨幅修订和同规格现货变动。<a href="#contracts">合同证据</a> · <a href="#spot">现货证据</a> · <a href="#micron">美光验证条件</a></p>
+<p>缺口包括固定规格的美元合同价和 4Q26／1Q27 结算、客户实际提货量，以及美光分规格 ASP。回归已用 <code>MU/factcheck/verify_memory_cycle_regression.py</code> 复算，样本和窗口限制见<a href="#regression">线性回归</a>。十年回测已经核对披露时点、两季标签成熟时间、方向与区间的处理，并复跑区间端点、回测起点和库存减记敏感性。DRAM 和 NAND 样本外可计分的独立起点分别为 1 次、2 次，模型验证仍属探索，尚不足以确认行业合同价见顶或给出美光盈利预测。美光 HTML 主入口待补建，旧 Markdown 入口保留历史研究。已检查桌面、窄屏横向滚动容器及打印排版。本页核心内容可离线阅读。</p>
+</section>
+</main>
+</body>
+</html>

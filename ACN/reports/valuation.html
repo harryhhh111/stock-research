@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accenture｜估值与反证</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+.result-table { table-layout:fixed }
+.result-table th:first-child { width:25% }
+.result-table th:nth-child(2), .result-table th:nth-child(3) { width:17% }
+.result-table td:nth-child(2), .result-table td:nth-child(3) { white-space:nowrap }
+.result-table small { display:block; font-size:inherit; color:var(--muted) }
+#investment-decision { margin-top:2rem; padding:1rem; border:1px solid var(--edge); border-left:4px solid #367784; border-radius:8px }
+#investment-decision h2 { margin:.1rem 0 .6em }
+#investment-decision dl { margin:0 }
+#investment-decision dt { font-weight:700 }
+#investment-decision dd { margin:0 0 .85em }
+#investment-decision dd:last-child { margin-bottom:0 }
+.result-table :is(th, td), #valuation-sensitivity :is(th, td) { min-width:0; padding:8px 6px; overflow-wrap:anywhere }
+.result-table :is(th, td):first-child { text-align:left }
+.result-table td:last-child { text-align:left }
+#investment-decision { border-color:var(--line); border-left-color:var(--blue) }
+@media screen and (max-width:505px) {
+  .result-table :is(th, td), #valuation-sensitivity :is(th, td) { padding:6px 3px; font-size:12px }
+}
+@media print { #investment-decision { break-inside:avoid } #investment-decision dt { break-after:avoid } }
+
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回 ACN 研究首页</a></p>
+    <h1>Accenture｜估值与反证</h1>
+    <p class="dek">现价要求哪项业务在哪几年兑现，什么会改变判断？</p>
+    <div class="tags"><span>NYSE · ACN · USD</span><span>文档更新 2026-12-04</span><span>财报期末 2026-08-31</span><span>行情 2026-12-01 纽约收盘</span></div>
+  </header>
+  <p class="answer">227.66 美元对应 FY2026 GAAP 稀释 EPS 的 16.79 倍。按确认的 10% 必要回报率、18 倍退出 PE 和 6.00 亿目标稀释股数，FY2029 需约 98.61 亿美元的可比口径净利润，较 FY2026 年复合增长 5.59%。</p>
+<h2 id="market-basis">市值与静态估值</h2>
+<p>采用 Yahoo Finance Close 227.66 美元，以标有纽约 16:00 收盘的另一路报价交叉核对。10-K 2026-10-02 封面 668,722,814 股含 77,985,339 库存股，复算净 Class A 590,737,475 股，行情日具体股数未知。估算市值 1,344.87 亿美元。年末债务 101.12 亿、现金 128.31 亿、少数权益及可赎回少数权益账面额约 16.90 亿，近似 EV 1,334.57 亿美元，约为集团 FY2026 EBIT 的 11.70 倍。EV 排除租赁负债，集团 EBIT 已含经营租赁成本；跨时点市值和少数权益账面代理会影响精度。P/B 4.26 倍，FY2026 FCF／市值 8.64%（合并 CFO 口径近似，未扣除少数权益、并购、SBC 经济成本）。FY2027 指引中点 EPS 14.60 美元，对应 15.59 倍。TTM 财报期末为 2026-08-31。 <a href="https://finance.yahoo.com/quote/ACN/history/">Yahoo Finance，2026-12-01 Close</a> <a href="https://markets.chroniclejournal.com/observerreporter/quote?Symbol=NY%3AACN">16:00 ET 收盘交叉核对</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<h2 id="reverse">需要怎样的经营结果</h2>
+<p>以 83.74963 亿美元 GAAP 稀释 EPS 的利润分子作基数（归母 83.67056 亿＋可交换股份对应 0.07907 亿，见 10-K 附注 3）。目标利润＝227.66×(1＋10%)^2.747945×6 亿÷18。利润从 FY2026 期末算三年，投资回报从行情日按周年及不足年实际天数算。模型期间无现金分红，回购及稀释只通过期末股数，价值 100% 来自终值折现。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="FY2029 需达到的稀释口径利润（亿美元）及较 FY2026 年复合增速"><table id="valuation-sensitivity"><caption>FY2029 需达到的稀释口径利润（亿美元）及较 FY2026 年复合增速</caption><thead><tr><th scope="col">必要回报率</th><th scope="col">15 倍 PE</th><th scope="col">18 倍 PE</th><th scope="col">21 倍 PE</th></tr></thead><tbody><tr><th scope="row">8%</th><td>112.51 亿<br>10.34%</td><td>93.76 亿<br>3.83%</td><td>80.36 亿<br>-1.37%</td></tr><tr><th scope="row">10%</th><td>118.33 亿<br>12.21%</td><td>98.61 亿<br>5.59%</td><td>84.52 亿<br>0.31%</td></tr><tr><th scope="row">12%</th><td>124.34 亿<br>14.08%</td><td>103.61 亿<br>7.35%</td><td>88.81 亿<br>1.98%</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="10% 年化／18 倍 PE／6.00 亿股；延迟后仍只做到 FY2029 基准利润时的现值"><table id="delay" class="result-table"><caption>10% 年化／18 倍 PE／6.00 亿股；延迟后仍只做到 FY2029 基准利润时的现值</caption>
+<thead><tr><th scope="col">兑现财年</th><th scope="col">现值<br>美元/股</th><th scope="col">较现价</th><th scope="col">达标所需业绩</th></tr></thead>
+<tbody>
+<tr><th scope="row">FY2029</th><td>227.66</td><td>+0.00%</td><td>净利润 98.61 亿美元<small>利润年增 5.59% · 距行情日 2.75 年</small></td></tr>
+<tr><th scope="row">FY2030</th><td>206.96</td><td>-9.09%</td><td>净利润 108.47 亿美元<small>利润年增 6.68% · 距行情日 3.75 年</small></td></tr>
+<tr><th scope="row">FY2031</th><td>188.15</td><td>-17.36%</td><td>净利润 119.32 亿美元<small>利润年增 7.34% · 距行情日 4.75 年</small></td></tr>
+</tbody></table></div>
+<p>若维持 FY2026 约 11.29% 的稀释口径净利率，FY2029 需约 873 亿美元营收。若营收仅按 4.5% 年增至约 847 亿美元，需约 11.65% 净利率。集团经营目标 FY2027、FY2028 中个位数、FY2029 中至高个位数增长，营业利润率各年预计扩张 10–30 个基点。收入路径与利润率可同时变化，模型无法识别市场对单一产品给的价格。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a></p>
+<h2 id="paths">业务兑现情景</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="以下为研究者 FY2029 情景，按同一 10% 年化和 6.00 亿股折现，净利率采用稀释利润分子"><table id="case-values" class="result-table"><caption>以下为研究者 FY2029 情景，按同一 10% 年化和 6.00 亿股折现，净利率采用稀释利润分子</caption>
+<thead><tr><th scope="col">FY2029 情景</th><th scope="col">现值<br>美元/股</th><th scope="col">较现价</th><th scope="col">经营与倍数假设</th></tr></thead>
+<tbody>
+<tr><th scope="row">旧业务仍压价</th><td>169.07</td><td>-25.74%</td><td>营收 798.9 亿美元 · 净利润 87.88 亿美元<small>营收年增 2.50% · 净利率 11.00% · 退出 PE 15×</small></td></tr>
+<tr><th scope="row">现有转型按节奏执行</th><td>226.72</td><td>-0.41%</td><td>营收 846.6 亿美元 · 净利润 98.20 亿美元<small>营收年增 4.50% · 净利率 11.60% · 退出 PE 18×</small></td></tr>
+<tr><th scope="row">新管理服务兑现</th><td>254.47</td><td>+11.78%</td><td>营收 896.1 亿美元 · 净利润 110.22 亿美元<small>营收年增 6.50% · 净利率 12.30% · 退出 PE 18×</small></td></tr>
+<tr><th scope="row">同样兑现，倍数收缩</th><td>212.06</td><td>-6.85%</td><td>营收 896.1 亿美元 · 净利润 110.22 亿美元<small>营收年增 6.50% · 净利率 12.30% · 退出 PE 15×</small></td></tr>
+</tbody></table></div>
+<p>成熟业务仍是咨询、集成和存量托管。正在商业化的是数据底座、AI 流程改造和上线后运营，FedEx 可核到扩单但无价格。远期选项是更广泛按成果收费、工程软件及 IAV 等业务，交割、转化及利润证据尚待补齐。管理层公开说法是部分传统管理服务面临价格压力、AI 和数据带来新外包范围；上述情景是研究推演。若改造推迟，人员及工具投入仍需承担，竞争者也有更长时间争夺续约，费用与份额不必和收入同步延后。 <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accentures-fy2027-investor-an-analyst-conference-transcript.pdf#page=44">Accenture 投资者日问答，2026-10-14</a> <a href="https://newsroom.accenture.com/news/2026/volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture">ACN 与大众 IAV 联合公告，2026-11-30</a> <a href="business-model.html#moat">合同及竞争机制</a></p>
+<section class="review" id="module-review"><h2 id="valuation-check">估值核验</h2>
+<p>确认的参数已用估值条件反推模型 v0.1.0 执行。8%、10%、12% 的输入、哈希和结果保存在 ACN/factcheck 目录。RPO 确认进度为公司预计，客户续约单价与新 AI 托管利润无法独立核对，未分配单项估值溢价。</p></section>
+<section id="investment-decision">
+<h2>投资决策</h2>
+<dl>
+<dt>现在怎么做</dt>
+<dd>【我的推演】继续跟踪，暂缓进入建仓评估。</dd>
+<dt>为什么是现在</dt>
+<dd>以 2026-12-01 收盘价 227.66 美元为基准，中性情景现值为 226.72 美元，较现价低 0.41%。旧业务持续压价时，情景现值降至 169.07 美元。管理服务已贡献 FY2026 六成营收增量，但 FY2026 Q4 DSO 从上年 47 天升至 50 天。<a href="#paths">情景对比</a> · <a href="cash-capital.html#cash-flow">现金转换证据</a></dd>
+<dt>什么会改变决定</dt>
+<dd>未来两个财报季度，若剔除并购后的增速连续高于 FY2027 指引隐含中点约 2.25%，且管理服务收入增长与现金转换同步改善（例如 DSO 向 47 天回落），用最新披露和股价复算，再判断是否进入建仓评估。若续约压价加剧，或同等并购支出未带来回款改善，重估净利率与退出倍数。<a href="industry-position.html#evidence">行业与订单证据</a></dd>
+</dl>
+</section>
+</main>
+</body>
+</html>

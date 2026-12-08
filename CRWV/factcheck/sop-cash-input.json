@@ -1,0 +1,112 @@
+{
+  "entity": "CoreWeave",
+  "unit": "M美元",
+  "latest_annual": 2025,
+  "latest_period": "2026Q3",
+  "annual": {
+    "table": {
+      "id": "annual-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流（CFO）",
+      "cash_capex": "现金CapEx",
+      "fcf": "自算FCF"
+    },
+    "source": "FY2025法定年报现金流量表，原表见factcheck/data/annual-table-extracts.json",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2023": {
+        "cfo": 1833.0,
+        "cash_capex": 2943.0,
+        "fcf": -1110.0
+      },
+      "2024": {
+        "cfo": 2749.0,
+        "cash_capex": 8702.0,
+        "fcf": -5953.0
+      },
+      "2025": {
+        "cfo": 3058.0,
+        "cash_capex": 10309.0,
+        "fcf": -7251.0
+      }
+    }
+  },
+  "interim": {
+    "table": {
+      "id": "quarter-cash-flow"
+    },
+    "rows": {
+      "cfo": "经营现金流（CFO）",
+      "cash_capex": "现金CapEx",
+      "fcf": "自算FCF"
+    },
+    "source": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Fourth-Quarter-and-Fiscal-Year-2025-Results/；Q1至Q3业绩稿及法定报表；Q2用H1−Q1",
+    "capex_basis": "cash_paid",
+    "values": {
+      "2025Q4": {
+        "cfo": 1559,
+        "cash_capex": 4060,
+        "fcf": -2501
+      },
+      "2026Q1": {
+        "cfo": 2984.0,
+        "cash_capex": 7695.0,
+        "fcf": -4711.0
+      },
+      "2026Q2": {
+        "cfo": 679.0,
+        "cash_capex": 6422.0,
+        "fcf": -5743.0
+      },
+      "2026Q3": {
+        "cfo": 1975.0,
+        "cash_capex": 9441.0,
+        "fcf": -7466.0
+      }
+    }
+  },
+  "bridge": {
+    "table": {
+      "id": "quarter-cash-bridge"
+    },
+    "period": "2026Q3",
+    "cash_scope": "现金及现金等价物和受限现金",
+    "source": "Q3现金流量表；NBIS季度由9M和H1差分核对",
+    "required_roles": [
+      "fx"
+    ],
+    "items": [
+      {
+        "role": "opening",
+        "label": "期初现金及受限现金",
+        "expected": 6904
+      },
+      {
+        "role": "cfo",
+        "label": "CFO",
+        "expected": 1975
+      },
+      {
+        "role": "investing",
+        "label": "投资现金流",
+        "expected": -9836
+      },
+      {
+        "role": "financing",
+        "label": "融资现金流",
+        "expected": 7361
+      },
+      {
+        "role": "fx",
+        "label": "汇率影响",
+        "expected": 0
+      },
+      {
+        "role": "closing",
+        "label": "期末现金及受限现金",
+        "expected": 6404
+      }
+    ]
+  }
+}

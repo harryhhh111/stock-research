@@ -1,14 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 泡沫｜信用风险跟踪</title>
+<title>泡沫与信用风险</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#172e34;background:#f3f6f4;font:16px/1.65 system-ui,sans-serif}
 main{max-width:1050px;margin:auto;padding:clamp(14px,4vw,42px)}
 header{padding:clamp(20px,4vw,36px);background:#173339;color:#f5faf8;border-radius:14px}
 header h1{font-size:clamp(36px,6vw,64px);line-height:1.15;margin:0}
 header p{margin:8px 0 0;color:#e0ebe8}
+header .headline{font-size:clamp(21px,3vw,31px);line-height:1.25;font-weight:750;margin-top:12px;color:white}
+header .scope{font-size:.83rem;margin-top:14px}
+.top-signals{margin:16px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel h2{font-size:1.12rem;line-height:1.35;margin:2px 0 10px}
+.top-signals p{margin:0 0 8px}.top-signals .meta{margin-top:12px;font-size:.78rem}
+details{margin-top:12px}.issuer-details{border-top:1px solid #bfccc6;padding-top:10px}
 .issuer{margin:28px 0}.issuer-title,.entry{display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;align-items:baseline}
 .issuer-title h2,.issuer-title p{margin:0}.issuer-title h2{font-size:30px}
+.issuer-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.issuer-tag{padding:1px 8px;border:1px solid #98b6a9;border-radius:20px;background:#e9f2ed;color:#215344;font-size:.78rem}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
 .panel{padding:16px;background:white;border:1px solid #bfccc6;border-radius:10px}
 .panel h3{margin:3px 0 8px}.status{margin:0;color:#79511b;font-weight:700}.unknown{color:#45605f}
@@ -18,24 +26,24 @@ a,summary{color:#176154}summary{cursor:pointer;font-weight:650}a:focus-visible,s
 code{overflow-wrap:anywhere}@media(max-width:640px){.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 
-<header><h1>AI 泡沫</h1><p>信用市场开始为 AI 投融资风险定价，行业性偿付危机尚未得到证实</p><p>本专题从投资承诺、资产估值、抵押融资和现金偿付跟踪 AI 投融资风险。当前首个观察对象是软银集团：其信用担忧上升已有市场报价支持，但单个发行人的 CDS 变化不能证明实际资金缺口，更不能直接外推为整个 AI 行业的泡沫结论。</p></header>
-<section class="issuer"><h2>主题级关键观察</h2><div class="grid"><section class="panel"><h3>信用担忧上升，但报价口径需要分开看</h3><p>软银集团五年期 CDS 在 11 月 6 日的报道盘中高点为 466 基点，11 月 25 日的报道报价为 501 基点。两个点位支持市场担忧上升，但报价类型不同，不应拼接成连续可交易序列，也不能据此计算违约概率。</p></section><section class="panel"><h3>市场定价不等于实际资金缺口</h3><p>资金余量情景以 2026 年 9 月末披露头寸为起点，只扣除已付 OpenAI 投资款和未来一年披露的债券赎回；它不是监测时点的实际现金，也未覆盖全部流入、流出和最低运营现金需求。实际追保、提前还款和授信可用性仍需逐项确认。</p></section><section class="panel"><h3>当前覆盖范围不足以形成行业结论</h3><p>目前仅建立软银集团一个分析模块，尚未形成跨公司、跨融资工具的可比样本。因此本页不输出 AI 泡沫指数、综合崩盘评分或行业违约概率，后续模块用于检验当前风险链是否具有共性。</p></section></div></section>
-<section class="issuer"><h2>风险传导链</h2><ol><li><strong>AI 投资承诺</strong><p>先核对投资、担保和资本配置的规模、付款主体与时间，区分已经支付的现金、未来义务和附条件承诺。</p></li><li><strong>资产估值与 NAV</strong><p>观察 Arm 等持仓估值变化如何影响资产净值和贷款价值比；持仓市值下跌本身不等于母公司已经发生现金流出。</p></li><li><strong>抵押融资与现金需求</strong><p>继续核对担保贷款、抵押品和还款安排，确认估值或信用条件变化是否会转化为追保、提前还款或其他真实现金需求。</p></li><li><strong>信用定价与偿付验证</strong><p>CDS 用于观察市场如何定价风险，实际偿付能力则必须回到现金、授信、债务期限和经营或资产处置流入验证，两类证据不能相互替代。</p></li></ol></section>
-<details><summary>研究口径、来源与局限</summary><p>以发行人披露、正式公告和注明报价类型的信用市场报道为证据，分别记录事实、派生情景与未确认事项。金额保留十进制字符串和原始单位；主题判断必须说明覆盖范围，单个模块只作为检验风险链的入口。</p><ul><li>当前仅覆盖软银集团，不能据此代表整个 AI 行业。</li><li>CDS 观察包含不同报价类型，不构成连续可交易序列或违约概率。</li><li>完整偿付时间表、监测时点实际可动用现金及潜在追保条件仍待核对。</li></ul><p><a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">路透 11 月 6 日引述 Markit</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">路透 11 月 25 日引述 Markit</a> · <a href="https://group.softbank/en/ir/stock/sotp">软银 9 月末 NAV 与 LTV</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年度财报，第 32、67–68 页</a> · <a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">软银 10 月 1 日 OpenAI 付款公告</a></p></details>
+<header><h1>泡沫与信用风险</h1><p class="headline">软银信用报价上升，Strategy 优先股折价扩大</p>
+<p>两家发行人出现不同的市场警讯。软银仍需核对抵押融资和近期到期现金，Strategy 需要跟踪优先股融资、美元储备和 BTC 变现。</p><p class="scope">当前覆盖 2 家发行人 · 数据快照 2026-12-07</p></header>
+<div class="grid top-signals"><section class="panel"><h2>已经变了什么？</h2><p>给软银债务买五年期违约保障，市场报价从 11 月 25 日的 501 升到 12 月 5 日约 585 基点。报价上升说明市场给软银的信用风险定价更高。两次报价来自不同数据源。</p><p class="meta"><a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">路透 11 月 25 日引述 Markit</a> · <a href="https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/">《日本时报》转述彭博 12 月 5 日观察值</a></p></section><section class="panel"><h2>软银已经缺钱了吗？</h2><p>目前无法确认。看板里的 2.30–2.81 万亿日元是从 9 月末出发、只扣两项已知支出的试算余量。实际可用现金及完整到期付款表仍待核对。</p><p class="meta"><a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">软银 10 月 1 日 OpenAI 付款公告</a></p></section><section class="panel"><h2>什么会让风险升级？</h2><p>先看 2027 年 1 月 6 日到期的 4.05 亿欧元普通债。若到期债务和银行要求补的现金加起来，超过届时能动用的资金，就该提高偿付预警。</p><p class="meta"><a href="https://group.softbank/en/ir/stock/bond">软银普通债与商业票据清单</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年度财报，第 32、67–68 页</a></p></section><section class="panel"><h2>Strategy 的融资信号</h2><p>STRC 收于 87.06 美元，当前分派率对应约 13.78% 收益率。若后续融资与售币均未落实，首个模型补资窗口是 2028 年 3 月可转债回售。</p><p class="meta"><a href="https://finance.yahoo.com/quote/STRC/history/">STRC 历史收盘价</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">Strategy 三季报，回售及债务条款</a></p></section></div>
+<details><summary>研究方法、风险传导与局限</summary><ol><li><strong>AI 投资承诺</strong><p>先核对投资、担保和资本配置的规模、付款主体与时间，区分已经支付的现金、未来义务和附条件承诺。</p></li><li><strong>资产估值与 NAV</strong><p>观察 Arm 等持仓估值变化如何影响资产净值和贷款价值比；持仓市值下跌本身不等于母公司已经发生现金流出。</p></li><li><strong>抵押融资与现金需求</strong><p>继续核对担保贷款、抵押品和还款安排，确认估值或信用条件变化是否会转化为追保、提前还款或其他真实现金需求。</p></li><li><strong>信用定价与偿付验证</strong><p>CDS 用于观察市场如何定价风险，实际偿付能力则必须回到现金、授信、债务期限和经营或资产处置流入验证，两类证据不能相互替代。</p></li></ol><p>以发行人披露、正式公告和注明报价类型的信用市场报道为证据，分别记录事实、派生情景与未确认事项。金额保留十进制字符串和原始单位；主题判断必须说明覆盖范围，单个模块只作为检验风险链的入口。</p><ul><li>当前覆盖软银集团和 Strategy。两者资产、融资和付款机制不同，仍缺行业扩散证据。</li><li>CDS 观察包含不同报价类型，不构成连续可交易序列或违约概率。</li><li>完整偿付时间表、监测时点实际可动用现金及潜在追保条件仍待核对。</li></ul><p><a href="https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/">《日本时报》转述彭博 12 月 5 日观察值</a> · <a href="https://group.softbank/en/ir/stock/bond">软银普通债与商业票据清单</a> · <a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">路透 11 月 6 日引述 Markit</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">路透 11 月 25 日引述 Markit</a> · <a href="https://group.softbank/en/ir/stock/sotp">软银 9 月末 NAV 与 LTV</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年度财报，第 32、67–68 页</a> · <a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">软银 10 月 1 日 OpenAI 付款公告</a> · <a href="https://finance.yahoo.com/quote/STRC/history/">STRC 历史收盘价</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">Strategy 三季报，回售及债务条款</a></p></details>
 
-<p class="meta">当前覆盖 1 家发行人 · 研究快照 2026-11-27 · 行业结论待更多证据</p>
 
 <section class="issuer">
   <div class="issuer-title">
-    <div><p class="meta">XTKS:9984</p><h2>软银集团</h2></div>
+    <div><p class="meta">XTKS:9984</p><div class="issuer-name"><h2>软银集团</h2><span class="issuer-tag">AI 泡沫</span></div></div>
     <a href="../../SOFTBANK/reports/debt-structure.html#default-risk-triggers">打开软银集团完整风险看板 →</a>
   </div>
+  <details class="issuer-details"><summary>展开市场报价、资金试算和跟踪事项</summary>
   <div class="grid">
     <section class="panel">
       <p class="status">市场担忧上升</p>
       <h3>市场更担心了吗？</h3>
-      <div class="entry"><span>2026-11-06 · 盘中高点</span><strong>466 基点</strong></div><div class="track" aria-hidden="true"><span style="width:93.01%"></span></div><div class="entry"><span>2026-11-25 · 报道报价</span><strong>501 基点</strong></div><div class="track" aria-hidden="true"><span style="width:100.00%"></span></div>
-      <p class="meta">软银集团五年期 CDS · 报价截止 2026-11-25</p>
+      <div class="entry"><span>2026-11-06 · 盘中高点</span><strong>466 基点</strong></div><div class="track" aria-hidden="true"><span style="width:79.66%"></span></div><div class="entry"><span>2026-11-25 · 报道报价</span><strong>501 基点</strong></div><div class="track" aria-hidden="true"><span style="width:85.64%"></span></div><div class="entry"><span>2026-11-26 · 报道报价</span><strong>534.6 基点</strong></div><div class="track" aria-hidden="true"><span style="width:91.38%"></span></div><div class="entry"><span>2026-12-05 · 报道报价</span><strong>约 585 基点</strong></div><div class="track" aria-hidden="true"><span style="width:100.00%"></span></div>
+      <p class="meta">软银集团五年期 CDS · 报价截止 2026-12-05</p>
     </section>
     <section class="panel">
       <p class="status unknown">实际资金缺口待确认</p>
@@ -47,13 +55,41 @@ code{overflow-wrap:anywhere}@media(max-width:640px){.grid{grid-template-columns:
     </section>
   </div>
   <h3>需要确认的下一步</h3>
-  <ul><li><strong>有无现金追保或提前还款</strong> 核实母公司担保的 OpenAI 相关贷款是否触发现金抵押或提前还款要求。</li><li><strong>母公司下一笔还本</strong> 定期贷款最晚于 2028 年 9 月全数偿还，下一笔分期日期仍待核对。</li></ul>
-  <details><summary>来源与口径</summary><p><a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">路透 11 月 6 日引述 Markit</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">路透 11 月 25 日引述 Markit</a> · <a href="https://group.softbank/en/ir/stock/sotp">软银 9 月末 NAV 与 LTV</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年度财报，第 32、67–68 页</a> · <a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">软银 10 月 1 日 OpenAI 付款公告</a></p></details>
+  <ul><li><strong>综合债务与追索</strong> 控股层债务及租赁 23.9491 万亿日元，剔除 Arm 质押借款 3.8969 万亿后仍有 20.0522 万亿，包含不同追索性质。余额不能直接视作一年内到期额。</li><li><strong>下一笔已识别的普通债</strong> 回查 2027-01-06 到期的 4.05 亿欧元普通债实际赎回安排。此项属于债券赎回窗口内明细。</li><li><strong>已付与待交割投资</strong> DigitalBridge 与本轮 OpenAI 追加投资已完成。ABB 机器人业务仍需确认交割范围、付款时间和已落实融资，不列为确定的短期付款。</li><li><strong>有无现金追保或提前还款</strong> 核实母公司担保的 OpenAI 相关贷款是否触发现金抵押或提前还款要求。</li><li><strong>母公司下一笔还本</strong> 定期贷款最晚于 2028 年 9 月全数偿还，下一笔分期日期仍待核对。</li></ul>
+  <details><summary>来源与口径</summary><p><a href="https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222">路透 11 月 6 日引述 Markit</a> · <a href="https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/">《日本时报》转述彭博 12 月 5 日观察值（约数）</a> · <a href="https://in.marketscreener.com/news/investors-see-rising-risk-of-softbank-default-as-pressure-grows-on-ai-bets-ce7851d8df80f321">路透 11 月 26 日报道</a> · <a href="https://group.softbank/en/ir/stock/bond">软银普通债与商业票据清单</a> · <a href="https://group.softbank/en/news/press/20260930">DigitalBridge 交割公告</a> · <a href="https://group.softbank/en/news/press/20261106">ABB 机器人业务并购进展</a> · <a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf">软银财务说明 Finance 第 28、43 页</a> · <a href="https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html">路透 11 月 25 日引述 Markit</a> · <a href="https://group.softbank/en/ir/stock/sotp">软银 9 月末 NAV 与 LTV</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf">软银半年度财报，第 32、67–68 页</a> · <a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">软银 10 月 1 日 OpenAI 付款公告</a></p></details>
+  </details>
 </section>
-<details><summary>数据接入说明</summary>
+<section class="issuer">
+  <div class="issuer-title">
+    <div><p class="meta">XNAS:MSTR</p><div class="issuer-name"><h2>Strategy</h2><span class="issuer-tag">比特币财库</span><span class="issuer-tag">融资反馈</span></div></div>
+    <a href="../../MSTR/reports/bubble-risk.html#risk-verdict">打开Strategy完整风险看板 →</a>
+  </div>
+  <details class="issuer-details"><summary>展开市场报价、资金试算和跟踪事项</summary>
+  <div class="grid">
+    <section class="panel">
+      <p class="status">优先股折价扩大</p>
+      <h3>市场更担心了吗？</h3>
+      <p>STRC 从 98.90 跌到 87.06 美元；按当前分派率复算，现金股息收益率由 12.13% 升到 13.78%。</p>
+      <p class="meta">STRC 二级价格及条件股息收益率 · 报价截止 2026-12-04</p>
+    </section>
+    <section class="panel">
+      <p class="status unknown">首笔回售有情景缓冲，延伸到 2028 年出现压力</p>
+      <h3>扣除已知支出后的资金余量</h3>
+      <div class="entry"><span>按已披露期末头寸</span><strong>2.3706 十亿美元</strong></div>
+      <p class="meta">用 11 月末美元资产作为起点，假设董事会准许使用专门储备支付本金、无新增融资及卖币，并在首个日期全额回售。图示为 2027 年 9 月 15 日模拟余额。</p>
+      <p class="meta">财务快照 2026-09-30</p>
+    </section>
+  </div>
+  <h3>需要确认的下一步</h3>
+  <ul><li><strong>融资反馈</strong> 优先股连续折价、无净发行且美元资产持续消耗时，复核下一笔回售前现金。</li><li><strong>2028 年 3 月窗口</strong> 若两批债券依次全额回售且无再融资及售币，2028 年 3 月 1 日首次出现约 2.58 亿美元模拟缺口。关注现金是否提前落实。</li><li><strong>专门储备与本金</strong> 公开美元资产包含专门储备。需确认董事会授权以及母公司到账资金。</li></ul>
+  <details><summary>来源与口径</summary><p><a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">Strategy 三季报，回售及债务条款</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm">Strategy 11 月 30 日 8-K</a> · <a href="https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf">Strategy 11 月 29 日投资者简报</a> · <a href="https://finance.yahoo.com/quote/STRC/history/">STRC 历史收盘价</a></p></details>
+  </details>
+</section>
+<details><summary>数据如何更新</summary>
+<p>本项目通过人工核验发布快照。行情在取得新可核来源后更新；债务、可用资金和承诺按财报及期后公告更新。新数字写入 JSON 后重建页面、校验索引，再随同一版本发布。快照日期、观察日期及期末日期分别记录，未取得新披露的字段沿用旧日期。</p>
 <p>HTML 报告索引标识为 <code>ai-bubble-overview</code>。从同一个获准的仓库快照读取 HTML 索引及登记资产。<a href="assets/dashboard.json" type="application/json">读取 JSON 快照</a></p>
-<p><code>schema_version</code> 控制契约版本，<code>overview</code> 提供主题级判断、观察、风险链、来源和局限。公司按 <code>issuer_id</code> 匹配，模块摘要由 <code>summary</code> 提供，完整报告以 <code>report_id</code> 和 <code>report_anchor</code> 从 HTML 索引定位。<code>source_ids</code> 引用所属主题或发行人的 <code>sources</code>。金额使用带单位的十进制字符串，未知写 <code>null</code>。市场日及财务日分别显示。</p>
+<p><code>schema_version</code> 控制契约版本，<code>overview</code> 提供主题级判断、观察、风险链、来源和局限。公司按 <code>issuer_id</code> 匹配，可选 <code>tags</code> 记录风险类别，模块摘要由 <code>summary</code> 提供，完整报告以 <code>report_id</code> 和 <code>report_anchor</code> 从 HTML 索引定位。<code>source_ids</code> 引用所属主题或发行人的 <code>sources</code>。金额使用带单位的十进制字符串，未知写 <code>null</code>。市场日及财务日分别显示。</p>
 <p>试算公式为期初头寸减已知支出，再按情景加入未提款授信。新增净支出从已算余量扣减。数据文件和页面同批更新，使用本项目的 <code>factcheck/build_dashboard.py</code> 复建并校验。</p>
 </details>
-<p class="meta">核验范围为主题入口、软银来源、金额复算与跨页链接。完整偿付时间表及实际违约概率仍待验证。报告已登记至 HTML 索引，HTML 尚未接入旧 Markdown 章节提取。</p>
+<p class="meta">已核对发行人来源、金额复算与跨页链接。完整偿付时间表及实际违约概率仍待验证。报告已登记至 HTML 索引，HTML 尚未接入旧 Markdown 章节提取。</p>
 </main></body></html>

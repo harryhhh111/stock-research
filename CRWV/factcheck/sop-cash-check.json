@@ -1,0 +1,35 @@
+{
+  "expected_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "verified_periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "period_exceptions": {},
+  "bridge_period": "2026Q3",
+  "bridge_totals": {
+    "opening": "6904.0",
+    "cfo": "1975.0",
+    "investing": "-9836.0",
+    "financing": "7361.0",
+    "fx": "0.0",
+    "closing": "6404.0"
+  },
+  "errors": [],
+  "entity": "CoreWeave",
+  "unit": "M美元",
+  "report_sha256": "36b26ccf7058f1373bbc6ded0bfd757f01c7b5992b66c4a8797686d81d4db88b",
+  "input_sha256": "344eafc7e846fae0fb294ed8b9915f242d2ee99a66479fc3a6cade49c9254c6d"
+}

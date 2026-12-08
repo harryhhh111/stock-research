@@ -83,6 +83,9 @@ def rolling_top20(
         )
 
     days = [end - timedelta(days=offset) for offset in range(WINDOW_DAYS)]
+    missing_days = [day.isoformat() for day in days if day not in by_day]
+    if missing_days:
+        raise ValueError(f"Incomplete window ending {end}: {', '.join(missing_days)}")
     model_tokens: defaultdict[str, int] = defaultdict(int)
     days_visible: defaultdict[str, int] = defaultdict(int)
     all_public_tokens = 0
@@ -173,13 +176,18 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True, help="Detailed Top-20 CSV output path")
     parser.add_argument("--summary-output", type=Path, required=True, help="Window summary CSV output path")
+    parser.add_argument("--ranking-json", type=Path, help="Local pinned rankings snapshot")
+    parser.add_argument("--price-json", type=Path, help="Local pinned price history snapshot")
+    parser.add_argument("--end", type=date.fromisoformat, action="append", help="Window end in UTC; repeat for multiple windows")
     args = parser.parse_args()
 
-    rows = fetch_json(RANK_URL)["data"]
-    price_models = fetch_json(PRICE_URL)["models"]
+    rankings = json.loads(args.ranking_json.read_text(encoding="utf-8")) if args.ranking_json else fetch_json(RANK_URL)
+    prices = json.loads(args.price_json.read_text(encoding="utf-8")) if args.price_json else fetch_json(PRICE_URL)
+    rows = rankings["data"]
+    price_models = prices["models"]
     all_results: list[dict[str, object]] = []
     summaries: list[dict[str, object]] = []
-    for end in DEFAULT_ENDPOINTS:
+    for end in args.end or DEFAULT_ENDPOINTS:
         result, summary = rolling_top20(rows, price_models, end)
         all_results.extend(result)
         summaries.append(summary)

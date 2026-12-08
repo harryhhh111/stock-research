@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualys｜主体沿革与治理</title><style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin: 10pt 0 6pt; padding-bottom: 4pt; }
+  p { margin: 6pt 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+@media(max-width: 790px) {
+  .table-wrap { max-width: 100%; }
+  .table-wrap table { min-width: 540px; }
+  .table-wrap th,.table-wrap td { min-width: 0; }
+}
+@media print {
+  .table-wrap table { min-width: 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+}
+.metric-bars { list-style: none; padding: 0; }
+.metric-bars li { margin-bottom: .6em; }
+.metric-bars span { display: block; }
+.metric-bars meter { width: 100%; height: 14px; }
+</style></head>
+<body><main><header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Qualys｜主体沿革与治理</h1><div class="tags"><span>整理 2026-12-07</span><span>财报截至 2026-09-30</span></div></header>
+<p class="answer">Qualys 由长期负责产品和研发的 Sumedh Thakar 掌管经营，独立董事 Jeffrey Hank 担任董事长。股东主要通过普通股分享损益，分类董事会提高了外部推动董事会更替的难度。</p>
+
+<section id="history"><h2>主体与产品沿革</h2><p>Qualys, Inc. 于 1999-12-30 在特拉华州注册，2012 年 IPO 后以 QLYS 在纳斯达克交易。今天仍由同一上市主体及全资子公司合并报告，分部为一。2021 年 Thakar 接任 CEO，此前曾负责技术和产品。2022 年 Qualys 以 10 百万美元现金收购 Blue Hexagon 的部分资产（8.5 百万美元交割付款，其余为托管款），发展机器学习安全能力。交易取得的是资产，随后纳入产品体系，公开财报没有把该项目列作独立营收分部。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000143774922025560/qlys20220930_10q.htm">2022Q3 10-Q，附注收购</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000114036126016101/ny20064597x1_def14a.htm">2026 代理声明，董事履历</a></p></section>
+<section id="ownership"><h2>谁控制以及谁分享回报</h2><p>2026 年代理声明列 7 名董事，其中 6 名被董事会认定独立。Jeffrey Hank 自 2023 年 1 月任独立董事长，Thakar 任 CEO、总裁与董事。普通股每股一票。BlackRock 在代理声明持股表列示 14.4%（依据 2025 年 4 月 13G/A）。Vanguard 旧口径为 11.8%，2026-03-27 已披露内部重组及分拆报告，旧合计比例不应视为当前统一表决权。经纪与资管机构的受益或处分权与表决权也须分读。管理层及董事共 9 人的代理声明组别低于 1%。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000114036126016101/ny20064597x1_def14a.htm">2026 代理声明，股权表及脚注</a></p>
+<p>归属经济利益之外，分类董事会、股东书面同意限制和可授权优先股是需要关注的条款。公开表决记录显示股东于 2026-06-10 批准修订股权激励计划，增加约 109.2 万股储备。储备是潜在发行额度，实际稀释看授予、归属、行权和回购。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K，收购防御条文</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000024/qlys-20260610.htm">2026 年股东大会 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Q3 10-Q，股权激励附注</a></p></section>
+<section id="incentives"><h2>激励兑现、关联交易及执行行为</h2><p>2025 年 CEO 总薪酬按代理声明披露为 15.947 百万美元，含股权授予等会计金额。季度奖金衡量订单增长、收入增长和非 GAAP EPS。2025Q3 三项加权兑付为目标 102%，其中订单增长单项兑付 80%、收入与非 GAAP EPS 均 125%。这种设计能激励销售扩张与短期盈利，也值得对照 GAAP 股权薪酬和净股数，避免只用非 GAAP 每股指标判断回报。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000114036126016101/ny20064597x1_def14a.htm">2026 代理声明，报酬讨论与兑现表</a> · <a href="cash-capital.html#buybacks">回购与净股数</a></p>
+<p>CEO 的姐妹 Deepti S. Thakar 担任产品总监，FY2025 披露薪酬 248,282 美元。公司称按同级标准确定并经审计与风险委员会审阅。外部可验证披露金额、岗位和程序，缺少外部同岗对照。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000114036126016101/ny20064597x1_def14a.htm">2026 代理声明，关联交易</a></p>
+<p>2021 年第三方 Accellion 文件传输服务事件中，公司公告披露数据暴露范围并开展外部取证和客户通知。FY2025 10-K 披露 CISO 经安全指导委员会向审计与风险委员会定期汇报。该事件说明第三方供应链风险实际发生过，处置披露可以追溯，单个事件不足以量化公司整体安全文化。<a href="https://www.qualys.com/company/newsroom/news-releases/usa/qualys-update-on-accellion-fta-security-incident">2021-03-03 公司更新</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K，网络安全治理</a></p></section>
+<section class="review" id="module-review"><h2>核验与未决项</h2><p>董事及持股口径取 2026 代理声明、激励储备取年会 8-K 与第三季度股权附注。历史持股表可用于理解资本结构，最新各资管实体表决权和关联方薪酬基准仍待独立证据。</p></section>
+
+</main></body></html>

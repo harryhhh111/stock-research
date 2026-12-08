@@ -23,9 +23,10 @@ def run(name, args):
         raise RuntimeError(f'{name}: {output}')
     return output
 
-run('revenue-coverage', [sys.executable, ROOT / '研究流程/skills/revenue-analysis/scripts/check_coverage.py',
+if '--industry-only' not in sys.argv:
+ run('revenue-coverage', [sys.executable, ROOT / '研究流程/skills/revenue-analysis/scripts/check_coverage.py',
                        'SSD/SNDK/reports/revenue-profit.html', '--latest-annual', '2026', '--latest-period', '2027Q1'])
-run('cash-verification', [sys.executable, Path.home() / '.codex/skills/cash-flow-analysis/scripts/check_cash_flow.py',
+ run('cash-verification', [sys.executable, Path.home() / '.codex/skills/cash-flow-analysis/scripts/check_cash_flow.py',
                           'SSD/SNDK/reports/cash-capital.html', '--input', HERE / 'cash-input.json'])
 run('entry-verification', [sys.executable, ROOT / '研究流程/tools/entry/validate.py', '--root', 'SSD/SNDK'])
 
@@ -44,6 +45,7 @@ for entry in index['reports']:
                 'financial_as_of': '2026-10-02' if identifier.startswith('sndk-') else None,
                 'market_as_of': '2026-11-18' if identifier.startswith('sndk-') else '2026-11-19'}
     if identifier=='sndk-industry-position':metadata['title']='闪迪｜行业、周期与竞争'
+    metadata['document_updated_at']=max(entry.get('document_updated_at') or '2026-11-19','2026-11-20' if identifier in ['sndk-main','sndk-industry-position'] else '2026-11-19')
     if identifier=='industry-nand-cycle':metadata['title']='NAND｜周期位置、AI需求与扩产'
     updates.append({'id':identifier,'metadata':metadata})
 
@@ -66,4 +68,4 @@ real_save(root,staged)
 subprocess.run([str(PY),'-c',code,str(TOOL),str(ROOT),str(patch_file)],cwd=ROOT,check=True)
 
 run('report-index-verification', [PY, TOOL, 'check'])
-print('Coverage, cash bridge, historical entry, nine-page layouts and report index checks passed; content remains partial as disclosed.')
+print('Scoped checks, historical entry, nine-page layouts and report index passed; financial checks run only without --industry-only; content remains partial.')

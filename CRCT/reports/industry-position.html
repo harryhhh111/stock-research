@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cricut 行业与竞争</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回 Cricut 研究首页</a></p>
+    <h1>Cricut 行业与竞争</h1>
+    <p class="dek">家用数字裁切与个性化制作</p>
+    <div class="tags"><span>整理于 2026-12-06</span><span>财报截至 2026-09-30</span></div>
+  </header>
+  <p class="answer">Cricut 在家用数字裁切市场直接面对手作爱好者和小批量卖家。用户通过 Design Space 把图案交给机器裁切，用于制作贴纸、卡片、热转印衣物和礼品。机器是获客入口。用户越常做项目，模板、字体、订阅和材料越有机会被重复购买。2026 年第三季度的证据支持 Cricut 自身硬件回暖，平台使用频率只见企稳迹象。</p>
+
+  <section id="market-position">
+    <h2>行业地位、生态位与市场份额</h2>
+    <p>研究边界是家用与轻商用联网刀片裁切设备及其软件、素材和耗材。贴纸打印裁切一体机是相邻品类，手工工具和外包定制是替代方案。以美国为产品和价格比较基准，以全球口径看 Cricut 的用户规模。上游是代工、工具、材料及内容授权，下游是个人和微型商家，经 Cricut 自营或零售商、电商触达。</p>
+    <p><strong>规模锚点。</strong> 截至 2026-09-30，Cricut 全球拥有 598.9 万名近一年实际做过项目的用户、307.2 万名付费订阅用户。活跃用户的国家与地区人数见<a href="#user-geography">用户地域核验</a>。Creative Bloq 的 2026 年设备评测也把 Cricut 放在主流选择中，但其选品观察缺少全市场样本。<a href="#sec-q3">SEC 三季报</a> · <a href="#independent">第三方资料</a></p>
+    <h3 id="user-geography">全球活跃用户怎样分布</h3>
+    <p><strong>最新可核口径。</strong> 截至 2026-09-30，全球 598.9 万名 Active Users 指过去 365 天在已注册联网机器上做过项目的用户。在 2026 Q3 10-Q、业绩稿、管理层讲稿及 FY2025 10-K 中未找到国家或地区拆分。全球近 90 天动手用户为 346.6 万，同样缺少地域人数。<a href="#sec-q3">Q3 10-Q，Key Business Metrics</a> · <a href="#management">业绩稿与讲稿</a> · <a href="#sec-k">FY2025 年报</a></p>
+    <p><strong>历史上注册用户高度集中在北美。</strong> 2023-03-31，全球注册设备用户为 823.9 万。公司称北美以外超过 110 万。以约 110 万复算，北美约 714 万（约 87%），北美以外约 13%。FY2025 年报回列同一时点全球 365 天活跃用户为 594.3 万，表内只有全球合计。历史地区拆分覆盖所有注册设备用户，直接套用该比例会忽略不同地区的活跃率及近几年的装机变化。<a href="#registered-users-2023">2023 Q1 业绩稿与 FY2023 年报</a> · <a href="#sec-k">FY2025 年报</a></p>
+    <p><strong>近期可确认的是销售重心。</strong> FY2025 北美收入 539.082 百万美元，全球 708.780 百万美元。美国占北美收入 96%（公司披露的四舍五入口径），据此复算全球收入约为美国 73%、加拿大 3%、其他地区 24%。2026 Q3 北美占 72.0%、其他地区 28.0%（135.797 和 52.825 百万美元，各除以集团收入 188.622 百万美元）。收入按收货地址归集，包含机器、耗材及平台收入，受销量、价格、渠道、产品组合和付费差异影响。<a href="#sec-k">FY2025 10-K，附注 3</a> · <a href="#sec-q3">Q3 10-Q，附注 3</a></p>
+    <p>澳大利亚、英国、法国和德国是早期海外重点市场。管理层称 2026 Q3 欧洲和澳大利亚等较成熟市场的机器终端销量实现双位数增长，亚洲和拉美也有明显增长、业务基数仍小。该信息说明近期销售动向。当前无法确认全球活跃用户的国别排序，或按地区判断新增活跃、续订及复购贡献。<a href="#sec-k">FY2025 年报，国际扩张</a> · <a href="#management">Q3 电话会讲稿</a></p>
+    <p><strong>份额缺口。</strong> 查阅 FY2025 年报、2026 Q3 季报与管理层讲稿、竞品官网及独立评测后，仍缺同期间美国或全球家用联网裁切设备的全市场销量或销售额，以及同口径品牌分子。Cricut 的全球活跃用户也混合历年装机和不同品类。可以确认其用户规模及直接对手，精确份额、排名和份额变化仍待验证。<a href="#sources">来源清单</a></p>
+  </section>
+
+  <section id="industry">
+    <h2>行业景气与公司暴露</h2>
+    <h3>跟踪终端购买、实际使用和分部毛利</h3>
+    <ol>
+      <li><strong>用户是否买机器。</strong> 先看同地区、同品类终端卖出量（sell-out）及成交价，再核对零售商向公司补货的销售。节日、促销、新产品和零售商库存都会使二者短期背离。</li>
+      <li><strong>机器是否频繁使用。</strong> 依次看注册激活、首个项目、近 90 天做过项目的用户、订阅及耗材复购。比较同季和售出批次。仅有用户总量时，区分新增、换机和二手机转手仍有困难。</li>
+      <li><strong>利润在哪里兑现。</strong> 看售价、促销、关税及库存如何改变产品毛利，再看订阅量和每活跃用户的平台收入能否覆盖内容与获客投入。销量增长若依赖折扣、退税或库存去化，应等待后续毛利验证。</li>
+    </ol>
+    <h3>本季硬件回暖，行业整体增速未得到验证</h3>
+    <p>管理层称全球机器终端销量连续两季同比双位数增长。Joy 2、Explore 5、Maker 5 和新贴纸机 StickerPix 均有贡献。CFO 指出，2025 Q2 关税不确定性曾使部分销售提前，2026 Q3 的同比基数可能偏低。2026 年前九个月 Products 收入仍同比下降 5.0%，季报主要归因于促销增加压低平均售价。Products 也包含耗材和配件。<a href="#management">管理层讲稿</a> · <a href="#sec-q3">SEC 三季报</a></p>
+    <p>海外（美国、加拿大以外）收入同比增 30.3%，比北美的 4.5% 快。从增量看，海外贡献当季集团收入增量的 67.6%，收入份额为 28.0%。这说明本季增长集中在公司的海外业务，北美仍是主要收入来源。<a href="#sec-q3">SEC 三季报附注 3</a></p>
+    <h3 id="evidence">用户与盈利证据</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Cricut 用户指标">
+      <table>
+        <caption>Cricut 全球用户指标，人数为千人，ARPU 为美元。同比为研究者复算。</caption>
+        <thead><tr><th scope="col">指标</th><th scope="col">2025 Q3</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">Q3 同比</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">365 天活跃用户</th><td>5,883</td><td>5,969</td><td>5,989</td><td>+1.8%</td></tr>
+          <tr><th scope="row">90 天动手用户</th><td>3,451</td><td>3,494</td><td>3,466</td><td>+0.4%</td></tr>
+          <tr><th scope="row">期末付费订阅</th><td>3,004</td><td>3,103</td><td>3,072</td><td>+2.3%</td></tr>
+          <tr><th scope="row">过去 12 个月平台 ARPU</th><td>54.88</td><td>56.37</td><td>56.70</td><td>+3.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">来源为 <a href="#sec-q2">Q2 10-Q</a> 和 <a href="#sec-q3">Q3 10-Q</a> 的 Key Business Metrics。活跃及动手用户按已注册联网机器上实际做项目计数。付费订阅排除试用、暂停、未付款或取消状态。ARPU ＝过去 12 个月 Platform 收入 ÷ 活跃用户。</p>
+    <p>复算确认，90 天动手用户占一年活跃用户的比例从 58.7% 降至 57.9%，同比约降 0.8 个百分点。订阅增加 6.8 万、同比增 2.3%，环比减少 3.1 万、约降 1.0%，管理层认为符合季节性。两个用户观察窗互相嵌套，这个比例可看近期使用强度，无法直接估计同一批用户的留存。ARPU 上升说明平台变现增加，现有信息不足以拆出新增付费、价格、订阅组合及用户流失各自的影响。<a href="#sec-q3">SEC 三季报</a> · <a href="#management">管理层讲稿</a></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Cricut 相关分部收入和毛利">
+      <table>
+        <caption>集团及分部单季经营证据，金额为百万美元。占比、毛利率和变动为研究者复算。</caption>
+        <thead><tr><th scope="col">指标</th><th scope="col">2025 Q3</th><th scope="col">2026 Q3</th><th scope="col">变化</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">集团收入</th><td>170.437</td><td>188.622</td><td>+10.7%</td></tr>
+          <tr><th scope="row">Platform 收入</th><td>82.783</td><td>85.878</td><td>+3.7%</td></tr>
+          <tr><th scope="row">Products 收入</th><td>87.654</td><td>102.744</td><td>+17.2%</td></tr>
+          <tr><th scope="row">Platform 毛利率</th><td>89.2%</td><td>89.9%</td><td>+0.7 个百分点</td></tr>
+          <tr><th scope="row">Products 毛利率</th><td>23.1%</td><td>30.8%</td><td>+7.7 个百分点</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">来源为 <a href="#sec-q3">Q3 10-Q</a> 的 Results of Operations，金额按原始千美元换算。同比为当期÷基期−1，分部毛利率为（收入−营业成本）÷收入。地区增量占比＝（52.825−40.526）÷（188.622−170.437）。</p>
+    <p>Platform 贡献 Q3 集团 45.5% 的收入与 70.9% 的毛利（85.878 ÷ 188.622、77.221 ÷ 108.878）。Products 贡献收入增量的 83.0%（15.090 ÷ 18.185）。换言之，本季收入增长更多来自硬件与配件，利润基础仍偏向平台。两类分部毛利率尚未扣销售及研发等经营费用。管理层将 Products 毛利改善归因于规模、变现部分超额及过时库存，以及最后一批 IEEPA 关税退款。Q3 与 Q2 季报披露的年初至今产品成本冲减额分别为 18.8 和 17.9 百万美元，差额约 0.9 百万美元。仅剔除这项冲减，Q3 Products 毛利率约为 29.9%（(31.657−0.9) ÷ 102.744），仍高于上年同期的 23.1%。库存变现等因素未单列金额，29.9% 仅表示这项调整后的结果。<a href="#sec-q3">SEC 三季报</a> · <a href="#sec-q2">SEC 二季报</a> · <a href="#management">管理层讲稿</a></p>
+  </section>
+
+  <section id="competition">
+    <h2>同行基准与替代品</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="美国裁切机产品对比">
+      <table class="narrative">
+        <caption>美国市场同用途对比。价格为截至整理日所见官网快照，各页面抓取时点可能不同。</caption>
+        <thead><tr><th scope="col">机型</th><th scope="col">官网价格例</th><th scope="col">用户为何选它</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#cricut-product">Cricut Explore 5</a></th><td>单机公开显示 $199.00</td><td>12 英寸裁切，免费 Design Space 和可选 Access。标准月费 $9.99，可用素材库、项目和进阶工具。</td></tr>
+          <tr><th scope="row"><a href="#silhouette">Silhouette CAMEO 5α</a></th><td>常规价 $249.99，页面显示低至 $229.99</td><td>同为 12 英寸级别。Studio 基础版随设备提供，SVG 导入等功能可通过 Designer Edition 解锁。</td></tr>
+          <tr><th scope="row"><a href="#brother">Brother ScanNCut DX SDX125</a></th><td>官网显示 $449.99</td><td>内置扫描仪与触屏，可直接把手绘或印刷图样变成裁切用图案。功能组合和价位与前两款有差异。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>相近项目可以跨品牌完成。Cricut 争取靠入门引导和模板库减少开始做第一个项目的时间。熟悉矢量编辑的用户可考虑 Silhouette，重视扫描和设备端操作的用户有 Brother 可选。对 Cricut 来说，第三方胶膜和热转印材料可能分走耗材，Etsy 等外部素材商家也可以争夺订阅预算。品牌、项目库和工作流的优势需要用留存或复购验证。<a href="#sec-k">FY2025 10-K，Competition</a></p>
+    <p class="source">行业背景使用 AFCI 委托 MaritzCX 的 2017 年美国广义创意产品调查公开摘要，以及 Creative Bloq 2026 年编辑实测选品。前者覆盖多类手工消费，后者能验证机型及使用差异。两者都缺 2026 年可用于计算设备份额或市场增速的样本。<a href="#independent">第三方资料</a></p>
+  </section>
+
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p><strong>本轮支持的判断。</strong> 公司硬件销量回暖，近 90 天动手用户约持平，平台仍贡献主要毛利。销量为管理层披露的增速描述，未取得绝对台数。公开披露缺新增买家与换机的拆分，以及同批次激活、复用、续订和耗材复购，无法估算近期硬件销量转化为多少经常性收入。</p>
+    <p><strong>怎样验证。</strong> 看下一份结果中终端销量较强时，90 天动手用户能否连续两个同比期间加速，并有订阅净增配合。若终端销量继续增长而动手比例继续走低，优先验证换机、促销和交易提前。如果动手与付费同步增长，再检验每名新增用户的毛利能否覆盖引入成本。硬件促销会影响单位贡献和备货现金占用，复用及付费则影响利润持续性，后续财务与估值模块据此区分两类增长。</p>
+  </section>
+  <section class="sources" id="sources">
+    <h2>来源</h2>
+    <ul>
+      <li id="registered-users-2023"><a href="https://www.sec.gov/Archives/edgar/data/1828962/000182896223000048/cricutq12023earningsrelease.htm">2023 Q1 业绩稿</a>，2023-05-09，历史海外注册设备用户数和定义。<a href="https://www.sec.gov/Archives/edgar/data/1828962/000182896224000014/crct-20231231.htm">FY2023 Form 10-K</a>，2024-03-06 归档，Item 7 Growing Our User Base 中的季度用户表。</li>
+      <li id="sec-k"><a href="https://www.sec.gov/Archives/edgar/data/1828962/000182896226000010/crct-20251231.htm">Cricut FY2025 Form 10-K</a>，SEC 2026-03-04 归档。Item 1 Business、The Cricut User Journey、Competition。</li>
+      <li id="sec-q2"><a href="https://www.sec.gov/Archives/edgar/data/1828962/000182896226000049/crct-20260630.htm">Cricut 2026 Q2 Form 10-Q</a>，SEC 2026-08-05 归档，期末 2026-06-30。Item 2 Key Business Metrics。</li>
+      <li id="sec-q3"><a href="https://www.sec.gov/Archives/edgar/data/1828962/000182896226000058/crct-20260930.htm">Cricut 2026 Q3 Form 10-Q</a>，SEC 2026-11-04 归档，期末 2026-09-30。附注 3 地区收入、附注 15 分部及 Item 2 Key Business Metrics / Results of Operations。</li>
+      <li id="management"><a href="https://investor.cricut.com/news-releases/news-release-details/cricut-inc-reports-third-quarter-2026-financial-results/">Cricut Q3 业绩稿</a>及<a href="https://investor.cricut.com/static-files/2fb278ad-025b-48ba-9c4f-c63a8c0e0458#page=6">管理层电话会讲稿</a>，2026-11-03，终端销量、同比基数、地区和毛利解释。</li>
+      <li id="cricut-product"><a href="https://cricut.com/en-us/cutting-machines/cricut-explore/cricut-explore-5/cricut-explore-5/2012400.html">Cricut Explore 5 美国官网</a>及<a href="https://cricut.com/en-us/join-cricut-access">Access 美国官方订阅页</a>，2026-12-06 核对。</li>
+      <li id="silhouette"><a href="https://www.silhouetteamerica.com/silhouette-cameo5-design-press-ydf-1">Silhouette CAMEO 5α 美国官网</a>及<a href="https://www.silhouetteamerica.com/designer-edition">Studio Designer Edition</a>，2026-12-06 核对。</li>
+      <li id="brother"><a href="https://www.brother-usa.com/p/cutting-machines/SDX125">Brother ScanNCut DX SDX125 美国官网</a>，2026-12-06 核对。</li>
+      <li id="independent"><a href="https://www.prweb.com/releases/increasing_importance_of_multi_channel_shopping_evident_in_36_billion_creative_industry/prweb15091140.htm">AFCI 委托研究公开摘要</a>，2018-01-16，历史行业边界。<a href="https://www.creativebloq.com/buying-guides/best-vinyl-cutter-machines">Creative Bloq 购买指南</a>，2026-05-28，编辑测试与适用项目。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

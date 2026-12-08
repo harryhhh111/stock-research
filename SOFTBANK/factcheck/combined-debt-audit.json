@@ -1,0 +1,9 @@
+{
+  "as_of": "2026-09-30",
+  "unit": "JPY trillion",
+  "source_input": "data/debt-2026-09-30.json",
+  "holding_debt_excluding_Arm": 20.052199999999996,
+  "direct_bank_bonds_and_explicit_OpenAI_guarantee": 16.4708,
+  "other_financing_and_leases_excluding_Arm": 3.5814,
+  "result": "通过；直接融资与明确担保子集不能等同全部追索责任，也不与总额重复相加"
+}

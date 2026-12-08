@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-09-30",
+  "holding_component_sum": 71.13,
+  "holding_rounding_difference": 0.01,
+  "arm_and_svf2_pct": 81.85268484678099,
+  "balance_total_M_JPY": 69387194,
+  "balance_other_M_JPY": 11024918,
+  "openai_pct_of_consolidated_assets": 22.58557969644946,
+  "nav_check": 59.84,
+  "result": "通过；持股分项与总额舍入差0.01T，合并账面分类完整勾稽；OpenAI仅作子项展示不重复计入"
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞与暴露管理｜需求与竞争</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 8px 5px; min-width: 0; overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  table { table-layout: fixed; font-size: 12px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="hero-links"><a href="vulnerability-management.html">返回研究首页</a></p>
+  <h1>漏洞与暴露管理｜需求与竞争</h1>
+  <p class="dek">从查找安全缺口，到管理哪些风险先修、由谁修、修复是否完成</p>
+  <div class="tags"><span>整理 2026-12-07</span><span>全球企业软件 · 财报参照截至 2026-09-30</span></div>
+</header>
+
+<p class="answer">漏洞管理的软件需求有持续性，利润分配取决于客户为额外覆盖和整改效率付多少、续约是否扩张，以及终端和云套件已包含哪些功能。</p>
+<section id="demand">
+  <h2>产业链与采购指标</h2>
+  <p><strong>行业边界。</strong>资产发现和漏洞评估提供数据，暴露管理把不同工具的数据、资产重要性和风险优先级放在一起，修复通过补丁或 IT 工单完成并确认。终端检测响应、云安全和安全代运营与此有功能重叠，预算由不同团队或不同合同承担。Forrester 2026Q3 将漏洞管理和攻击面管理纳入主动安全平台评估，本文使用公开摘要界定功能，厂商评分未纳入。<a href="https://www.forrester.com/blogs/announcing-the-forrester-wave-proactive-security-platforms-q3-2026/">Forrester，2026Q3 公开摘要</a></p>
+  <p><strong>需求证据。</strong>Verizon 2026 DBIR 的数据采集窗口为 2024-11-01 至 2025-10-31。受调查的泄露事件中，31% 以漏洞利用为初始入口。这是事件样本，适用于判断风险的相对重要性。美国 CISA 的联邦整改流程要求按适用指令优先处理已知被利用漏洞，为联邦民事行政部门提供采购与整改压力的独立证据。<a href="https://www.verizon.com/business/resources/T26a/reports/2026-dbir-data-breach-investigations-report.pdf#page=10">Verizon 2026 DBIR</a> · <a href="https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf#page=22">CISA 联邦漏洞响应手册，第 22 页</a></p>
+  <p><strong>利润变量。</strong>销量看覆盖资产与付费客户，价格看续约折扣和多模块合同金额，单位成本看云资源、产品研发、客户服务和渠道佣金。客户增加模块并持续提高续约金额，意味着厂商有机会扩大收入。基础能力被套件覆盖、模块换购增加或销售费用增速长期高于收入，会削弱这个判断。</p>
+</section>
+<section id="market-share">
+  <h2>全球细分市场规模与份额</h2>
+  <table>
+    <caption>IDC 全球设备漏洞与暴露管理市场 · Tenable 公开转引</caption>
+    <thead><tr><th scope="col">数据期／报告版</th><th scope="col">市场规模</th><th scope="col">Tenable</th><th scope="col">Qualys</th><th scope="col">Rapid7</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2024／2025 年 8 月</th><td>约 26 亿美元</td><td>26.6%</td><td>17.3%</td><td>12.5%</td></tr>
+      <tr><th scope="row">2026 年 8 月新版</th><td>未核</td><td>24.6%</td><td>未核</td><td>未核</td></tr>
+    </tbody>
+  </table>
+  <p>2024 行分母是 IDC 全球细分市场销售金额估计，图示同比增长 8.1%。分子为 IDC 归入该市场的厂商收入估计。可见资料为 Tenable 图表与新闻稿转引，原始拆分、精确分子和新版可比边界尚未取得。无法独立复算上述份额，也无法确认 Qualys 最新份额变化。<a href="https://investors.tenable.com/static-files/9dc9ce3a-2f63-4757-958e-89eb24ce81d6#page=8">2024 数据及报告编号 US53320526</a> · <a href="https://investors.tenable.com/news-releases/news-release-details/tenable-ranks-1-device-vulnerability-and-exposure-management-0">2026 年 8 月版 US53903826，Tenable 于 9 月转引</a></p>
+</section>
+<section id="alternatives">
+  <h2>竞争与替代</h2>
+  <ul>
+    <li><strong>直接采购。</strong>Tenable、Qualys、Rapid7 均可覆盖漏洞与暴露管理。Tenable One 的覆盖延伸到云、身份及工控。Qualys 把资产、风险排序和补丁接在同一平台。Rapid7 同时销售托管检测与响应，适合比较客户在单买软件和外包运营之间的取舍。<a href="https://investors.tenable.com/news-releases/news-release-details/tenable-announces-third-quarter-2026-financial-results">Tenable 2026Q3</a> · <a href="https://investor.qualys.com/static-files/8c6aabee-cab9-47b1-94f2-40e0ff2b563d#page=5">Qualys 2026Q3</a> · <a href="https://s29.q4cdn.com/157304370/files/doc_news/Rapid7-Announces-Third-Quarter-2026-Financial-Results-2026.pdf">Rapid7 2026Q3</a></li>
+    <li><strong>套件与云替代。</strong>Microsoft Defender 某些既有套餐包含资产清单、风险排序和整改跟踪，更高级能力可另行订阅。Wiz 已纳入 Google Cloud，云安全采购可以随云服务整合。专业厂商的议价取决于跨平台覆盖和整改效率，尤其是在客户已有安全套件时。<a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management-capabilities">Microsoft 方案对照</a> · <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/google-cloud-next-26-recap/">Google Cloud Next，2026-04-24</a></li>
+  </ul>
+  <p>竞品实际成交折扣、单位部署成本和分模块毛利缺少统一公开口径。比较限于公开套餐和部署范围，无法排序真实成交价和产品盈利。</p>
+</section>
+<section id="ai-scanning">
+  <h2>Anthropic 与 OpenAI 正在改变哪一类扫描</h2>
+  <p><strong>代码仓库找漏洞，直接冲击大。</strong>Claude Security 已对 Claude Enterprise 开放公开测试。Codex Security 面向 ChatGPT Enterprise、Edu、Business 和 Pro 提供研究预览，可审查连接的 GitHub 仓库并提出修复。两者直接进入开发团队的代码审查与应用安全预算，尤其是复杂代码缺陷的排查。Anthropic 称 Glasswing 合作方早期发现逾一万项高危或严重问题，数量来自厂商披露，确认、修复与公开披露各有进度，无法据此估计行业收入冲击。<a href="https://claude.com/changelog/claude-security-public-beta">Claude Security 公测</a> · <a href="https://help.openai.com/en/articles/20001107-codex-security">Codex Security 产品范围</a> · <a href="https://www.anthropic.com/news/expanding-project-glasswing">Anthropic Glasswing 更新</a></p>
+  <p><strong>企业生产资产的漏洞管理，短期直接替代有限。</strong>源码工具找的是软件缺陷，生产侧还要持续回答企业装了什么、哪些实例受影响、谁负责改、何时完成。比如代码工具发现一个第三方组件缺陷，企业仍需知道哪些服务器正在运行受影响版本，才能发工单并在修复后验收。云、终端、网络设备和第三方软件的资产数据及权限决定覆盖范围。基础版本匹配可被已有资产数据、云和终端套件压价，竞争会转到覆盖、排序、整改和可审计记录。</p>
+  <p><strong>模型经行业厂商进入生产侧，间接冲击已发生。</strong>Tenable 在 2026Q3 公布将 Claude Mythos 整合进 Tenable One，并已加入 OpenAI Daybreak 合作项目。先接入企业已有资产和工作流的供应商，有机会用更快的分析强化原产品。若同类模型普遍可用，优势能否维持还取决于数据覆盖和客户部署。<a href="https://investors.tenable.com/news-releases/news-release-details/tenable-announces-third-quarter-2026-financial-results">Tenable 2026Q3</a> · <a href="https://www.tenable.com/press-releases/tenable-joins-openai-daybreak-cyber-partner-program">Tenable 加入 Daybreak</a></p>
+  <p>若代码发布前修复更多，部分问题会在进入生产前消失。若新增通告和整改要求先增长，企业近期可能增加风险排序和补丁预算。模型发现数量和订阅预算之间缺少公开可比数据，需用续约、竞争替换与生产侧实际采购验证。<a href="../../../QLYS/reports/industry-position.html#ai-impact">Qualys 的财务暴露与跟踪项</a></p>
+</section>
+<section class="review">
+  <h2>本轮核验</h2>
+  <p>核对了 Verizon 样本窗口、监管适用范围、IDC 图表版本及厂商产品边界。市场规模采用公开转引并保留底表缺口。后续优先核对新版份额与客户在新购和续约时实际支付的金额。</p>
+  <p><a href="../../../QLYS/reports/industry-position.html">返回 Qualys 行业与竞争</a></p>
+</section>
+</main>
+</body>
+</html>

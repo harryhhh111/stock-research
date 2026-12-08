@@ -1,0 +1,32 @@
+{
+  "report": "Nebius公司研究/reports/revenue-profit.html",
+  "sha256": "2c65c0e934a11a2fe9dfc193bf91642517197af06877a620c6e6caada07faaf5",
+  "expected": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "actual": {
+    "annual-revenue": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "quarter-revenue": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ]
+  },
+  "period_exceptions": {},
+  "errors": []
+}

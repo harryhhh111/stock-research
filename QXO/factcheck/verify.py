@@ -84,7 +84,8 @@ for path,doc in docs.items():
 profit=modules['revenue-profit']
 cash=modules['cash-capital']
 decision=modules['valuation'].select_one('#investment-decision')
-assert decision is not None and decision.find_next_sibling('section').get('class') == ['review']
+check('investment decision is the last section heading',
+      int(decision is not None and decision.h2 is modules['valuation'].find_all('h2')[-1]),1)
 check('home decision link',int(home.select_one('#judgment a[href="reports/valuation.html#investment-decision"]') is not None),1)
 decision_text=decision.get_text(' ',strip=True)
 for token in ['投资决策','继续跟踪，暂缓进入建仓评估','为什么现在这样做','什么会改变决定',
@@ -169,11 +170,12 @@ entry=next(x for x in index['reports'] if x['report_id']=='qxo-main')
 check('report index ready partial',int(entry['status']=='ready' and entry['content_status']=='partial'),1)
 check('report index HTML hash synchronized',int(entry['content_sha256']==hashlib.sha256((ROOT/'QXO.html').read_bytes()).hexdigest()),1)
 check('report index preserves real cutoffs',int((entry['document_updated_at'],entry['financial_as_of'],entry['market_as_of'])==(market['checked_on'],'2026-09-30',REPORT_MARKET_DATE)),1)
+valuation_entry=next(x for x in index['reports'] if x['report_id']=='qxo-valuation')
 audit=json.loads((P/'sop_audit.json').read_text())
 # The historical content audit used an earlier checklist.
 current_checklist = ROOT.parent/'研究流程/standards/研究更新与交付检查清单.md'
 current_sop_matches = audit['sop_sha256'] == hashlib.sha256(current_checklist.read_bytes()).hexdigest()
 
-result={'date':market['checked_on'],'historical_content_audit_matches_current_checklist':current_sop_matches,'scope':'financial arithmetic, provenance, valuation reconstruction and HTML local structure only','all_passed':True,'mechanical_checks_passed':True,'content_acceptance_passed':False,'content_acceptance_record':'modular-review-2026-11-20.json','checks':checks,'quarter_coverage':{'expected':['2025Q4','2026Q1','2026Q2','2026Q3'],'revenue':'passed','profits_and_margins':'passed','cash_capex_fcf_sbc':'passed','comparatives':'passed with mixed source rounding <=1.51 MUSD','business_profit_cash':'not separately disclosed'},'content_limitations':['No uniform 3-year same-platform actual financials: acquisitions and former software entity','Capital claims valuation is intrinsic approximation, lacks full option time value and dividend path','Exact historical Q3 tax-event decomposition not disclosed in retrieved note','Full same-date peer capital structure multiples not completed','Cross-version Q3 2025 net interest 37.7 to 37 and income tax 128.9 to 128 are not fully explained by ordinary rounding'],'raw_source_hashes':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (P/'data').glob('*.html')}}
+result={'date':valuation_entry['document_updated_at'],'historical_content_audit_matches_current_checklist':current_sop_matches,'scope':'financial arithmetic, provenance, valuation reconstruction and HTML local structure only','all_passed':True,'mechanical_checks_passed':True,'content_acceptance_passed':False,'content_acceptance_record':'modular-review-2026-11-20.json','checks':checks,'quarter_coverage':{'expected':['2025Q4','2026Q1','2026Q2','2026Q3'],'revenue':'passed','profits_and_margins':'passed','cash_capex_fcf_sbc':'passed','comparatives':'passed with mixed source rounding <=1.51 MUSD','business_profit_cash':'not separately disclosed'},'content_limitations':['No uniform 3-year same-platform actual financials: acquisitions and former software entity','Capital claims valuation is intrinsic approximation, lacks full option time value and dividend path','Exact historical Q3 tax-event decomposition not disclosed in retrieved note','Full same-date peer capital structure multiples not completed','Cross-version Q3 2025 net interest 37.7 to 37 and income tax 128.9 to 128 are not fully explained by ordinary rounding'],'raw_source_hashes':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (P/'data').glob('*.html')}}
 (P/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
 print(f'PASS: {len(checks)} arithmetic and structural checks; content limitations recorded separately.')

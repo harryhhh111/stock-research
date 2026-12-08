@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualys｜现金、融资与资本配置</title><style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin: 10pt 0 6pt; padding-bottom: 4pt; }
+  p { margin: 6pt 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+@media(max-width: 790px) {
+  .table-wrap { max-width: 100%; }
+  .table-wrap table { min-width: 540px; }
+  .table-wrap th,.table-wrap td { min-width: 0; }
+}
+@media print {
+  .table-wrap table { min-width: 0; }
+  .review, .lookup, .nav-grid, .answer { margin: 8pt 0; }
+}
+.metric-bars { list-style: none; padding: 0; }
+.metric-bars li { margin-bottom: .6em; }
+.metric-bars span { display: block; }
+.metric-bars meter { width: 100%; height: 14px; }
+
+.cash-waterfall { list-style: none; padding: 0; margin: 8px 0; }
+.cash-waterfall li { margin: 5px 0; }
+.cash-waterfall b { font-variant-numeric: tabular-nums; }
+.flow-track { position:relative; height:11px; background:#eaf0f3; border-left:1px solid #8095a0; }
+.flow-track i { position:absolute; height:100%; inset-inline-start:var(--from); width:var(--width); background:#286f93; border:1px solid transparent; }
+.flow-track .inflow { background:#33866e; }
+.flow-track .outflow { background:#a85d34; }
+@media print { .cash-waterfall li { break-inside:avoid; } .flow-track { print-color-adjust:exact; } .chart { break-inside:auto; } }
+</style></head>
+<body><main><header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Qualys｜现金、融资与资本配置</h1><div class="tags"><span>整理 2026-12-07</span><span>财报截至 2026-09-30</span></div></header>
+<p class="answer">截至 2026Q3 的十二个月，经营现金流 332.343 百万美元，现金资本开支 7.906 百万，FCF 324.437 百万。现金主要用于回购，期末净现金（含有价证券）808.039 百万美元。</p>
+
+<section id="cash-flow"><h2>经营现金与资本开支</h2>
+<div class="table-wrap" role="region" aria-label="年度现金流 · 百万美元" tabindex="0"><table id="annual-cash-flow"><caption>年度现金流 · 百万美元</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th></tr></thead><tbody><tr><th scope="row">经营现金流</th><td>244.605</td><td>244.094</td><td>309.400</td></tr>
+<tr><th scope="row">现金资本开支</th><td>8.786</td><td>12.334</td><td>4.990</td></tr>
+<tr><th scope="row">自由现金流</th><td>235.819</td><td>231.760</td><td>304.410</td></tr>
+<tr><th scope="row">股份回购现金支出</th><td>170.800</td><td>139.875</td><td>183.425</td></tr>
+<tr><th scope="row">股权薪酬</th><td>69.079</td><td>77.133</td><td>76.966</td></tr>
+<tr><th scope="row">FCF 利润率</th><td>42.5%</td><td>38.1%</td><td>45.5%</td></tr>
+<tr><th scope="row">FCF 同比</th><td>+28.5%</td><td>-1.7%</td><td>+31.3%</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="近期单季现金流 · 百万美元" tabindex="0"><table id="quarter-cash-flow"><caption>近期单季现金流 · 百万美元</caption><thead><tr><th scope="col">指标</th><th scope="col">2025 Q4</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">经营现金流</th><td>75.659</td><td>95.294</td><td>59.614</td><td>101.776</td></tr>
+<tr><th scope="row">现金资本开支</th><td>0.724</td><td>1.667</td><td>3.700</td><td>1.815</td></tr>
+<tr><th scope="row">自由现金流</th><td>74.935</td><td>93.627</td><td>55.914</td><td>99.961</td></tr>
+<tr><th scope="row">股份回购现金支出</th><td>44.671</td><td>53.509</td><td>77.879</td><td>54.240</td></tr>
+<tr><th scope="row">股权薪酬</th><td>20.653</td><td>19.340</td><td>18.813</td><td>20.220</td></tr>
+<tr><th scope="row">FCF 利润率</th><td>42.8%</td><td>53.3%</td><td>30.7%</td><td>53.2%</td></tr>
+<tr><th scope="row">FCF 同比</th><td>+78.9%</td><td>-12.9%</td><td>+72.3%</td><td>+11.7%</td></tr></tbody></table></div>
+<p>FCF＝经营现金流减现金购买物业设备，不把证券投资或新租赁使用权当现金资本开支。Q2、Q3 现金拆分用相邻累计期差，Q4 用全年减前三季度。2026Q3 FCF 环比由 55.914 升到 99.961 百万，同比基数 89.481 百万，同比增长约 11.7%。季度开票、收款和税款付款节奏影响数值。2026Q3 较 Q2 上升 44.047 百万，其中经营现金流增 42.162 百万，现金资本开支减 1.885 百万。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K，现金流量表</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000015/qlys-20260331.htm">2026Q1 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000035/qlys-20260630.htm">2026Q2 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026Q3 10-Q</a></p>
+<p>2026 前九个月净利润 160.222、股权薪酬加回 58.373、营运资本净流入约 19.6 百万，其他调整净额约 18.5 百万，合计 CFO 256.684 百万。应收和递延收入合计释放约 30.6 百万，其他营运资本约抵消 11.0 百万。同期现金 CapEx 7.182 百万主要为电脑设备。管理层预计 FY2026 CapEx 9.5–11.5 百万，研发人员和第三方云服务仍影响损益与现金。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">10-Q，现金流量表和流动性说明</a> · <a href="https://investor.qualys.com/static-files/8c6aabee-cab9-47b1-94f2-40e0ff2b563d#page=6">三季度电话会资本开支指引</a></p>
+<figure class="chart" id="cash-uses"><figcaption>2026 前九个月经营现金与用途 · 百万美元</figcaption><ul class="metric-bars">
+<li><span>经营现金流 256.684</span><meter value="256.684" max="260">256.684</meter></li>
+<li><span>现金资本开支 7.182</span><meter value="7.182" max="260">7.182</meter></li>
+<li><span>自由现金流 249.502</span><meter value="249.502" max="260">249.502</meter></li>
+<li><span>普通股回购现金付出 185.628</span><meter value="185.628" max="260">185.628</meter></li></ul></figure>
+</section>
+<section id="bridge"><h2>现金桥</h2><figure class="chart" id="cash-waterfall"><figcaption>Qualys 2026 年前九个月 · 期初至期末现金 · 百万美元</figcaption><p class="note">金额轴从 0 到 508.142。整条蓝色为小计，绿色为增加，橙色为扣减。金额及方向见每行标记。</p><ul class="cash-waterfall"><li><span>期初现金及受限现金 <b>251.458</b></span><div aria-hidden="true" class="flow-track"><i class="total" style="--from:0.000%;--width:49.486%"></i></div></li>
+<li><span>经营现金流 <b>+256.684</b></span><div aria-hidden="true" class="flow-track"><i class="inflow" style="--from:49.486%;--width:50.514%"></i></div></li>
+<li><span>证券投资净买入 <b>−9.701</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:98.091%;--width:1.909%"></i></div></li>
+<li><span>现金资本开支 <b>−7.182</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:96.678%;--width:1.413%"></i></div></li>
+<li><span>普通股回购 <b>−185.628</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:60.147%;--width:36.531%"></i></div></li>
+<li><span>期权行权收款 <b>+65.615</b></span><div aria-hidden="true" class="flow-track"><i class="inflow" style="--from:60.147%;--width:12.913%"></i></div></li>
+<li><span>员工购股计划收款 <b>+6.651</b></span><div aria-hidden="true" class="flow-track"><i class="inflow" style="--from:73.059%;--width:1.309%"></i></div></li>
+<li><span>股权奖励代扣税 <b>−19.506</b></span><div aria-hidden="true" class="flow-track"><i class="outflow" style="--from:70.530%;--width:3.839%"></i></div></li>
+<li><span>期末现金及受限现金 <b>358.391</b></span><div aria-hidden="true" class="flow-track"><i class="total" style="--from:0.000%;--width:70.530%"></i></div></li></ul></figure><p>现金来源与支付按报表净额依次勾稽。财报没有分列工资等日常经营付款的现金金额，且证券买卖和融资同时有流入与流出，因此用带符号的瀑布保留原始分类与方向。下表给出精确金额。</p><div class="table-wrap" role="region" aria-label="2026 年前九个月现金桥 · 百万美元" tabindex="0"><table id="cash-bridge"><caption>2026 年前九个月现金桥 · 百万美元</caption><thead><tr><th scope="col">项目</th><th scope="col">现金影响</th></tr></thead><tbody><tr><th scope="row">期初现金及受限现金</th><td>251.458</td></tr>
+<tr><th scope="row">经营现金流</th><td>256.684</td></tr>
+<tr><th scope="row">证券投资净买入</th><td>-9.701</td></tr>
+<tr><th scope="row">现金资本开支</th><td>-7.182</td></tr>
+<tr><th scope="row">普通股回购</th><td>-185.628</td></tr>
+<tr><th scope="row">期权行权收款</th><td>65.615</td></tr>
+<tr><th scope="row">员工购股计划收款</th><td>6.651</td></tr>
+<tr><th scope="row">股权奖励代扣税</th><td>-19.506</td></tr>
+<tr><th scope="row">期末现金及受限现金</th><td>358.391</td></tr></tbody></table></div><p>现金范围为现金、等价物与受限现金，排除有价证券。投资现金流 −16.883 百万，融资现金流 −132.868 百万，净增 106.933 百万。资产负债表期末现金等价物 357.191 百万，加受限现金 1.200 百万与现金流量表勾稽。证券净买入为流动性管理。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">Q3 10-Q，合并现金流量表</a></p></section>
+<section id="funding"><h2>资产负债、承诺与偿付</h2><div class="table-wrap" role="region" aria-label="期末资产负债与股票 · 百万美元或百万股" tabindex="0"><table id="balance"><caption>期末资产负债与股票 · 百万美元或百万股</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2023</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">2026 Q3</th></tr></thead><tbody><tr><th scope="row">总资产</th><td>812.618</td><td>973.537</td><td>1,095.081</td><td>1,183.106</td></tr>
+<tr><th scope="row">总负债</th><td>444.444</td><td>496.421</td><td>533.928</td><td>536.327</td></tr>
+<tr><th scope="row">股东权益</th><td>368.174</td><td>477.116</td><td>561.153</td><td>646.779</td></tr>
+<tr><th scope="row">现金及等价物</th><td>203.665</td><td>232.182</td><td>250.258</td><td>357.191</td></tr>
+<tr><th scope="row">短期有价证券</th><td>221.893</td><td>149.241</td><td>195.681</td><td>163.552</td></tr>
+<tr><th scope="row">长期有价证券</th><td>56.644</td><td>193.887</td><td>250.868</td><td>287.296</td></tr>
+<tr><th scope="row">经营租赁负债</th><td>28.742</td><td>47.221</td><td>52.274</td><td>51.241</td></tr>
+<tr><th scope="row">递延收入</th><td>364.938</td><td>395.722</td><td>417.412</td><td>426.390</td></tr>
+<tr><th scope="row">已发行在外普通股（百万）</th><td>36.909</td><td>36.503</td><td>35.730</td><td>34.924</td></tr>
+<tr><th scope="row">净现金（加有价证券）</th><td>482.202</td><td>575.310</td><td>696.807</td><td>808.039</td></tr></tbody></table></div><div class="table-wrap" role="region" aria-label="2026-09-30 经营租赁未折现付款 · 百万美元" tabindex="0"><table id="lease-maturities"><caption>2026-09-30 经营租赁未折现付款 · 百万美元</caption><thead><tr><th scope="col">期间</th><th scope="col">金额</th></tr></thead><tbody><tr><th scope="row">2026 Q4</th><td>2.285</td></tr>
+<tr><th scope="row">FY2027</th><td>14.012</td></tr>
+<tr><th scope="row">FY2028</th><td>13.813</td></tr>
+<tr><th scope="row">FY2029</th><td>12.167</td></tr>
+<tr><th scope="row">FY2030</th><td>6.540</td></tr>
+<tr><th scope="row">FY2031 及以后</th><td>13.595</td></tr>
+<tr><th scope="row">合计</th><td>62.412</td></tr></tbody></table></div>
+<p>已查期间合并资产负债表无单列有息借款，利息覆盖率对借款分析不适用。净现金口径加短期及长期可出售证券，排除受限现金，未扣经营租赁；若扣除账面经营租赁，最新期为 756.798 百万美元。公司靠内部现金流和现有流动资产覆盖正常运营。未折现租金合计 62.412 百万，账面现值 51.241 百万。未来十二个月租赁付款预计 12.9 百万。FY2025 年末，云基础设施及其他服务商不可取消采购承诺 60.2 百万，其中预计未来十二个月支付 13.2 百万。Q3 10-Q 称无其他重大变化，未给新的精确余额或分期。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784325000009/qlys-20241231.htm">FY2024 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">FY2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026Q3 10-Q，附注 7、8 与流动性</a></p>
+</section>
+<section id="buybacks"><h2>回购、股权薪酬与每股结果</h2>
+<p>2026 前九个月 FCF 249.502 百万，185.628 百万现金用于回购，占 74.4%；期权行权收款 65.615 百万，形成融资现金流入和新股。按股东权益变动表（百万股），35.730 期初 − 1.632 回购 + 0.539 期权行权 + 0.371 限制性股归属 − 0.159 税款代扣 + 0.075 员工购股 = 34.924 期末，较年初净减 2.26%。2026Q3 现金流单季回购 54.240 百万，管理层披露当季成交约 53.6 百万，金额分别取现金流量表和回购披露。9 月末授权剩余约 176.1 百万，回购会按未来成交价决定每股效益。普通股历史未派现金股息。<a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/qlys-20260930.htm">2026Q3 10-Q，现金流、股本与回购</a> · <a href="https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm">年度分红政策</a></p>
+</section>
+<section class="review" id="module-review"><h2>核验与缺口</h2><p>年度三期与单季四期按原始财报复核 CFO、现金 CapEx 和 FCF，现金桥差额为零。费用、现金和潜在稀释分别列示。第三方云采购的未来分期如无法对应到 2026Q3 独立披露，保留在费用和承诺口径内。<a href="../factcheck/cash-check.json">现金流检查与正文哈希（本地）</a></p></section>
+
+</main></body></html>

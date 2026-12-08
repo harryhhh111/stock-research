@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accenture｜现金、融资与资本配置</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回 ACN 研究首页</a></p>
+    <h1>Accenture｜现金、融资与资本配置</h1>
+    <p class="dek">现金最终花在哪，经营现金能否覆盖？</p>
+    <div class="tags"><span>NYSE · ACN · USD</span><span>文档更新 2026-12-04</span><span>财报期末 2026-08-31</span></div>
+  </header>
+  <p class="answer">FY2026 经营现金 123.63 亿美元，FCF 116.21 亿；分红和回购用去 115.08 亿。收购与投资另净付 49.41 亿，新增债务到账 49.79 亿。合并现金增加 13.53 亿美元。</p>
+<h2 id="cash-flow">年度与单季度现金底表</h2>
+<p>集团合并范围。FCF＝CFO−实际购建固定资产现金支出，排除并购、投资与偿还金融债务。经营租赁现金通常已在 CFO 中。年度来自 10-K 合并现金流表；单季差分为 Q2＝H1−Q1、Q3＝前九月−H1、Q4＝全年−前九月，Q4 以业绩稿直接核对。现金用途以正数展示。最新季度另在下文带符号勾稽。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="annual-cash-flow"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">经营现金净流量</th><td>9,131.027</td><td>11,474.399</td><td>12,363.346</td></tr><tr><th scope="row">现金资本开支</th><td>516.509</td><td>600.039</td><td>742.748</td></tr><tr><th scope="row">自由现金流</th><td>8,614.518</td><td>10,874.360</td><td>11,620.598</td></tr><tr><th scope="row">收购与投资净付款</th><td>6,582.702</td><td>1,471.255</td><td>4,940.884</td></tr><tr><th scope="row">回购付款</th><td>4,524.646</td><td>4,619.497</td><td>7,520.965</td></tr><tr><th scope="row">现金分红</th><td>3,241.479</td><td>3,700.169</td><td>3,987.313</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="quarter-cash-flow"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">2026 Q4</th></tr></thead><tbody><tr><th scope="row">经营现金净流量</th><td>1,664.097</td><td>3,817.638</td><td>3,786.212</td><td>3,095.399</td></tr><tr><th scope="row">经营现金净流量同比</th><td>+62.75%</td><td>+33.79%</td><td>+2.76%</td><td>-20.92%</td></tr><tr><th scope="row">经营现金净流量环比</th><td>-57.49%</td><td>+129.41%</td><td>-0.82%</td><td>-18.25%</td></tr><tr><th scope="row">现金资本开支</th><td>156.582</td><td>149.685</td><td>186.224</td><td>250.257</td></tr><tr><th scope="row">现金资本开支同比</th><td>+2.88%</td><td>-12.37%</td><td>+10.12%</td><td>+131.90%</td></tr><tr><th scope="row">现金资本开支环比</th><td>+45.10%</td><td>-4.40%</td><td>+24.41%</td><td>+34.38%</td></tr><tr><th scope="row">自由现金流</th><td>1,507.515</td><td>3,667.953</td><td>3,599.988</td><td>2,845.142</td></tr><tr><th scope="row">自由现金流同比</th><td>+73.22%</td><td>+36.73%</td><td>+2.41%</td><td>-25.25%</td></tr><tr><th scope="row">自由现金流环比</th><td>-60.39%</td><td>+143.31%</td><td>-1.85%</td><td>-20.97%</td></tr><tr><th scope="row">收购与投资净付款</th><td>373.794</td><td>1,593.971</td><td>1,036.238</td><td>1,936.881</td></tr><tr><th scope="row">回购付款</th><td>2,330.593</td><td>1,679.059</td><td>1,183.625</td><td>2,327.688</td></tr><tr><th scope="row">现金分红</th><td>1,009.816</td><td>1,007.696</td><td>995.333</td><td>974.468</td></tr></tbody></table></div>
+<p>FY2026 CFO 增 8.89 亿，其中合并净利增加 6.90 亿，折旧摊销及其他减少 0.86 亿，SBC 增加约 0.07 亿，资产负债及其他净拖累较上年改善 2.78 亿（业绩稿合并口径）。应收与合同资产占用 12.82 亿，薪资应付款增加贡献 11.78 亿。Q4 合并净利润同比增 5.84 亿，CFO 反降 8.19 亿；资产负债变化和其他项减少 12.63 亿、折旧摊销及其他减少 1.56 亿、SBC 增 0.16 亿，可勾稽差额。公司报告 DSO 从 47 天升至 50 天。Q4 未单独拆解经营营运资本合并项，不能把全部差额归因于应收。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737325000222/acn-20251130.htm">FY2026 Q1 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000014/acn-20260228.htm">FY2026 Q2 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000032/acn-20260531.htm">FY2026 Q3 10-Q</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<h2 id="cash-uses">实际现金用途</h2>
+<p>单位 M 美元（1 M＝100 万美元），股数及每股数据另标。柱长以同图最大用途为比例，分红与回购为股东分配，收购投资净额扣除取得现金。</p>
+<ul style="list-style:none;padding:0"><li>现金 CapEx · 742.748<div aria-hidden="true" style="height:.6rem;background:#194e72;print-color-adjust:exact;width:9.876%"></div></li><li>收购与投资净付款 · 4,940.884<div aria-hidden="true" style="height:.6rem;background:#194e72;print-color-adjust:exact;width:65.695%"></div></li><li>现金分红 · 3,987.313<div aria-hidden="true" style="height:.6rem;background:#194e72;print-color-adjust:exact;width:53.016%"></div></li><li>回购付款 · 7,520.965<div aria-hidden="true" style="height:.6rem;background:#194e72;print-color-adjust:exact;width:100.000%"></div></li></ul>
+<figure style="margin:1em 0;break-inside:avoid"><figcaption><strong>FY2026 资金加总与用途</strong> · 单位 M 美元（1 M＝100 万美元），股数及每股数据另标</figcaption><svg viewBox="0 0 725 411" width="100%" aria-label="FY2026 资金加总与用途" role="img"><text x="363" y="25" text-anchor="middle">合并现金</text><rect x="355" y="50" height="230" width="16" fill="#355969"/><path d="M145,88.70 C240,88.70 270,93.70 355,93.70" stroke="#38828b" stroke-opacity=".60" stroke-width="87.394" fill="none"/><text x="126" y="93.70" text-anchor="end">1</text><path d="M145,197.46 C240,197.46 270,184.46 355,184.46" stroke="#557eae" stroke-opacity=".60" stroke-width="94.129" fill="none"/><text x="126" y="202.46" text-anchor="end">2</text><path d="M145,281.48 C240,281.48 270,250.48 355,250.48" stroke="#a5754e" stroke-opacity=".60" stroke-width="37.910" fill="none"/><text x="126" y="286.48" text-anchor="end">3</text><path d="M145,323.54 C240,323.54 270,274.54 355,274.54" stroke="#607c53" stroke-opacity=".60" stroke-width="10.210" fill="none"/><text x="126" y="328.54" text-anchor="end">4</text><path d="M145,346.82 C240,346.82 270,279.82 355,279.82" stroke="#8a639a" stroke-opacity=".60" stroke-width="0.357" fill="none"/><text x="126" y="351.82" text-anchor="end">5</text><path d="M371,52.83 C455,52.83 500,47.83 580,47.83" stroke="#38828b" stroke-opacity=".60" stroke-width="5.655" fill="none"/><text x="600" y="52.83" text-anchor="start">1</text><path d="M371,74.46 C455,74.46 500,87.46 580,87.46" stroke="#557eae" stroke-opacity=".60" stroke-width="37.618" fill="none"/><text x="600" y="92.46" text-anchor="start">2</text><path d="M371,108.45 C455,108.45 500,139.45 580,139.45" stroke="#a5754e" stroke-opacity=".60" stroke-width="30.358" fill="none"/><text x="600" y="144.45" text-anchor="start">3</text><path d="M371,152.26 C455,152.26 500,201.26 580,201.26" stroke="#607c53" stroke-opacity=".60" stroke-width="57.261" fill="none"/><text x="600" y="206.26" text-anchor="start">4</text><path d="M371,181.37 C455,181.37 500,248.37 580,248.37" stroke="#8a639a" stroke-opacity=".60" stroke-width="0.963" fill="none"/><text x="600" y="253.37" text-anchor="start">5</text><path d="M371,182.08 C455,182.08 500,267.08 580,267.08" stroke="#9b7771" stroke-opacity=".60" stroke-width="0.452" fill="none"/><text x="600" y="272.08" text-anchor="start">6</text><path d="M371,231.15 C455,231.15 500,334.15 580,334.15" stroke="#698693" stroke-opacity=".60" stroke-width="97.693" fill="none"/><text x="600" y="339.15" text-anchor="start">7</text></svg><ul style="columns:2;margin-top:0"><li>来源 1 期初现金 11,478.729</li><li>来源 2 经营净现金 12,363.346</li><li>来源 3 新增债务现金 4,979.215</li><li>来源 4 发行普通股收款 1,341.025</li><li>来源 5 出售及其他投资净流入 46.944</li><li>去向 1 现金 CapEx 742.748</li><li>去向 2 收购与投资净付款 4,940.884</li><li>去向 3 现金分红 3,987.313</li><li>去向 4 回购付款 7,520.965</li><li>去向 5 其他融资净付款 126.458</li><li>去向 6 汇率折算减少 59.420</li><li>去向 7 期末现金 12,831.471</li></ul></figure>
+<p>汇率折算放在余额桥的减少侧，属于报表折算影响。员工工资、研发等经营收付已含 CFO，无可核的完整现金分项；支出图从 CFO 之后开始。FY2026 现金资本开支约占营收 1.00%。固定资产主要包括计算机设备/软件、办公改良和设施，未见按 AI 或维护扩张拆分已付款。R&amp;D 及学习投入各约 10 亿美元是公司投入披露，无法等同资本开支。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a></p>
+<h2 id="cash-bridge">最新单季现金桥</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="FY2026 Q4 · 合并现金及现金等价物 · M 美元 · 现金影响符号"><table id="cash-bridge-table"><caption>FY2026 Q4 · 合并现金及现金等价物 · M 美元 · 现金影响符号</caption><thead><tr><th scope="col">项目</th><th scope="col">金额</th></tr></thead><tbody><tr><th scope="row">期初现金</th><td>10,165.245</td></tr><tr><th scope="row">经营现金净流量</th><td>3,095.399</td></tr><tr><th scope="row">现金资本开支</th><td>-250.257</td></tr><tr><th scope="row">购买公司及投资净付款</th><td>-1,936.881</td></tr><tr><th scope="row">出售及其他投资净流入</th><td>2.755</td></tr><tr><th scope="row">新增借款净款</th><td>4,979.215</td></tr><tr><th scope="row">发行普通股收款</th><td>133.248</td></tr><tr><th scope="row">回购付款</th><td>-2,327.688</td></tr><tr><th scope="row">现金分红</th><td>-974.468</td></tr><tr><th scope="row">其他融资净付款</th><td>-34.243</td></tr><tr><th scope="row">汇率变动</th><td>-20.854</td></tr><tr><th scope="row">期末现金</th><td>12,831.471</td></tr></tbody></table></div>
+<p>10,165.245＋3,095.399−2,184.383＋1,776.064−20.854＝12,831.471 M 美元。净增 2,666.226 M，其中新增债务是最大的单项流入；季度资产收购付款和回购约 42.65 亿美元。汇率以同一报表口径计入。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<h2 id="debt">现金、债务与承诺</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="单位 M 美元（1 M＝100 万美元），股数及每股数据另标"><table id="balance"><caption>单位 M 美元（1 M＝100 万美元），股数及每股数据另标</caption><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">现金与现金等价物</th><td>5,004.469</td><td>11,478.729</td><td>12,831.471</td></tr><tr><th scope="row">计息债务含银行借款</th><td>1,024.857</td><td>5,148.653</td><td>10,111.758</td></tr><tr><th scope="row">净债务（计息债务−现金）</th><td>-3,979.612</td><td>-6,330.076</td><td>-2,719.713</td></tr><tr><th scope="row">租赁负债</th><td>3,095.692</td><td>3,034.213</td><td>3,285.232</td></tr><tr><th scope="row">归母权益</th><td>28,288.646</td><td>31,195.446</td><td>31,567.256</td></tr><tr><th scope="row">商誉</th><td>21,120.179</td><td>22,536.416</td><td>26,819.458</td></tr><tr><th scope="row">利息费用</th><td>58.969</td><td>228.555</td><td>303.397</td></tr><tr><th scope="row">EBIT／利息（倍）</th><td>162.7</td><td>44.7</td><td>37.6</td></tr></tbody></table></div>
+<p>FY2026 期末仍有约 27.20 亿美元净现金，较 FY2025 约 63.30 亿下降。净现金口径排除租赁；若加入租赁负债，FY2026 净债务约 5.66 亿。附注 10 债务本金未来五财年依次到期 1、11、13、12、15 亿美元，之后 49 亿美元；本金表与资产负债表账面额有发行成本和其他借款口径差异。附注 8 现有租赁未来未折现付款总额 38.15 亿美元，FY2027 为 7.82 亿，另有尚未开始的租赁未来付款 4.04 亿，主要为办公场地。未见可直接量化的集团 AI 专项采购付款承诺。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737324000278/acn-20240831.htm">FY2024 10-K</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a></p>
+<h2 id="allocation">并购、回购与每股回报</h2>
+<p>FY2024/25/26 现金分红与回购总额分别约 77.66、83.20、115.08 亿美元，占 FCF 约 90.15%、76.51%、99.03%。FY2026 Class A 期末净流通股由 6.219 亿至 5.955 亿（−4.23%）：已发行数增加 1,049.6 万，库存股增加 3,681.9 万，净减 2,632.3 万。FY2026 年度稀释加权平均数较上年下滑 2.36%。公司披露回购与赎回约 3,990 万股，不能直接作为净减少股数。现金流加回的 SBC 为 21.00 亿，投资人仍承担股权激励的经济成本。9 月新增授权 60 亿后总额度约 69.44 亿。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm">Accenture FY2026 10-K，2026-10-16</a> <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a></p>
+<p>公司 FY2026 部署约 49 亿美元完成 17 笔战略收购，FY2027 预计约 80 亿，包括 9 月已交割的约 30 亿 OT 安全组合及条件性的额外约 50 亿。FY2027 指引 FCF 110–118 亿、计划至少回馈 95 亿，按该下限剩余约 15–23 亿；若全部并购计划兑现，单靠当年 FCF 将差约 57–65 亿，需动用期初现金、发行融资或调整支付安排。这是资金压力测试，未计未披露交易价格、股权出资或还债。跟踪并购满四季后有机增量、毛利、回款及净现金。 <a href="https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm">Accenture FY2026 Q4 业绩稿，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/fourth-quarter-fiscal-2026-conference-call-transcript.pdf">Accenture FY2026 Q4 电话会，2026-10-01</a> <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/documents/accenture-investor-day-fy27-presentation.pdf">Accenture 投资者日材料，2026-10-14</a> <a href="https://newsroom.accenture.com/news/2026/volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture">ACN 与大众 IAV 联合公告，2026-11-30</a></p>
+<p>原始现金证据为 10-K F-11、季度 10-Q 和 Q4 8-K；将最终 HTML 与独立核验输入对勾。分项 AI 现金投入和并购项目回报无法在现有报表完整量化。</p>
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p>已核三年四季 CFO、现金资本开支、FCF 和最新单季现金桥，桥差为零。 <a href="#cash-bridge">核验位置</a>。接下来跟踪并购付款和资金来源。</p>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+ "checked_at":"2026-11-24",
+ "quotes":{"2026-05-22":306.51,"2026-05-29":353.29,"2026-09-30":289.66,"2026-11-23":176.67},
+ "quote_sources":{"may":"https://www.statmuse.com/money/ask?q=arm+stock+5%2F2026","nov":"https://finance.yahoo.com/quote/ARM/","month_end":"https://finance.yahoo.com/quote/ARM/history/?frequency=1mo"},
+ "quote_limitations":"Yahoo 页面搜索返回11月23日收盘176.67，直接打开与chart API限流429；ChartExchange可见176.54。选Yahoo作为统一报价锚，存在0.13美元供应商差异，不影响约50%或模型量级，非交易报价。",
+ "baseline":{"as_of":"2026-09-30","arm_gross_T_JPY":42.06,"arm_finance_adjustment_T_JPY":3.90,"holdings_adjusted_T_JPY":71.14,"net_debt_adjusted_T_JPY":11.30,"nav_T_JPY":59.84,"fx_JPY_per_USD":157.35},
+ "sources":{"nav":"https://group.softbank/en/ir/stock/sotp","finance":"https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf","risk":"https://group.softbank/en/ir/investors/management_policy/risk_factor"},
+ "scope":"仅隔离Arm价格影响；固定持股、汇率、其他资产及债务；不含10月OpenAI追加投资、后续融资、利息、税费及其他资产变化，非最新NAV或最新LTV"
+}

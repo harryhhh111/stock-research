@@ -1,4 +1,7 @@
 # 入口建立日期：2026-10-15；正文日期与事实核验状态以原文为准。
+# 历史 Markdown 入口停更，旧正文核对截止 2026-08-28。
+# 当前 HTML 首页由唯一 HTML 索引登记（iren-main），2026-11-23 已交付行业与竞争首轮。
+# HTML 未接入旧 Markdown 章节提取。
 schema_version: 2
 entity_id: company:iren
 kind: company

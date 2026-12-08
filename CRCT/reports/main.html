@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cricut（CRCT）公司研究</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Cricut（CRCT）公司研究</h1>
+    <p class="dek">机器带来用户，订阅和材料的复购怎样兑现？</p>
+    <div class="tags"><span>第二轮 · 业务模式与客户</span><span>整理于 2026-12-06</span><span>财报截至 2026-09-30</span></div>
+  </header>
+  <section id="judgment">
+    <p class="answer"><strong>初步判断</strong>　Cricut 靠机器把用户带进来，平台贡献 FY2025 集团 74.6% 的毛利。2023 到 2025 年，付费订阅增长 11.6%，配件与材料收入下降 26.7%。三季度新机销量回暖后，能有多少首购买家留下并持续付费，仍缺用户批次数据。</p>
+  </section>
+  <nav class="nav-grid" id="contents" aria-label="已研究模块">
+    <a class="card" href="industry-position.html"><strong>行业与竞争</strong><span class="question">买机器的人为什么用下去？</span><span>拆解硬件销量、用户活跃和订阅，比较 Silhouette 与 Brother。</span></a>
+    <a class="card" href="business-model.html"><strong>业务模式与客户</strong><span class="question">买完机器，用户为什么继续付钱？</span><span>核对三项收入、两套分部毛利，以及 Target 和 Coshi Bakery 的真实案例。</span></a>
+  </nav>
+  <section class="lookup" id="next-question">
+    <h2>接下来最值得追问</h2>
+    <p>三季度毛利改善有多少来自可以延续的平台收入和产品销量，有多少来自促销变化、库存变现或关税退款？下一轮用营收与盈利质量底表核对。</p>
+    <p class="note">待研究模块包括营收与盈利质量、现金与资本配置、治理、估值与反证。</p>
+  </section>
+  <section class="review" id="verification">
+    <h2>本轮核验</h2>
+    <p>核对 FY2025 年报、2026 Q2/Q3 季报、Q3 业绩稿及管理层讲稿。已核对地理口径、竞争产品、用户同比与环比、分部毛利与地区贡献，计算口径见<a href="industry-position.html#evidence">行业页数据与复算</a>。最新活跃用户只有全球总量，已补核<a href="industry-position.html#user-geography">历史用户地域与近期销售分布</a>。份额和新机用户转化缺口见<a href="industry-position.html#module-review">行业页核验记录</a>。</p>
+    <p id="delivery-check">已核对 1280 与 375 像素宽离线阅读、键盘导航及 A4 打印。HTML 报告索引和链接检查通过。HTML 未接入旧 Markdown 章节提取。</p>
+    <p>第二轮已核对定价、实名渠道及采用实例、收入确认、回款、分部毛利和三年用户趋势。首购转化、续订、耗材复购及单客户经济性缺口见<a href="business-model.html#module-review">业务页核验记录</a>。</p>
+  </section>
+  <section class="sources" id="sources">
+    <h2>来源与口径</h2>
+    <p>研究主体为 Cricut, Inc. 及合并子公司，Class A 普通股在 Nasdaq 上市（XNAS，CRCT），财年截至 12 月 31 日，报告币种为美元。本轮采用公司合并口径及 Platform、Products 两个披露分部，地区按收货地址归集。</p>
+    <p><a href="industry-position.html#sources">原始披露、竞争产品及行业资料</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,375 @@
+{
+  "matched_turns_by_window_months": {
+    "4": {
+      "dram": [
+        {
+          "prior_quarter": "2018Q4",
+          "first_down_quarter": "2019Q1",
+          "first_down_period_end": "2018-11-29",
+          "first_down_release": "2018-12-18",
+          "confirming_release": "2019-03-20",
+          "peak_date": "2018-07-31",
+          "peak_close": 52.79,
+          "days_to_period_end": 121,
+          "days_to_release": 140
+        },
+        {
+          "prior_quarter": "2020Q3",
+          "first_down_quarter": "2020Q4",
+          "first_down_period_end": "2020-09-03",
+          "first_down_release": "2020-09-29",
+          "confirming_release": "2021-01-07",
+          "peak_date": "2021-01-29",
+          "peak_close": 78.27,
+          "days_to_period_end": -148,
+          "days_to_release": -122
+        },
+        {
+          "prior_quarter": "2021Q4",
+          "first_down_quarter": "2022Q1",
+          "first_down_period_end": "2021-12-02",
+          "first_down_release": "2021-12-20",
+          "confirming_release": "2022-03-29",
+          "peak_date": "2021-12-31",
+          "peak_close": 93.15,
+          "days_to_period_end": -29,
+          "days_to_release": -11
+        }
+      ],
+      "nand": [
+        {
+          "prior_quarter": "2017Q4",
+          "first_down_quarter": "2018Q1",
+          "first_down_period_end": "2017-11-30",
+          "first_down_release": "2017-12-19",
+          "confirming_release": "2018-03-22",
+          "peak_date": "2018-03-29",
+          "peak_close": 52.14,
+          "days_to_period_end": -119,
+          "days_to_release": -100
+        },
+        {
+          "prior_quarter": "2018Q3",
+          "first_down_quarter": "2018Q4",
+          "first_down_period_end": "2018-08-30",
+          "first_down_release": "2018-09-20",
+          "confirming_release": "2018-12-18",
+          "peak_date": "2018-05-31",
+          "peak_close": 57.59,
+          "days_to_period_end": 91,
+          "days_to_release": 112
+        },
+        {
+          "prior_quarter": "2020Q3",
+          "first_down_quarter": "2020Q4",
+          "first_down_period_end": "2020-09-03",
+          "first_down_release": "2020-09-29",
+          "confirming_release": "2021-01-07",
+          "peak_date": "2021-01-29",
+          "peak_close": 78.27,
+          "days_to_period_end": -148,
+          "days_to_release": -122
+        },
+        {
+          "prior_quarter": "2022Q2",
+          "first_down_quarter": "2022Q3",
+          "first_down_period_end": "2022-06-02",
+          "first_down_release": "2022-06-30",
+          "confirming_release": "2022-09-29",
+          "peak_date": "2022-02-28",
+          "peak_close": 88.86,
+          "days_to_period_end": 94,
+          "days_to_release": 122
+        },
+        {
+          "prior_quarter": "2024Q4",
+          "first_down_quarter": "2025Q1",
+          "first_down_period_end": "2024-11-28",
+          "first_down_release": "2024-12-18",
+          "confirming_release": "2025-03-20",
+          "peak_date": "2024-07-31",
+          "peak_close": 109.82,
+          "days_to_period_end": 120,
+          "days_to_release": 140
+        }
+      ]
+    },
+    "6": {
+      "dram": [
+        {
+          "prior_quarter": "2018Q4",
+          "first_down_quarter": "2019Q1",
+          "first_down_period_end": "2018-11-29",
+          "first_down_release": "2018-12-18",
+          "confirming_release": "2019-03-20",
+          "peak_date": "2018-05-31",
+          "peak_close": 57.59,
+          "days_to_period_end": 182,
+          "days_to_release": 201
+        },
+        {
+          "prior_quarter": "2020Q3",
+          "first_down_quarter": "2020Q4",
+          "first_down_period_end": "2020-09-03",
+          "first_down_release": "2020-09-29",
+          "confirming_release": "2021-01-07",
+          "peak_date": "2021-02-26",
+          "peak_close": 91.53,
+          "days_to_period_end": -176,
+          "days_to_release": -150
+        },
+        {
+          "prior_quarter": "2021Q4",
+          "first_down_quarter": "2022Q1",
+          "first_down_period_end": "2021-12-02",
+          "first_down_release": "2021-12-20",
+          "confirming_release": "2022-03-29",
+          "peak_date": "2021-12-31",
+          "peak_close": 93.15,
+          "days_to_period_end": -29,
+          "days_to_release": -11
+        }
+      ],
+      "nand": [
+        {
+          "prior_quarter": "2017Q4",
+          "first_down_quarter": "2018Q1",
+          "first_down_period_end": "2017-11-30",
+          "first_down_release": "2017-12-19",
+          "confirming_release": "2018-03-22",
+          "peak_date": "2018-05-31",
+          "peak_close": 57.59,
+          "days_to_period_end": -182,
+          "days_to_release": -163
+        },
+        {
+          "prior_quarter": "2018Q3",
+          "first_down_quarter": "2018Q4",
+          "first_down_period_end": "2018-08-30",
+          "first_down_release": "2018-09-20",
+          "confirming_release": "2018-12-18",
+          "peak_date": "2018-05-31",
+          "peak_close": 57.59,
+          "days_to_period_end": 91,
+          "days_to_release": 112
+        },
+        {
+          "prior_quarter": "2020Q3",
+          "first_down_quarter": "2020Q4",
+          "first_down_period_end": "2020-09-03",
+          "first_down_release": "2020-09-29",
+          "confirming_release": "2021-01-07",
+          "peak_date": "2021-02-26",
+          "peak_close": 91.53,
+          "days_to_period_end": -176,
+          "days_to_release": -150
+        },
+        {
+          "prior_quarter": "2022Q2",
+          "first_down_quarter": "2022Q3",
+          "first_down_period_end": "2022-06-02",
+          "first_down_release": "2022-06-30",
+          "confirming_release": "2022-09-29",
+          "peak_date": "2021-12-31",
+          "peak_close": 93.15,
+          "days_to_period_end": 153,
+          "days_to_release": 181
+        },
+        {
+          "prior_quarter": "2024Q4",
+          "first_down_quarter": "2025Q1",
+          "first_down_period_end": "2024-11-28",
+          "first_down_release": "2024-12-18",
+          "confirming_release": "2025-03-20",
+          "peak_date": "2024-06-28",
+          "peak_close": 131.53,
+          "days_to_period_end": 153,
+          "days_to_release": 173
+        }
+      ]
+    }
+  },
+  "drawdown_signals_by_threshold_pct": {
+    "20": [
+      {
+        "date": "2018-09-28",
+        "close": 45.23,
+        "peak_date": "2018-05-31",
+        "drawdown_pct": 21.46,
+        "next_six_months_asp_turns": {
+          "dram": [
+            "2019Q1"
+          ],
+          "nand": []
+        },
+        "next_three_months_price_first_barrier": "down_15"
+      },
+      {
+        "date": "2020-03-31",
+        "close": 42.06,
+        "peak_date": "2019-12-31",
+        "drawdown_pct": 21.79,
+        "next_six_months_asp_turns": {
+          "dram": [
+            "2020Q4"
+          ],
+          "nand": [
+            "2020Q4"
+          ]
+        },
+        "next_three_months_price_first_barrier": "up_15"
+      },
+      {
+        "date": "2021-09-30",
+        "close": 70.98,
+        "peak_date": "2021-02-26",
+        "drawdown_pct": 22.45,
+        "next_six_months_asp_turns": {
+          "dram": [
+            "2022Q1"
+          ],
+          "nand": []
+        },
+        "next_three_months_price_first_barrier": "up_15"
+      },
+      {
+        "date": "2022-04-29",
+        "close": 68.19,
+        "peak_date": "2021-12-31",
+        "drawdown_pct": 26.8,
+        "next_six_months_asp_turns": {
+          "dram": [],
+          "nand": [
+            "2022Q3"
+          ]
+        },
+        "next_three_months_price_first_barrier": "down_15"
+      },
+      {
+        "date": "2024-08-30",
+        "close": 96.24,
+        "peak_date": "2024-06-28",
+        "drawdown_pct": 26.83,
+        "next_six_months_asp_turns": {
+          "dram": [],
+          "nand": [
+            "2025Q1"
+          ]
+        },
+        "next_three_months_price_first_barrier": "neither"
+      },
+      {
+        "date": "2026-07-31",
+        "close": 823.03,
+        "peak_date": "2026-06-30",
+        "drawdown_pct": 28.7,
+        "next_six_months_asp_turns": null,
+        "next_three_months_price_first_barrier": "up_15"
+      }
+    ],
+    "25": [
+      {
+        "date": "2018-10-31",
+        "close": 37.72,
+        "peak_date": "2018-05-31",
+        "drawdown_pct": 34.5,
+        "next_six_months_asp_turns": {
+          "dram": [
+            "2019Q1"
+          ],
+          "nand": []
+        },
+        "next_three_months_price_first_barrier": "down_15"
+      },
+      {
+        "date": "2022-04-29",
+        "close": 68.19,
+        "peak_date": "2021-12-31",
+        "drawdown_pct": 26.8,
+        "next_six_months_asp_turns": {
+          "dram": [],
+          "nand": [
+            "2022Q3"
+          ]
+        },
+        "next_three_months_price_first_barrier": "down_15"
+      },
+      {
+        "date": "2024-08-30",
+        "close": 96.24,
+        "peak_date": "2024-06-28",
+        "drawdown_pct": 26.83,
+        "next_six_months_asp_turns": {
+          "dram": [],
+          "nand": [
+            "2025Q1"
+          ]
+        },
+        "next_three_months_price_first_barrier": "neither"
+      },
+      {
+        "date": "2026-07-31",
+        "close": 823.03,
+        "peak_date": "2026-06-30",
+        "drawdown_pct": 28.7,
+        "next_six_months_asp_turns": null,
+        "next_three_months_price_first_barrier": "up_15"
+      }
+    ],
+    "30": [
+      {
+        "date": "2018-10-31",
+        "close": 37.72,
+        "peak_date": "2018-05-31",
+        "drawdown_pct": 34.5,
+        "next_six_months_asp_turns": {
+          "dram": [
+            "2019Q1"
+          ],
+          "nand": []
+        },
+        "next_three_months_price_first_barrier": "down_15"
+      },
+      {
+        "date": "2019-05-31",
+        "close": 32.61,
+        "peak_date": "2018-07-31",
+        "drawdown_pct": 38.23,
+        "next_six_months_asp_turns": {
+          "dram": [],
+          "nand": []
+        },
+        "next_three_months_price_first_barrier": "up_15"
+      },
+      {
+        "date": "2022-06-30",
+        "close": 55.28,
+        "peak_date": "2021-12-31",
+        "drawdown_pct": 40.65,
+        "next_six_months_asp_turns": {
+          "dram": [],
+          "nand": []
+        },
+        "next_three_months_price_first_barrier": "neither"
+      },
+      {
+        "date": "2024-12-31",
+        "close": 84.16,
+        "peak_date": "2024-06-28",
+        "drawdown_pct": 36.01,
+        "next_six_months_asp_turns": {
+          "dram": [],
+          "nand": []
+        },
+        "next_three_months_price_first_barrier": "neither"
+      }
+    ]
+  },
+  "current_drawdown": {
+    "peak_month_end": "2026-06-30",
+    "peak_close": 1154.29,
+    "snapshot_date": "2026-11-25",
+    "snapshot_close": 601.25,
+    "return_pct": -47.91
+  }
+}

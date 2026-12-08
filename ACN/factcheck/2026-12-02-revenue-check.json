@@ -1,0 +1,32 @@
+{
+  "report": "ACN/reports/revenue-profit.html",
+  "sha256": "34db19021d3d78f1c949a04108482688ba4f8e930e825c3ba88b579fd7f7912c",
+  "expected": {
+    "annual-revenue": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "quarter-revenue": [
+      "2026Q1",
+      "2026Q2",
+      "2026Q3",
+      "2026Q4"
+    ]
+  },
+  "actual": {
+    "annual-revenue": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "quarter-revenue": [
+      "2026Q1",
+      "2026Q2",
+      "2026Q3",
+      "2026Q4"
+    ]
+  },
+  "period_exceptions": {},
+  "errors": []
+}

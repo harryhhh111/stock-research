@@ -1,0 +1,19 @@
+{
+  "source": "https://group.softbank/en/ir/stock/sotp",
+  "accessed_at": "2026-11-24",
+  "as_of": "2026-09-30",
+  "unit": "JPY trillion",
+  "holdings": {
+    "Arm（融资调整后）": 38.16,
+    "愿景基金 1（SVF1）": 3.45,
+    "愿景基金 2（SVF2，含 OpenAI）": 20.07,
+    "拉美基金": 0.96,
+    "SoftBank Corp.（融资调整后）": 3.42,
+    "T-Mobile（融资调整后）": 0,
+    "其他": 5.07
+  },
+  "total": 71.14,
+  "adjusted_net_debt": 11.3,
+  "nav": 59.84,
+  "ltv_pct": 15.9
+}

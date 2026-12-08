@@ -1,0 +1,14 @@
+{
+  "basis": "9月末同一时点；借款账面额按期末汇率折美元，并非合同本金精确值",
+  "pledged_shares": 769029000,
+  "price_USD": 289.66,
+  "collateral_B_USD": 222.75694014000004,
+  "loan_book_USD_B": 24.76606291706387,
+  "facility_USD_B": 25,
+  "book_loan_to_collateral_pct": 11.1179758985281,
+  "full_facility_to_collateral_pct": 11.222994885945104,
+  "book_balance_div_facility_pct": 99.06425166825548,
+  "after_50pct_fall_from_september_book_LTV_pct": 22.2359517970562,
+  "nov23_static_book_LTV_pct": 18.22852153035405,
+  "result": "通过；约11%是贷款/抵押市值，约99%是账面折算额/授信总额，二者不能混用"
+}

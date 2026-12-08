@@ -361,7 +361,7 @@
           "flows": []
         },
         "print_pdf_page_count": 6,
-        "html_sha256": "a0f92e87f2d711a30bebd319d2e83710f9a7a6920acedf7a43f6909db1b7b76b"
+        "html_sha256": "b7715918546319303b54cebc4c542ea236ba883923e28e974aca7c0ae9d04495"
       }
     }
   },
@@ -374,7 +374,7 @@
     "primary_filings": "../QXO.html#src-1"
   },
   "mechanical_checks": {
-    "arithmetic_and_local_structure": 302,
+    "arithmetic_and_local_structure": 303,
     "files_indexed_without_errors": 38,
     "known_partial_status_kept": true
   },
@@ -561,5 +561,11 @@
     "visual": "离线复核桌面、390px 窄屏、打印样式及A4输出。实际点击首页决策链接，确认落到投资决策小节，键盘检查原模块卡片顺序。",
     "report_index_errors": [],
     "remaining": "权证时间价值、优先股转换和分配路径尚未完整定价，经营整合后的可持续每股现金仍待财报验证。"
+  },
+  "valuation_layout_follow_up": {
+    "date": "2026-12-02",
+    "scope": "QXO估值页顺序复核。估值核验置于投资决策之前，投资决策为最后一个二级标题，保留原锚点与首页直链。",
+    "evidence": "QXO/reports/valuation.html#investment-decision",
+    "checks": "reports.py check --full-company qxo-main 无错误；复算检查、离线桌面/移动/打印和首页真实跳转通过。"
   }
 }

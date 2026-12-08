@@ -38,7 +38,10 @@ def num(x):return f'{x:,.2f}'
 def pct(x):return f'{x:+.2f}%'
 CSS='''*{box-sizing:border-box}body{margin:0;background:#f2f4f3;color:#172c32;font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1120px;margin:auto;padding:42px 32px 80px}h1{font-size:36px;line-height:1.3;letter-spacing:-1px}h2{margin-top:44px;border-top:1px solid #ccd5d4;padding-top:22px;font-size:25px}.meta,.source,small{font-size:13px;color:#52676c}.answer{background:#113e49;color:#fff;padding:25px;border-radius:12px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:25px 0}.card{display:block;border:1px solid #c9d6d3;border-radius:12px;padding:23px;background:#fff;text-decoration:none;color:inherit}.card b{display:block;font-size:23px}.card:hover,.card:focus{outline:3px solid #2b8076}a{color:#126b68}table{width:100%;border-collapse:collapse;background:white;font-size:14px}td,th{padding:12px 15px;border-bottom:1px solid #dce2df;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left;min-width:135px}th{background:#e3ece8}.table-wrap{overflow-x:auto;margin:18px 0}.chart{overflow-x:auto;background:white;padding:20px;border-radius:12px;margin:20px 0}svg{display:block;min-width:680px;width:100%;height:auto}svg text{font:13px sans-serif;fill:#233b41}.notice{padding:15px;border-left:4px solid #b96c32;background:#fff1df}nav{font-size:14px}footer{margin-top:38px;font-size:13px} @media(max-width:600px){main{padding:24px 18px}h1{font-size:28px}.cards{grid-template-columns:1fr}td,th{padding:10px}body{font-size:16px}}@media print{body{background:white;font-size:11pt}main{padding:0;max-width:none}nav{display:none}.cards{display:block}.card{margin:8px 0;break-inside:avoid}.table-wrap{overflow:visible}table{font-size:9pt}tr,svg{break-inside:avoid}svg{min-width:0}.chart{padding:8px}a{color:inherit}h2{break-after:avoid} @page{size:A4;margin:15mm}'''
 def page(title,body,home='main.html'):
+ if title.startswith('闪迪 SNDK') or title=='闪迪｜行业、周期与竞争':
+  body+='<p class="source">2026-11-20修订：同行扩产摘要及公司影响直接展示于行业模块，首页增加直达入口；证据截止日保持11月19日。</p>'
  meta='更新 2026-11-19　|　全球NAND与SSD · 证据截至2026-11-19' if title.startswith('NAND') else '更新 2026-11-19　|　财报 FY2027 Q1 · 2026-10-02　|　行情 2026-11-18 收盘 · USD'
+ if title.startswith('闪迪 SNDK') or title=='闪迪｜行业、周期与竞争':meta=meta.replace('更新 2026-11-19','更新 2026-11-20')
  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+CSS+'</style></head><body><main><nav><a href="'+home+'">← 研究首页</a></nav><h1>'+title+'</h1><p class="meta">'+meta+'</p>'+body+'<footer>原始披露 / 管理层指引 / 媒体转述 / 自行复算 / 我的推演分别标注。金额 M美元＝100万美元。静态离线报告。</footer></main></body></html>'
 A={'2023':[6086,500,3637,1949], '2024':[6663,325,4069,2269], '2025':[7355,960,4127,2268], '2026':[20248,5153,12160,2935]}
 Q={'2026Q1':[2308,269,1387,652],'2026Q4':[8965,2977,5432,556],'2027Q1':[11031,4802,5832,397]}
@@ -251,6 +254,9 @@ b+=p('新增供给跟踪：2027 NAND bit供给+25–30%、行业CapEx299亿美�
 b=b.replace('负数利润-CFO调节以带符号表兜底。结构与视觉结果运行后记录，未核验的项目不升级verified。','负数利润-CFO调节以瀑布图及带符号表展示。最终期间检查见factcheck/revenue-coverage.json，现金复算见cash-verification.json，结构/入口见report-index-verification.json与entry-verification.json；各检查不替代内容核验。')
 vcheck=HERE/'visual-checks.json'
 if vcheck.exists():b+=h('visual-audit','实际视觉检查')+p('本地Chrome断网打开所有九页，桌面1440px、窄屏390px和A4打印分别检查，详情及逐页指标在factcheck/visual-checks.json。页面无网络展示依赖；横向财务表保留滚动，打印保留完整表列。')
+b=b.replace('<a class="card" href="industry-position.html">','<a class="card" href="industry-position.html#peer-capacity">',1)
+b=b.replace('处于周期哪一段？AI与厂商扩产如何影响盈利？','重点：三星、SK/Solidigm、美光、长江存储与铠侠联盟何时扩供，怎样影响闪迪盈利？',1)
+b+=p('11月20日本轮验收范围：同行扩产在公司页的直接呈现、首页定位与影响分析。新版营收覆盖脚本另发现此前财务页缺FY2026 Q2–Q4集团营收连续季度，旧财务验收不满足新规则；该缺口尚未在本轮补齐，全文继续partial，不以本轮导航检查替代财务验收。')
 (OUT/'main.html').write_text(page('闪迪 SNDK｜高利润与下行周期的再定价',b))
 
 # Minimal research input audit, no duplicated report text.

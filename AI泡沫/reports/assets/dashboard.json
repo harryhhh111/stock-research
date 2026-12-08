@@ -1,28 +1,35 @@
 {
   "schema_version": 2,
   "topic_id": "topic:ai-bubble",
-  "snapshot_id": "2026-11-27",
+  "snapshot_id": "2026-12-07",
   "overview": {
-    "headline": "信用市场开始为 AI 投融资风险定价，行业性偿付危机尚未得到证实",
-    "summary": "本专题从投资承诺、资产估值、抵押融资和现金偿付跟踪 AI 投融资风险。当前首个观察对象是软银集团：其信用担忧上升已有市场报价支持，但单个发行人的 CDS 变化不能证明实际资金缺口，更不能直接外推为整个 AI 行业的泡沫结论。",
+    "title": "泡沫与信用风险",
+    "headline": "软银信用报价上升，Strategy 优先股折价扩大",
+    "summary": "两家发行人出现不同的市场警讯。软银仍需核对抵押融资和近期到期现金，Strategy 需要跟踪优先股融资、美元储备和 BTC 变现。",
     "observations": [
       {
         "id": "credit-repricing",
-        "title": "信用担忧上升，但报价口径需要分开看",
-        "detail": "软银集团五年期 CDS 在 11 月 6 日的报道盘中高点为 466 基点，11 月 25 日的报道报价为 501 基点。两个点位支持市场担忧上升，但报价类型不同，不应拼接成连续可交易序列，也不能据此计算违约概率。",
-        "source_ids": ["reuters-nov06", "reuters-nov25"]
+        "title": "已经变了什么？",
+        "detail": "给软银债务买五年期违约保障，市场报价从 11 月 25 日的 501 升到 12 月 5 日约 585 基点。报价上升说明市场给软银的信用风险定价更高。两次报价来自不同数据源。",
+        "source_ids": ["reuters-nov25", "japan-times-dec07"]
       },
       {
         "id": "liquidity-verification",
-        "title": "市场定价不等于实际资金缺口",
-        "detail": "资金余量情景以 2026 年 9 月末披露头寸为起点，只扣除已付 OpenAI 投资款和未来一年披露的债券赎回；它不是监测时点的实际现金，也未覆盖全部流入、流出和最低运营现金需求。实际追保、提前还款和授信可用性仍需逐项确认。",
+        "title": "软银已经缺钱了吗？",
+        "detail": "目前无法确认。看板里的 2.30–2.81 万亿日元是从 9 月末出发、只扣两项已知支出的试算余量。实际可用现金及完整到期付款表仍待核对。",
         "source_ids": ["softbank-briefing", "softbank-openai-payment"]
       },
       {
-        "id": "coverage-limit",
-        "title": "当前覆盖范围不足以形成行业结论",
-        "detail": "目前仅建立软银集团一个分析模块，尚未形成跨公司、跨融资工具的可比样本。因此本页不输出 AI 泡沫指数、综合崩盘评分或行业违约概率，后续模块用于检验当前风险链是否具有共性。",
-        "source_ids": []
+        "id": "next-signal",
+        "title": "什么会让风险升级？",
+        "detail": "先看 2027 年 1 月 6 日到期的 4.05 亿欧元普通债。若到期债务和银行要求补的现金加起来，超过届时能动用的资金，就该提高偿付预警。",
+        "source_ids": ["softbank-bonds", "softbank-financials"]
+      },
+      {
+        "id": "strategy-financing",
+        "title": "Strategy 的融资信号",
+        "detail": "STRC 收于 87.06 美元，当前分派率对应约 13.78% 收益率。若后续融资与售币均未落实，首个模型补资窗口是 2028 年 3 月可转债回售。",
+        "source_ids": ["strategy-strc", "strategy-q3"]
       }
     ],
     "risk_chain": [
@@ -53,42 +60,51 @@
     ],
     "methodology": "以发行人披露、正式公告和注明报价类型的信用市场报道为证据，分别记录事实、派生情景与未确认事项。金额保留十进制字符串和原始单位；主题判断必须说明覆盖范围，单个模块只作为检验风险链的入口。",
     "limitations": [
-      "当前仅覆盖软银集团，不能据此代表整个 AI 行业。",
+      "当前覆盖软银集团和 Strategy。两者资产、融资和付款机制不同，仍缺行业扩散证据。",
       "CDS 观察包含不同报价类型，不构成连续可交易序列或违约概率。",
       "完整偿付时间表、监测时点实际可动用现金及潜在追保条件仍待核对。"
     ],
     "sources": {
+      "japan-times-dec07": {"label": "《日本时报》转述彭博 12 月 5 日观察值", "url": "https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/", "published_at": "2026-12-07"},
+      "softbank-bonds": {"label": "软银普通债与商业票据清单", "url": "https://group.softbank/en/ir/stock/bond", "as_of": "2026-09-30"},
       "reuters-nov06": {"label": "路透 11 月 6 日引述 Markit", "url": "https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222", "published_at": "2026-11-06"},
       "reuters-nov25": {"label": "路透 11 月 25 日引述 Markit", "url": "https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html", "published_at": "2026-11-25"},
       "softbank-nav": {"label": "软银 9 月末 NAV 与 LTV", "url": "https://group.softbank/en/ir/stock/sotp", "as_of": "2026-09-30"},
       "softbank-financials": {"label": "软银半年度财报，第 32、67–68 页", "url": "https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
       "softbank-briefing": {"label": "软银财报说明 Finance 25–26 页", "url": "https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
-      "softbank-openai-payment": {"label": "软银 10 月 1 日 OpenAI 付款公告", "url": "https://group.softbank/en/news/press/20261001", "published_at": "2026-10-01"}
+      "softbank-openai-payment": {"label": "软银 10 月 1 日 OpenAI 付款公告", "url": "https://group.softbank/en/news/press/20261001", "published_at": "2026-10-01"},
+      "strategy-strc": {"label": "STRC 历史收盘价", "url": "https://finance.yahoo.com/quote/STRC/history/", "as_of": "2026-12-04"},
+      "strategy-q3": {"label": "Strategy 三季报，回售及债务条款", "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm", "as_of": "2026-09-30"}
     }
   },
   "issuers": [
     {
       "issuer_id": "company:softbank-group",
       "name": "软银集团",
+      "tags": ["AI 泡沫"],
       "legal_name": "SoftBank Group Corp.",
       "summary": "以母公司为观察对象，跟踪 OpenAI 投资承诺、Arm 等资产估值、抵押融资与现金偿付之间的传导。",
       "security": {"market": "JP", "mic": "XTKS", "symbol": "9984"},
       "report_id": "softbank-group-debt-structure",
       "report_anchor": "default-risk-triggers",
-      "market_as_of": "2026-11-25",
+      "market_as_of": "2026-12-05",
       "financial_as_of": "2026-09-30",
       "market_signal": {"status": "rising", "label": "市场担忧上升"},
       "liquidity_signal": {"status": "unconfirmed", "label": "实际资金缺口待确认"},
       "metrics": [
-        {"id": "cds_5y", "label": "五年期违约保障报价", "value": "501", "unit": "bps", "as_of": "2026-11-25", "status": "reported", "source_ids": ["reuters-nov25"]},
+        {"id": "cds_5y", "label": "五年期违约保障报价", "value": "585", "unit": "bps", "as_of": "2026-12-05", "status": "reported", "source_ids": ["japan-times-dec07"]},
         {"id": "net_debt_to_holdings", "label": "净债务占持仓价值", "value": "15.9", "unit": "percent", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-nav"]},
         {"id": "guaranteed_openai_financing", "label": "OpenAI 相关担保贷款", "value": "10", "unit": "USD_billion", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-financials"]},
         {"id": "parent_term_loan", "label": "母公司定期贷款原借款额", "value": "11.87", "unit": "USD_billion", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-financials"]},
+        {"id": "holding_company_debt", "label": "控股层有息债务及租赁", "value": "23.9491", "unit": "JPY_trillion", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-finance-debt"]},
+        {"id": "arm_collateral_debt", "label": "Arm 质押借款账面余额", "value": "3.8969", "unit": "JPY_trillion", "as_of": "2026-09-30", "status": "reported", "source_ids": ["softbank-finance-debt"]},
         {"id": "current_available_cash", "label": "监测时点实际可动用现金", "value": null, "unit": "JPY_trillion", "as_of": null, "status": "unknown", "source_ids": []}
       ],
       "cds_observations": [
         {"as_of": "2026-11-06", "value_bps": "466", "quote_type": "intraday_high", "source_ids": ["reuters-nov06"]},
-        {"as_of": "2026-11-25", "value_bps": "501", "quote_type": "reported_quote", "source_ids": ["reuters-nov25"]}
+        {"as_of": "2026-11-25", "value_bps": "501", "quote_type": "reported_quote", "source_ids": ["reuters-nov25"]},
+        {"as_of": "2026-11-26", "value_bps": "534.6", "quote_type": "reported_quote", "source_ids": ["reuters-nov26"]},
+        {"as_of": "2026-12-05", "value_bps": "585", "quote_type": "reported_quote", "source_ids": ["japan-times-dec07"], "approximate": true}
       ],
       "liquidity_scenario": {
         "status": "partial_scenario",
@@ -102,19 +118,83 @@
         "conditional_undrawn_credit": "0.5114",
         "source_ids": ["softbank-briefing"],
         "coverage_note": "以期末披露为起点，仅扣两项已知支出，假设无其他净流入且不预留最低运营现金。是否仍能动用额度有待确认。",
-        "missing": ["监测时点实际可动用现金", "逐笔银行本金和利息", "实际追保阈值及可能加速到期的付款"]
+        "missing": [
+          "监测时点实际可动用现金",
+          "逐笔银行本金和利息",
+          "实际追保阈值及可能加速到期的付款"
+        ]
       },
       "watch_items": [
+        {"id": "combined_debt", "label": "综合债务与追索", "detail": "控股层债务及租赁 23.9491 万亿日元，剔除 Arm 质押借款 3.8969 万亿后仍有 20.0522 万亿，包含不同追索性质。余额不能直接视作一年内到期额。", "source_ids": ["softbank-finance-debt"]},
+        {"id": "euro_bond_maturity", "label": "下一笔已识别的普通债", "detail": "回查 2027-01-06 到期的 4.05 亿欧元普通债实际赎回安排。此项属于债券赎回窗口内明细。", "source_ids": ["softbank-bonds"]},
+        {"id": "investment_commitments", "label": "已付与待交割投资", "detail": "DigitalBridge 与本轮 OpenAI 追加投资已完成。ABB 机器人业务仍需确认交割范围、付款时间和已落实融资，不列为确定的短期付款。", "source_ids": ["softbank-digitalbridge", "softbank-openai-payment", "softbank-abb"]},
         {"id": "openai_collateral_call", "label": "有无现金追保或提前还款", "detail": "核实母公司担保的 OpenAI 相关贷款是否触发现金抵押或提前还款要求。", "source_ids": ["softbank-financials"]},
         {"id": "next_parent_payment", "label": "母公司下一笔还本", "detail": "定期贷款最晚于 2028 年 9 月全数偿还，下一笔分期日期仍待核对。", "source_ids": ["softbank-financials"]}
       ],
       "sources": {
         "reuters-nov06": {"label": "路透 11 月 6 日引述 Markit", "url": "https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222", "published_at": "2026-11-06"},
+        "japan-times-dec07": {"label": "《日本时报》转述彭博 12 月 5 日观察值（约数）", "url": "https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/", "published_at": "2026-12-07"},
+        "reuters-nov26": {"label": "路透 11 月 26 日报道", "url": "https://in.marketscreener.com/news/investors-see-rising-risk-of-softbank-default-as-pressure-grows-on-ai-bets-ce7851d8df80f321", "published_at": "2026-11-26"},
+        "softbank-bonds": {"label": "软银普通债与商业票据清单", "url": "https://group.softbank/en/ir/stock/bond", "as_of": "2026-09-30"},
+        "softbank-digitalbridge": {"label": "DigitalBridge 交割公告", "url": "https://group.softbank/en/news/press/20260930", "published_at": "2026-09-30"},
+        "softbank-abb": {"label": "ABB 机器人业务并购进展", "url": "https://group.softbank/en/news/press/20261106", "published_at": "2026-11-06"},
+        "softbank-finance-debt": {"label": "软银财务说明 Finance 第 28、43 页", "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
         "reuters-nov25": {"label": "路透 11 月 25 日引述 Markit", "url": "https://www.streetinsider.com/Reuters/AI%2Bcredit%2Bdefault%2Bswap%2Bspreads%2Bwiden/27397502.html", "published_at": "2026-11-25"},
         "softbank-nav": {"label": "软银 9 月末 NAV 与 LTV", "url": "https://group.softbank/en/ir/stock/sotp", "as_of": "2026-09-30"},
         "softbank-financials": {"label": "软银半年度财报，第 32、67–68 页", "url": "https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
         "softbank-briefing": {"label": "软银财报说明 Finance 25–26 页", "url": "https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
         "softbank-openai-payment": {"label": "软银 10 月 1 日 OpenAI 付款公告", "url": "https://group.softbank/en/news/press/20261001", "published_at": "2026-10-01"}
+      }
+    },
+    {
+      "issuer_id": "company:strategy",
+      "name": "Strategy",
+      "legal_name": "Strategy Inc",
+      "tags": ["比特币财库", "融资反馈"],
+      "summary": "跟踪 BTC 净储备、两级股权融资成本和可转债回售之间的传导。",
+      "security": {"market": "US", "mic": "XNAS", "symbol": "MSTR"},
+      "report_id": "mstr-bubble-risk",
+      "report_anchor": "risk-verdict",
+      "market_as_of": "2026-12-04",
+      "financial_as_of": "2026-09-30",
+      "market_signal": {"status": "rising", "label": "优先股折价扩大"},
+      "market_basis": "STRC 二级价格及条件股息收益率",
+      "market_note": "STRC 从 98.90 跌到 87.06 美元；按当前分派率复算，现金股息收益率由 12.13% 升到 13.78%。",
+      "liquidity_signal": {"status": "unconfirmed", "label": "首笔回售有情景缓冲，延伸到 2028 年出现压力"},
+      "metrics": [
+        {"id": "strc_close", "label": "STRC 收盘价", "value": "87.06", "unit": "USD", "as_of": "2026-12-04", "status": "reported", "source_ids": ["strategy-strc"]},
+        {"id": "mnav", "label": "普通股净储备倍数", "value": "1.0315", "unit": "ratio", "as_of": "2026-12-04", "status": "derived", "source_ids": ["strategy-brief"]},
+        {"id": "usd_assets", "label": "美元资产", "value": "4.526", "unit": "USD_billion", "as_of": "2026-11-29", "status": "reported", "source_ids": ["strategy-nov29", "strategy-brief"]}
+      ],
+      "cds_observations": [],
+      "liquidity_scenario": {
+        "status": "partial_scenario",
+        "unit": "USD_billion",
+        "opening_as_of": "2026-11-29",
+        "opening_headroom": "4.526",
+        "known_outflows": [
+          {"id": "put_2027", "label": "2028 债券在首个日期全额回售", "value": "1.010", "payment_date": "2027-09-15", "source_ids": ["strategy-q3"]},
+          {"id": "carry_and_secured", "label": "模拟股息和利息以及有担保贷款", "value": "1.145441", "window_start": "2026-11-29", "window_end": "2027-09-15", "source_ids": ["strategy-q3", "strategy-brief"]}
+        ],
+        "conditional_undrawn_credit": "0",
+        "source_ids": ["strategy-nov29", "strategy-q3", "strategy-brief"],
+        "coverage_note": "用 11 月末美元资产作为起点，假设董事会准许使用专门储备支付本金、无新增融资及卖币，并在首个日期全额回售。图示为 2027 年 9 月 15 日模拟余额。",
+        "missing": [
+          "实际回售量",
+          "母公司可用资金",
+          "融资或 BTC 变现实际到账时间"
+        ]
+      },
+      "watch_items": [
+        {"id": "funding", "label": "融资反馈", "detail": "优先股连续折价、无净发行且美元资产持续消耗时，复核下一笔回售前现金。", "source_ids": ["strategy-strc", "strategy-nov29"]},
+        {"id": "put_2028", "label": "2028 年 3 月窗口", "detail": "若两批债券依次全额回售且无再融资及售币，2028 年 3 月 1 日首次出现约 2.58 亿美元模拟缺口。关注现金是否提前落实。", "source_ids": ["strategy-q3", "strategy-brief"]},
+        {"id": "use_of_reserve", "label": "专门储备与本金", "detail": "公开美元资产包含专门储备。需确认董事会授权以及母公司到账资金。", "source_ids": ["strategy-brief", "strategy-nov29"]}
+      ],
+      "sources": {
+        "strategy-q3": {"label": "Strategy 三季报，回售及债务条款", "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm", "as_of": "2026-09-30"},
+        "strategy-nov29": {"label": "Strategy 11 月 30 日 8-K", "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm", "published_at": "2026-11-30"},
+        "strategy-brief": {"label": "Strategy 11 月 29 日投资者简报", "url": "https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf", "as_of": "2026-11-29"},
+        "strategy-strc": {"label": "STRC 历史收盘价", "url": "https://finance.yahoo.com/quote/STRC/history/", "as_of": "2026-12-04"}
       }
     }
   ]

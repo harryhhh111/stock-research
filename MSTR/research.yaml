@@ -1,0 +1,23 @@
+# HTML 研究由唯一 HTML 索引中的 mstr-main 提供，未接入旧 Markdown 章节提取。
+# 此入口仅用于定位 2026-12-07 的历史回测证据。
+schema_version: 2
+entity_id: company:strategy
+kind: company
+name: Strategy Inc
+aliases: [MSTR, MicroStrategy, 微策略]
+securities:
+  - market: US
+    mic: XNAS
+    symbol: MSTR
+primary_document: factcheck/2026-12-07-BTC-MSTR回测核验.md
+research_scope: 历史 Markdown 仅记录至 2026-12-04 的配对回测，已固定证据版本。完整公司研究在 HTML 索引的 mstr-main，未接入旧 Markdown 章节提取。
+documents: []
+related_entities: []
+sections:
+  thesis: null
+  open_questions: null
+  metrics:
+    path: factcheck/2026-12-07-BTC-MSTR回测核验.md
+    heading_path: ["多 BTC 现货、空 MSTR 一年回测", "回测结果"]
+  risks: null
+  research_metadata: null

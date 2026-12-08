@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "company": "Accenture plc (NYSE: ACN)",
+  "share_basis": "NYSE Class A ordinary share, current shares exclude treasury shares",
+  "currency": "USD",
+  "price": 227.66,
+  "price_date": "2026-12-01",
+  "net_profit": 8374.963,
+  "profit_unit": "M",
+  "profit_period_start": "2025-09-01",
+  "profit_period_end": "2026-08-31",
+  "profit_basis": "GAAP diluted EPS numerator including 7.907 million USD exchangeable-share earnings to align with diluted target share count; excludes other NCI, 10-K Note 3",
+  "current_shares": 590737475,
+  "target_shares": 600000000,
+  "target_fiscal_year": "FY2029",
+  "target_date": "2029-08-31",
+  "required_return": 0.1,
+  "target_pe": 18,
+  "sensitivity_pe": [
+    15,
+    18,
+    21
+  ],
+  "assumptions_confirmed": true,
+  "applicability": {
+    "comparable_profit": true,
+    "major_capital_changes": false,
+    "special_industry": false
+  },
+  "evidence": {
+    "price": {
+      "source": "https://finance.yahoo.com/quote/ACN/history/ ; 4 PM closing cross-check https://markets.chroniclejournal.com/observerreporter/quote?Symbol=NY%3AACN",
+      "status": "verified",
+      "source_date": "2026-12-01",
+      "currency": "USD"
+    },
+    "net_profit": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm Note 3",
+      "status": "verified",
+      "source_date": "2026-10-16",
+      "currency": "USD"
+    },
+    "current_shares": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm cover, 2026-10-02: 668722814 issued including 77985339 treasury shares",
+      "status": "verified",
+      "source_date": "2026-10-16",
+      "currency": "shares"
+    }
+  }
+}

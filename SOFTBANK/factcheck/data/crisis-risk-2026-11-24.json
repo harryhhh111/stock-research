@@ -1,0 +1,15 @@
+{
+ "checked_at":"2026-11-24",
+ "pledge_as_of":"2026-09-30",
+ "source":"https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf",
+ "source_location":"PDF pages 69–70, borrowings footnote 5; borrower Kronos I (UK) Limited",
+ "arm_pledged_shares":769029000,
+ "arm_loan_book_value_JPY":3896940000000,
+ "arm_facility_USD":25000000000,
+ "fx_JPY_per_USD":157.35,
+ "arm_price_USD":176.67,
+ "price_as_of":"2026-11-23",
+ "price_source":"https://finance.yahoo.com/quote/ARM/",
+ "limitations":"价格沿用arm-impact原始输入，Yahoo与交叉源0.13美元差异；跨时点抵押敏感性，假设9月末质押股数及融资额度不变，不计合同折扣、现金抵押或借款变化，不是合同测试LTV。",
+ "causal_source":"财报PDF6页：Arm贷款增加50亿美元用于偿还OpenAI投资相关过桥融资；10月1日末笔追加100亿美元来自外币债发行，并非全由Arm抵押借款支付。"
+}

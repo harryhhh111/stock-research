@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FICO｜行业与竞争</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 9.5pt; line-height: 1.45; }
+  p { margin: 8px 0; }
+  .review, .lookup { margin: 12px 0; }
+  .nav-grid { margin: 12px 0; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+    <h1>FICO｜行业与竞争</h1>
+    <p class="dek">放贷机构可以换评分模型后，FICO 的业务有多大暴露？</p>
+    <div class="tags"><span>核对日 2026-12-06</span><span>FY2026 期末 2026-09-30</span></div>
+  </header>
+  <p class="answer">FICO 处在征信档案与信贷审批之间，出售计算信用风险的模型。它仍是美国常用的信用评分供应商，但 Classic FICO 在房利美、房地美贷款交付中的独家地位已经结束。VantageScore 4.0 已进入实际贷款交付，FICO 10T 在两房全面开放还需要等待。FICO 还有面向欺诈、风控和决策流程的软件业务，本轮聚焦利润更集中的 Scores 分部。</p>
+  <section id="market-position">
+    <h2>行业地位、生态位与市场份额</h2>
+    <p>Equifax、Experian 和 TransUnion 汇集借款人的信用记录，FICO 等模型供应商把记录转换为风险分数，征信局及房贷报告转售商向放贷机构提供报告。放贷机构为风险筛选和按下游规则交付贷款购买评分，两房的交付标准使放贷机构可以用共同口径向二级市场出售合资格贷款。FICO 被美国头部放贷机构使用的覆盖比例，公司称为 90%，该比例衡量机构覆盖。全美付费评分次数和供应商同口径分母尚未取得。<a href="https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm">FICO FY2026 10-K，业务与风险因素</a> · <a href="https://investors.fico.com/news-releases/news-release-details/fair-isaac-corporation-announces-date-reporting-fourth-14">FICO，2026-10-21</a></p>
+    <h3 id="adoption">从政策开放到实际采用</h3>
+    <ul>
+      <li><strong>政策。</strong> 2026 年 9 月 9 日，两房把 VantageScore 4.0 的使用资格扩大至所有获批放贷机构。9 月 30 日发布两模型贷款交付前端费用对齐安排。两房合资格贷款目前可以选 Classic FICO 或 VantageScore 4.0，FICO 10T 尚未开放交付。<a href="https://www.fhfa.gov/policy/credit-scores">FHFA 评分政策</a> · <a href="https://singlefamily.fanniemae.com/news-events/lender-letter-ll-2026-06-vantagescore-40-broad-lender-availability">房利美 2026 年 9 月指引</a></li>
+      <li><strong>申请。</strong> 房利美披露，2026 年 9 月，在其 Desktop Underwriter 系统新建的常规房贷申请中，37% 包含 VantageScore 4.0。分母为该系统当月申请，申请可能撤回、被拒或尚未交付。<a href="https://singlefamily.fanniemae.com/originating-underwriting/credit-score-models">房利美采用页</a></li>
+      <li><strong>收购。</strong> 2026 年第三季度，房利美披露其单户常规贷款收购业务量中 VantageScore 4.0 占 6%，房地美同期新购单户房贷也报告 6%。这是机构各自的季度收购口径。<a href="https://www.sec.gov/Archives/edgar/data/310522/000031052226000089/fnm-20260930.htm">房利美 Q3 10-Q，单户业务表</a> · <a href="https://www.sec.gov/Archives/edgar/data/1026214/000102621426000063/fmcc-20260930.htm">房地美 Q3 10-Q，单户新购贷款表</a></li>
+      <li><strong>证券化。</strong> VantageScore 于 11 月 25 日转引行业数据称，2026 年 10 月两房证券化贷款金额中，使用其评分的金额为 95.6 亿美元，约占两成，9 月为 35 亿美元、约 5%。这是竞争方转引的按金额口径，尚未取得底层样本独立核对。申请、证券化金额和付费评分次数各自有独立分母。<a href="https://vantagescore.com/resources/knowledge-center/press_releases/mortgages-backed-by-vantagescore-4-0-exceed-20-of-total-loans-securitized-by-fannie-mae-and-freddie-mac-in-october-2026">VantageScore，2026-11-25</a></li>
+      <li><strong>FICO 10T。</strong> FHFA 11 月 24 日发布两房路线图，目标为 2027 年 12 月试点、2028 年 4 月有限推广、2028 年 9 月广泛开放并同步退出 Classic FICO。目标日期可能调整。联邦住房管理局（FHA）的保险贷款另行实施，按 2027 年 1 月 1 日起分配的案件编号接受两种新版评分，Classic FICO 继续适用。<a href="https://www.fhfa.gov/image/FICO_10T_Implementation.jpg">FHFA 路线图原图</a> · <a href="https://www.hud.gov/stat/sfh/FHA-Total">HUD 实施指引</a></li>
+    </ul>
+  </section>
+
+  <section id="industry">
+    <h2>行业景气与公司暴露</h2>
+    <p>跟踪美国房贷评分先看购房和再融资申请，再看每笔申请拉取的评分次数、模型选择和供应商净实现价。利率和房屋可负担性影响需求，模型交付资格和渠道报价影响份额与单价。MBA 的发放笔数用于观察需求方向，申请拉分、补拉和多借款人会使收费次数偏离发放笔数。银行卡、车贷等评分另按各自市场跟踪。FICO 软件服务于决策、欺诈检测等流程，收入驱动包括客户采用和续约。</p>
+    <p>MBA 11 月 17 日预计，美国 1–4 户住房抵押贷款发放笔数由 2026 年的 521.0 万笔降至 2027 年的 482.7 万笔，自行复算下降 7.4%。其中再融资由 173.8 万笔降至 132.8 万笔，下降 23.6%。购房贷款由 347.2 万笔升至 349.9 万笔，增长 0.8%。下降主要来自再融资。MBA 口径排除第二抵押贷款和房屋净值贷款，FICO 管理层的房贷发起口径包含 HELOC（房屋净值信用额度）。<a href="https://www.mba.org/docs/default-source/research-and-forecasts/forecasts/2026/mortgage-finance-forecast-nov-2026.pdf">MBA 2026 年 11 月预测</a></p>
+    <p>FY2026 Scores 营收 16.522 亿美元，集团营收 25.349 亿美元，复算占 65.2%。Scores 分部经营利润率为 90.2%（14.899 ÷ 16.522），Software 为 28.3%（2.496 ÷ 8.827）。这是分部口径，集团尚有公司费用、股权激励等调节项，房贷子业务的利润率未在 10-K 单列。<a href="https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm">FICO FY2026 10-K，Item 7 与附注 15</a></p>
+    <p><strong>最新季度暴露。</strong> 管理层称 FY2026 第四季房贷发起评分收入同比增长 72%，量同比下降高个位数，并表示当季未观察到明显竞争掉量。该季截至 9 月 30 日，10 月证券化统计落在下一财季，二者也分别衡量收费量和下游贷款金额。房贷发起占 Scores 当季营收约 58%，按 4.138 亿美元 × 58% 约为 2.40 亿美元，再除以集团当季 6.570 亿美元，约占 36.5%。58% 为管理层取整值，衍生金额及比例均为估算。<a href="https://investors.fico.com/static-files/bcb60a83-7b36-4f43-948d-d956c377939e#page=5">FICO Q4 电话会，2026-11-04</a> · <a href="https://investors.fico.com/news-releases/news-release-details/fico-announces-earnings-812-share-fourth-quarter-fiscal-2026">Q4 业绩稿</a></p>
+  </section>
+
+  <section id="competition">
+    <h2>竞争对手、渠道与价格</h2>
+    <p><strong>同场可比的是 Classic FICO 与 VantageScore 4.0。</strong> 两者已在同一两房贷款交付场景竞争。Classic FICO 的优势是长期接入的放贷流程和历史数据积累。VantageScore 拥有实际交付资格，而且三大征信局既是 FICO 的渠道客户，也是 VantageScore 的合资股东。FY2026 三家相关协议合计贡献 FICO 集团营收的 60%，涉及公司披露所列协议，范围大于单一房贷评分产品。两款新版模型的违约预测能力应按同一个贷款样本、观察期与违约定义回测。两房已发布历史数据，可供后续比较。<a href="https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm">FICO FY2026 10-K</a> · <a href="https://singlefamily.fanniemae.com/originating-underwriting/credit-score-models">房利美历史数据入口</a></p>
+    <p><strong>FICO 正争取保住采购。</strong> Xactus 等渠道的 Preferred Program 公布 2027 年符合条件的套餐批发价为每名借款人、每家征信局 10 美元，捆绑 Classic FICO 与 10T。这个价格对应套餐报价，贷款机构最终账单还需看报告费和渠道安排。直授权计划允许转售商未来直接计算和分发分数，截至 11 月 4 日管理层称转售商自行计算仍待两房批准。后续须分别验证已签合同、报价生效和实际付费量。<a href="https://investors.fico.com/news-releases/news-release-details/fico-announces-availability-ficor-preferred-program-through">FICO 与 Xactus，2026-11-20</a> · <a href="https://investors.fico.com/static-files/bcb60a83-7b36-4f43-948d-d956c377939e#page=9">FICO Q4 电话会</a></p>
+    <p><strong>研究推演。</strong> 若付费评分量同比少 10%，单次净实现收入需要上涨约 11.1%（1 ÷ 0.9 − 1）才能保持该业务收入持平。若头部放贷机构继续买 FICO、实际净价保持，证券化端竞争份额的增长对收入的影响可能小于表面幅度。若 VantageScore 的交付采用持续扩张、同一批机构还减少 FICO 付费拉分或获得更低价格，房贷评分增速将先受影响，高利润的 Scores 分部放大传导。验证顺序是发放量、付费评分量、净价与组合，再看分部利润，避免把市场走弱归因于竞争。</p>
+  </section>
+
+  <section class="review" id="module-review">
+    <h2>本模块核验与下一问</h2>
+    <p>已交叉核对监管机构、两房、HUD、MBA 与发行人披露。✅ 已复算 FY2026 分部利润率、季度收入暴露、MBA 笔数变动及量价持平条件。⚠️ 竞争方证券化比例无法独立复算，尚缺同期底层分子与分母。综合付费评分市占率、按模型计费次数及渠道净价尚未取得，限制了对流失和利润传导幅度的判断。</p>
+    <p>下一问是房贷机构从预审批到放款每次拉分向谁付钱，以及三征信局分发和 Preferred 套餐分别为 FICO 带来多少收入。</p>
+  </section>
+  <section class="sources" id="sources">
+    <h2>来源与口径</h2>
+    <p>财务以 Fair Isaac 并表口径为基准，财年及第四财季均截至 2026-09-30，单位美元。行业申请和证券化数据为自然月。证券化金额数据来自竞争方转引，MBA 数据为机构预测，量价持平为研究推演。各段链接定位原始披露或当事人说法，本轮没有行情估值。</p>
+  </section>
+</main>
+</body>
+</html>

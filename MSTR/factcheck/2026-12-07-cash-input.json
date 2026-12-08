@@ -1,0 +1,177 @@
+{
+  "entity": "Strategy Inc",
+  "unit": "M美元",
+  "latest_annual": 2025,
+  "latest_period": "2026Q3",
+  "annual": {
+    "table": {
+      "id": "annual-cash-flow"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm；合并现金流量表；累计差分及现金购建预付见底表",
+    "rows": {
+      "cfo": "经营现金流 CFO",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流 FCF"
+    },
+    "capex_basis": "cash_paid",
+    "values": {
+      "2023": {
+        "cfo": 12.712,
+        "cash_capex": 2.938,
+        "fcf": 9.774
+      },
+      "2024": {
+        "cfo": -53.032,
+        "cash_capex": 13.478,
+        "fcf": -66.51
+      },
+      "2025": {
+        "cfo": -67.241,
+        "cash_capex": 45.212,
+        "fcf": -112.453
+      }
+    }
+  },
+  "interim": {
+    "table": {
+      "id": "quarter-cash-flow"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm；合并现金流量表；累计差分及现金购建预付见底表",
+    "rows": {
+      "cfo": "经营现金流 CFO",
+      "cash_capex": "现金资本开支",
+      "fcf": "自由现金流 FCF"
+    },
+    "capex_basis": "cash_paid",
+    "values": {
+      "2025Q4": {
+        "cfo": -21.629,
+        "cash_capex": 10.584,
+        "fcf": -32.213
+      },
+      "2026Q1": {
+        "cfo": 13.989,
+        "cash_capex": 0.952,
+        "fcf": 13.037
+      },
+      "2026Q2": {
+        "cfo": -4.139,
+        "cash_capex": 1.767,
+        "fcf": -5.906
+      },
+      "2026Q3": {
+        "cfo": 4.417,
+        "cash_capex": 0.462,
+        "fcf": 3.955
+      }
+    }
+  },
+  "bridge": {
+    "table": {
+      "id": "cash-bridge"
+    },
+    "period": "2026 9M",
+    "cash_scope": "现金、现金等价物和受限现金",
+    "source": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm；合并现金流量表",
+    "required_roles": [
+      "opening",
+      "cfo",
+      "investing",
+      "financing",
+      "fx",
+      "closing"
+    ],
+    "items": [
+      {
+        "role": "opening",
+        "label": "期初现金（含受限）",
+        "expected": 2303.343
+      },
+      {
+        "role": "cfo",
+        "label": "经营净现金流",
+        "expected": 14.267
+      },
+      {
+        "role": "investing",
+        "label": "买入 BTC",
+        "expected": -14260.194
+      },
+      {
+        "role": "investing",
+        "label": "出售 BTC",
+        "expected": 431.763
+      },
+      {
+        "role": "investing",
+        "label": "购建固定资产现金支出",
+        "expected": -3.181
+      },
+      {
+        "role": "investing",
+        "label": "短期投资申购",
+        "expected": -3734.296
+      },
+      {
+        "role": "investing",
+        "label": "短期投资出售及到期",
+        "expected": 337.59
+      },
+      {
+        "role": "financing",
+        "label": "普通股发行收款",
+        "expected": 13658.465
+      },
+      {
+        "role": "financing",
+        "label": "普通股发行费用",
+        "expected": -16.023
+      },
+      {
+        "role": "financing",
+        "label": "优先股发行收款",
+        "expected": 7534.966
+      },
+      {
+        "role": "financing",
+        "label": "优先股发行费用",
+        "expected": -16.278
+      },
+      {
+        "role": "financing",
+        "label": "优先股回购",
+        "expected": -1342.367
+      },
+      {
+        "role": "financing",
+        "label": "优先股现金股息",
+        "expected": -1048.298
+      },
+      {
+        "role": "financing",
+        "label": "期权及员工购股款",
+        "expected": 26.686
+      },
+      {
+        "role": "financing",
+        "label": "债券偿还",
+        "expected": -1378.649
+      },
+      {
+        "role": "financing",
+        "label": "其他有担保债务偿本",
+        "expected": -0.449
+      },
+      {
+        "role": "fx",
+        "label": "汇率影响",
+        "expected": -4.218
+      },
+      {
+        "role": "closing",
+        "label": "期末现金（含受限）",
+        "expected": 2503.127
+      }
+    ]
+  }
+}
