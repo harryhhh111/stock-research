@@ -78,11 +78,14 @@
 #default-risk-triggers .credit-dot::before{width:6px;height:6px;background:currentColor;border:0;border-radius:50%;margin-bottom:2px}
 #default-risk-triggers .risk-chart-grid{grid-template-columns:1fr}
 @media(max-width:760px){#default-risk-triggers .credit-history{grid-template-columns:1fr}}
-</style></head><body><main><header><p class="meta">更新 2026-12-07 · 债务快照 2026-09-30 · 现券观察 2026-12-04<br>SoftBank Group Corp. · XTKS:9984 · 并表、债务结构及信用风险专题</p><h1>软银债券承压，再融资压力上升，母公司资金缺口待核实</h1><a href="main.html">返回研究首页</a></header><section id="default-risk-triggers" aria-labelledby="risk-dashboard-title">
+#default-risk-triggers .risk-collateral-figure{margin:12px 0 16px;padding:12px 14px;border:1px solid #becdc5;border-radius:9px}
+#default-risk-triggers #risk-collateral-watch .credit-curve{max-width:740px;margin:0 auto}
+#default-risk-triggers #risk-collateral-watch th:first-child{min-width:7em}
+</style></head><body><main><header><p class="meta">更新 2026-12-09 · 债务快照 2026-09-30 · 现券观察 2026-12-04<br>SoftBank Group Corp. · XTKS:9984 · 并表、债务结构及信用风险专题</p><h1>软银债券承压，再融资压力上升，母公司资金缺口待核实</h1><a href="main.html">返回研究首页</a></header><section id="default-risk-triggers" aria-labelledby="risk-dashboard-title">
 <div class="risk-dashboard-head">
   <p class="risk-kicker">软银集团母公司 · XTKS:9984</p>
   <h2 id="risk-dashboard-title">债务风险看板</h2>
-  <p class="risk-dates">现券观察至 2026-12-04 · CDS 观察至 2026-12-05 · 财务快照 2026-09-30</p>
+  <p class="risk-dates">现券观察至 2026-12-04 · CDS 观察至 2026-12-05 · Arm 股价至 2026-12-08 · 财务快照 2026-09-30</p>
   <div class="risk-hero-grid">
     <a class="risk-hero-metric" href="#risk-market-chart">
       <span class="risk-metric-label"><span class="risk-dot risk-dot-amber"></span>市场担忧上升</span>
@@ -94,10 +97,10 @@
       <span class="risk-hero-value">11.05<small>%</small></span>
       <span class="risk-hero-sub">2034 年美元优先债 · 12 月 4 日二级收益率</span>
     </a>
-    <a class="risk-hero-metric" href="#risk-cash-chart">
-      <span class="risk-metric-label"><span class="risk-dot"></span>当前偿付能力待核实</span>
-      <span class="risk-hero-value">2.30–2.81 <small>万亿日元</small></span>
-      <span class="risk-hero-sub">只扣两项已知支出后的情景余量</span>
+    <a class="risk-hero-metric" href="#risk-collateral-watch">
+      <span class="risk-metric-label"><span class="risk-dot risk-dot-amber"></span>Arm 抵押缓冲收窄</span>
+      <span class="risk-hero-value">约 21.0<small>%</small></span>
+      <span class="risk-hero-sub">按 12 月 8 日股价估算 · 追保线未公开</span>
     </a>
   </div>
 </div>
@@ -369,28 +372,75 @@
 </figure>
 </div>
 <!-- credit-history:end -->
-<div class="risk-watch-grid" aria-label="关键预警指标">
-  <article class="risk-signal risk-signal-known">
-   <p class="risk-signal-status">● 期末低于公司目标线</p><h3>净债务占持仓价值多少？</h3>
-   <p class="risk-signal-value">15.9<small>%</small></p>
-   <p>9 月末净债务占持仓价值。公司常态目标低于 25%，异常市况政策上限 35%。</p>
-   <a href="https://group.softbank/en/ir/stock/sotp">软银期末披露</a> · <a href="https://group.softbank/en/ir/investors/management_policy">财务政策</a> · <a href="#leverage-triggers">看 Arm 与 SVF2 同跌情景</a>
-  </article>
-  <article class="risk-signal">
-   <p class="risk-signal-status">○ 补款触发价待披露</p><h3>OpenAI 担保贷款</h3>
-   <p class="risk-signal-value">100 <small>亿美元</small></p>
-   <p>贷款总额。若触发条款，可能要补现金抵押或提前还款。</p>
-   <a href="#risk-trigger-chart">看偿付风险如何升级</a>
-  </article>
-  <article class="risk-signal">
-   <p class="risk-signal-status">○ 下一笔还本日待核对</p><h3>母公司定期贷款</h3>
-   <p class="risk-signal-value">118.7 <small>亿美元</small></p>
-   <p>最晚 2028 年 9 月全数偿还。分期付款日仍待核对。</p>
-   <a href="#cds-credit-review">看贷款与债务明细</a>
-  </article>
+<section class="risk-chart" id="risk-collateral-watch" aria-labelledby="risk-collateral-title">
+<h3 id="risk-collateral-title">抵押缩水与追保预警</h3>
+<p class="risk-note"><strong>Arm 简单抵押率已由 11.1% 升至约 21.0%（静态估算）。</strong> 截至 12 月 9 日，未查到 Arm 或 OpenAI 相关贷款已接获补款或提前还款通知的公开证据。</p>
+<figure class="risk-collateral-figure">
+<figcaption><strong>Arm 相对 9 月末的跌幅与简单抵押率</strong></figcaption>
+<svg class="credit-curve" viewBox="0 0 680 247" role="img" aria-label="Arm 简单抵押率随股价下跌而升高，9 月末 11.1%，12 月 8 日按市价估算为 21.0%，跌 70% 时约 37.1%。合同追保线未公开。">
+<path class="credit-grid" d="M62 198.0H654"/><text x="54" y="204.0" text-anchor="end">0%</text><path class="credit-grid" d="M62 154.0H654"/><text x="54" y="160.0" text-anchor="end">10%</text><path class="credit-grid" d="M62 110.0H654"/><text x="54" y="116.0" text-anchor="end">20%</text><path class="credit-grid" d="M62 66.0H654"/><text x="54" y="72.0" text-anchor="end">30%</text><path class="credit-grid" d="M62 22.0H654"/><text x="54" y="28.0" text-anchor="end">40%</text><text x="62.0" y="232" text-anchor="middle">0%</text><text x="273.5" y="232" text-anchor="middle">−25%</text><text x="485.0" y="232" text-anchor="middle">−50%</text><text x="654.2" y="232" text-anchor="middle">−70%</text>
+<polyline class="credit-line credit-teal" points="62.0,149.1 70.5,148.6 78.9,148.1 87.4,147.6 95.8,147.0 104.3,146.5 112.8,146.0 121.2,145.4 129.7,144.8 138.1,144.2 146.6,143.6 155.1,143.0 163.5,142.4 172.0,141.8 180.4,141.1 188.9,140.4 197.4,139.8 205.8,139.1 214.3,138.3 222.7,137.6 231.2,136.9 239.7,136.1 248.1,135.3 256.6,134.5 265.0,133.6 273.5,132.8 282.0,131.9 290.4,131.0 298.9,130.1 307.3,129.1 315.8,128.1 324.3,127.1 332.7,126.1 341.2,125.0 349.6,123.9 358.1,122.7 366.6,121.6 375.0,120.4 383.5,119.1 391.9,117.8 400.4,116.5 408.9,115.1 417.3,113.7 425.8,112.2 434.2,110.6 442.7,109.1 451.2,107.4 459.6,105.7 468.1,103.9 476.5,102.1 485.0,100.2 493.5,98.2 501.9,96.1 510.4,93.9 518.8,91.7 527.3,89.3 535.8,86.8 544.2,84.2 552.7,81.5 561.1,78.7 569.6,75.7 578.1,72.6 586.5,69.3 595.0,65.8 603.4,62.1 611.9,58.2 620.4,54.1 628.8,49.8 637.3,45.1 645.7,40.2 654.2,34.9"/>
+<circle class="credit-teal" cx="62" cy="149.1" r="5"/>
+<text x="76" y="172.1">9 月末 11.1%</text>
+<circle class="credit-amber" cx="459.9" cy="105.6" r="6"/>
+<text x="447.9" y="92.6" text-anchor="end">12 月 8 日约 21.0%</text>
+</svg>
+<p class="risk-note">Arm 由 9 月 30 日的 289.66 美元跌至 12 月 8 日收盘 153.43 美元，约跌 47%。固定 9 月末账面借款、7.69 亿股质押和换算汇率，仅替换股价。简单抵押率＝美元借款账面折算值÷已质押股票市值。合同计价、最新余额和追保线未披露。<br><a href="https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf#page=69">软银借款附注</a> · <a href="https://chartexchange.com/symbol/nasdaq-arm/historical">9 月末行情</a> · <a href="https://stockanalysis.com/stocks/arm/history/">12 月 8 日行情</a></p>
+</figure>
+<div class="scroll" role="region" tabindex="0" aria-label="两笔贷款的补现金和提前还款条款">
+<table><thead><tr><th scope="col">贷款</th><th scope="col">什么变化可能触发</th><th scope="col">谁承担付款</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arm 股份质押</th><td>质押股份价值显著下降，可能触发现金抵押或提前还款。确切阈值、金额和期限未披露。</td><td>Kronos 是借款人。贷款对软银母公司无追索，母公司若自愿支援，现金支出单独计。<a href="https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf#page=69">借款附注</a></td></tr>
+<tr><th scope="row">OpenAI 相关贷款 · 100 亿美元</th><td>以借款人的现金账户作抵押，合同参考 SVF2 持有的 OpenAI 优先股公允价值。估值显著下降可能触发补现金或提前还款。确切阈值、金额和期限未披露。</td><td>SVF2 全资融资子公司先承担义务。软银母公司提供担保，可能按担保条款被追索。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-finance_q2fy2026_01_en.pdf#page=23">融资简报</a></td></tr>
+</tbody></table></div>
+<h4>什么情况下会形成踩踏？</h4>
+<p>9 月末 Arm 占经融资调整后持股价值约 54%。如果软银为另一笔现金要求卖 Arm，Arm 质押借款余额又没减少，卖压可能压低剩余抵押物的价值，进一步收紧融资。若卖股净款用于偿还同一笔质押贷款，借款也会减少，有机会缓解压力。<a href="https://group.softbank/en/ir/stock/sotp">9 月末 NAV 底表</a></p>
+<p>已质押股份能否释放出售，取决于合同和贷款方安排。Kronos 若发生合同约定的违约，贷款方可以行使权利处置质押股份。母公司是否同时面临现金要求，取决于其他贷款的追索和担保条款。<a href="https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm">Arm 年报抵押处置条款</a> · <a href="#risk-alternative-assets">查看 Arm 以外资产</a></p>
+<p><strong>先看市场预警，再看合同动作。</strong> Arm 下跌、现券走弱和 CDS 走阔可以提前反映压力，无法据此识别卖方或确认追保。银行正式要求补款、提前还款，或变更续贷条件，才提供更直接的证据。确认付款方、金额和期限后，记入<a href="#risk-payment-calendar">付款日历</a>。也可在<a href="#risk-stress-chart">资金压力试算</a>中手动输入假设的母公司现金支出。</p>
+</section>
+<section class="risk-chart risk-bond-table" id="risk-alternative-assets" aria-labelledby="risk-assets-title">
+<h3 id="risk-assets-title">不卖 Arm，还能从哪里筹现金？</h3>
+<p><strong>先看日本电信子公司 SoftBank Corp.（9434），再看愿景基金里的上市持仓。</strong> 9 月末剔除 Arm 后的调整后持股价值为 32.98 万亿日元，其中 20.07 万亿在 SVF2。再剔除 SVF2 后还有 12.91 万亿，里面仍有基金和非上市股权。<a href="https://group.softbank/en/ir/stock/sotp">软银 9 月末 NAV 底表</a></p>
+<div class="scroll" role="region" tabindex="0" aria-label="替代变现资产和现金限制"><table>
+<thead><tr><th scope="col">候选资产</th><th scope="col">能否变成母公司现金</th></tr></thead>
+<tbody>
+<tr><th scope="row">SoftBank Corp.（9434）</th><td>9 月末集团持股约 39.9%，毛市值 4.62 万亿日元，扣对应融资后 3.42 万亿。若 3 月末已披露的质押股数未变，未纳入该笔质押的股份按 9 月末股价约值 1.38 万亿日元。最新质押范围、处置折价、税费和到账时间仍待核实。<br><a href="https://www.softbank.jp/en/corp/ir/stock/info/">股东名册</a> · <a href="https://links.sgx.com/FileOpen/SoftBank%20Group%20Corp.%20-%20Offering%20Memorandum%20dated%2023%20September%202026.ashx?App=Prospectus&FileID=71217#page=112">质押披露</a> · <a href="https://group.softbank/en/news/press/20200914_1">历史配售</a></td></tr>
+<tr><th scope="row">PayPay 等基金上市持仓</th><td>9 月末 SVF2 旗下实体直接持有 PayPay 28.5%，曾在 IPO 时出售部分股份。售股款先进入出售实体，母公司可获分配的金额和时间待核实。<br><a href="https://www.sec.gov/Archives/edgar/data/2080845/000208084526000032/payp-ex99_1.htm">PayPay 半年报</a> · <a href="https://www.sec.gov/Archives/edgar/data/2080845/000119312526130285/d40327dex991.htm">IPO 交割公告</a></td></tr>
+<tr><th scope="row">Intel、T-Mobile</th><td>融资子公司已用所持全部 Intel 股份做预付远期，8 月筹得 73.5 亿美元。9 月末 T-Mobile 持股毛值约 0.26 万亿日元，扣对应融资后约为零。能释放多少新增现金取决于合同结算。<br><a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf#page=6">软银半年报</a> · <a href="https://group.softbank/en/ir/stock/sotp">持仓与融资调整</a></td></tr>
+<tr><th scope="row">OpenAI 与其他私募股权</th><td>可能通过私下转让或后续上市变现。买家、转让条件、折价及到账日未落实时，短期付款覆盖里留作待核实。<br><a href="https://group.softbank/en/ir/stock/sotp">软银持仓口径</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="risk-chart risk-bond-table" id="risk-pension-selling" aria-labelledby="risk-pension-title">
+<h3 id="risk-pension-title">日本养老金会抛售软银吗？</h3>
+<p><strong>有持仓，尚无公开证据显示在集中抛售。</strong> 日本政府年金投资基金（GPIF）2026 年 3 月末持有软银集团母公司（9984）约 <strong>2.71 亿股</strong>，占发行股数约 4.75%，市值约 9,653 亿日元；另持有 9 只日本国内债券（市值约 252 亿日元）和 11 只外币债券（约 35 亿日元）。这是 GPIF 的历史快照，其他日本养老金的合计持仓及最近净卖出额待核实。 <a href="https://www.gpif.go.jp/operation/73509681gpif/unyoujoukyou_2025_12_1.xlsx">GPIF 逐券持仓原表</a> · <a href="https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf#page=2">软银发行股数</a></p>
+<ul>
+<li><strong>股票。</strong> 指数资金主要按指数权重和组合资金流调整，信用评级下调通常没有直接的卖出规则。主动管理人可以提前减仓。<a href="https://www.gpif.go.jp/gpif/faq/faq-2040.html">委托运用说明</a> · <a href="https://www.gpif.go.jp/en/performance/annual_report_fiscal_year_2025.pdf">GPIF 年报</a></li>
+<li><strong>债券。</strong> GPIF 原则上投资 BBB 级或以上债券，部分获批策略有例外。判断是否被迫卖出，要核对具体债券的评级、组合采用的评级及指数规则。软银母公司公开列示标普和惠誉 BB+，JCR A／负面展望，机构口径和具体券种可能不同。<a href="https://www.gpif.go.jp/en/performance/annual_report_fiscal_year_2025.pdf#page=52">GPIF 信用规则</a> · <a href="https://group.softbank/en/ir/stock/rating">软银评级</a> · <a href="https://www.jcr.co.jp/en/ratinglist/corp/9984/">JCR 评级</a></li>
+</ul>
+<p>对母公司再融资最有影响的情景是，具体债券跌破持有门槛或被调出指数，买家减少，同时软银有新债或银行贷款需要续上。</p>
+</section>
+<section class="risk-chart risk-bond-table" id="risk-payment-calendar" aria-labelledby="risk-payment-title">
+<h3 id="risk-payment-title">付款日历与追保条件</h3>
+<p class="risk-note">截至 2026-12-09 核对。日期和金额来自公司披露。下表涵盖已识别的主要事项，短债、利息和银行分期还本仍有缺口。</p>
+<div class="scroll" role="region" tabindex="0" aria-label="软银主要付款与追保事项">
+<table>
+<thead><tr><th scope="col">状态与日期</th><th scope="col">付款方与事项</th><th scope="col">金额及口径</th><th scope="col">资金或触发条件</th></tr></thead>
+<tbody>
+<tr><th scope="row">已付 · 2026-10-01</th><td>软银集团体系 · 对 OpenAI 追加投资末笔</td><td>100 亿美元，已支付</td><td>已计入资金测算。<a href="https://group.softbank/en/news/press/20261001">付款公告</a></td></tr>
+<tr><th scope="row">已付 · 2026-10-22</th><td>软银集团母公司 · 原 2027-01-06 到期的欧元优先债</td><td>约 4.05 亿欧元本金</td><td>已全额赎回并注销。<a href="https://group.softbank/en/news/press/20261023">赎回完成公告</a></td></tr>
+<tr><th scope="row">合同到期 · 2027-04-23、07-30、09-19</th><td>软银集团母公司 · 普通债本金</td><td>依次为 300 亿日元、2.11 亿欧元、16.57 亿美元</td><td>金额为 9 月末发行在外面值。逐笔备付及后续偿还安排待核实。<a href="https://group.softbank/en/ir/stock/bond">债券清单</a></td></tr>
+<tr><th scope="row">最晚 2028 年 9 月</th><td>软银集团母公司 · 无抵押定期贷款</td><td>118.7 亿美元，贷款额</td><td>分期还本日期及对应资金待核实。<a href="#cds-credit-review">贷款依据</a></td></tr>
+<tr><th scope="row">附条件 · 时点未知</th><td>SVF2 全资子公司 · OpenAI 相关贷款，母公司担保</td><td>100 亿美元，贷款额；补款额未披露</td><td>参考优先股价值显著下跌等情形可能触发补现金或提前还款。未核实到补款通知。<a href="https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf#page=69">半年报借款附注</a></td></tr>
+<tr><th scope="row">附条件 · 时点未知</th><td>Kronos · Arm 质押融资，对母公司无追索</td><td>9 月末账面借款约 3.90 万亿日元，质押约 7.69 亿股</td><td>Arm 价格大跌可能触发补现金或提前还款，合同阈值未公开。<a href="#leverage-triggers">条款与敏感性</a></td></tr>
+<tr><th scope="row">预计 2026 年 10 月起</th><td>SB7 · 美国发电设备合同修改及和解</td><td>约 1,402 亿日元，已确认的结算损失</td><td>公司预计相关现金在第三财季起支付，逐笔付款及尚欠金额未披露。不可退预付款此前已出账。<a href="https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-accounting_q2fy2026_01_en.pdf#page=11">会计简报</a></td></tr>
+</tbody>
+</table>
 </div>
-<section class="risk-chart risk-bond-table" id="risk-bond-market" aria-labelledby="risk-bond-title">
-<h3 id="risk-bond-title">现券抛压、机构持仓和再融资</h3>
+<p class="risk-note"><strong>资金证据仍缺：</strong>9 月末有效现金头寸为 4.4591 万亿日元，另有 0.5114 万亿未提款额度。两者均为期末快照，最新可动用余额及未来付款的落实情况尚待核实。<a href="#risk-cash-chart">查看资金测算</a></p>
+</section>
+
+<details class="risk-chart risk-detail risk-bond-table" id="risk-bond-market">
+<summary>现券报价、机构持仓与再融资证据</summary>
 <p class="risk-note">软银集团母公司现券已承压，持续的机构净卖出仍缺证据。下列数字为独立日期的行情或持仓观察。<a href="#risk-usd-history">查看一年美元现券曲线</a> · <a href="#risk-market-chart">查看一年 CDS 曲线</a>。</p>
 <div class="scroll" role="region" tabindex="0" aria-label="软银现券行情与持仓证据"><table>
 <thead><tr><th scope="col">观察项</th><th scope="col">已核证据</th></tr></thead>
@@ -400,21 +450,21 @@
 <tr><th scope="row">机构净卖出</th><td>一只富兰克林基金披露 10 月末持有该 2034 美元债 32 万美元面值。缺少覆盖 11 月下旬的连续机构持仓及客户成交方向和数量，无法确认机构净卖出规模或持续性。<br><a href="https://www.franklintempleton.fr/download/fr-fr/portfolio-holdings/d7c5d667-5a36-4aa7-9ab8-70465f6fef41/18896_holdings-fr-fr.pdf#page=11">基金持仓</a> · <a href="https://www.finra.org/sites/default/files/TRAQS-CA-user-guide.pdf#page=94">FINRA 成交字段</a></td></tr>
 </tbody></table></div>
 <p><strong>何时影响软银筹钱？</strong> 存量固定票息照合同付。二级收益率是同期限新发债的成本参照。若新债缩量、延期或取消，银行续贷缩额或未落实，融资风险就从市场信号转为可核实的融资受阻。若到期前的可用资金还有缺口，才会进一步形成偿付压力。<a href="#risk-trigger-chart">看偿付预警条件</a></p>
-</section>
+</details>
 <section class="risk-chart" id="combined-funding-view">
 <h3>把债务和投资放在一起看</h3>
 <p><strong>关键是付款能否错开，以及到期前能否筹到钱。</strong> 截至 9 月末，集团有息债务及租赁约 33.72 万亿日元，其中控股层 23.9491 万亿。Arm 质押借款 3.8969 万亿，对软银母公司无追索。控股层剔除这笔仍有 20.0522 万亿，内含不同追索性质的融资。母公司银行及混合贷款、债券及商业票据、明确担保的 OpenAI 相关贷款合计约 16.47 万亿，属于可识别的债务子集，余额不能当作一年内全部到期。<a href="#lenders">看债务结构与原表</a></p>
 <ul>
-<li><strong>已经排出的付款。</strong> 9 月末清单列有 2027 年 1 月 6 日到期的 4.05 亿欧元普通债，需继续核实实际赎回安排。这是债券观察窗口内的明细，不能再叠加到未来一年债券总额上。<a href="https://group.softbank/en/ir/stock/bond">软银债券清单</a></li>
+<li><strong>付款安排。</strong> 已知债券到期、期后赎回和两笔抵押相关贷款放在<a href="#risk-payment-calendar">付款日历</a>。9 月末公司口径 LTV 为 15.9%，正常市况目标低于 25%；估值下跌能推高 LTV，实际付款仍取决于各笔合同。<a href="https://group.softbank/en/ir/stock/sotp">公司 LTV 底表</a></li>
 <li><strong>已交割与待交割分开。</strong> DigitalBridge 约 31 亿美元已于 9 月 30 日完成，OpenAI 这一轮 300 亿美元追加投资也于 10 月 1 日完成，末笔已计入资金情景。ABB 机器人业务原协议约 53.75 亿美元，最新已核公司进展仍有监管及交割条件，中国业务收购被禁止。最终付款额、时间和交割融资需单列，当前不列作已确定的短期付款。<a href="https://group.softbank/en/news/press/20260930">DigitalBridge 完成公告</a> · <a href="https://group.softbank/en/news/press/20261001">OpenAI 付款公告</a> · <a href="https://group.softbank/en/news/press/20251008">ABB 原协议</a> · <a href="https://group.softbank/en/news/press/20261106">ABB 最新已核公告</a></li>
 <li><strong>会把压力传回母公司的条件。</strong> OpenAI 相关 100 亿美元贷款由软银母公司担保，估值下跌可能触发现金抵押或提前还款。Arm 下跌首先压缩抵押融资和资产变现空间。若续贷变难、担保要求补现金，以及待交割投资付款在同一窗口出现，需一起检验。<a href="#risk-trigger-chart">看预警条件</a></li>
 </ul>
-<p class="meta">复核 2026-12-07。债务科目、已付投资和条件事项分别核对。母公司实有现金、逐笔到期和可提额度仍缺，尚不能确认真实缺口。</p>
+<p class="meta">复核 2026-12-09。用期后赎回公告更正原 1 月欧元债状态，用公司债券清单核对后续面值与日期。母公司实有现金、逐笔到期和可提额度仍缺，尚不能确认真实缺口。</p>
 </section>
 <div class="risk-chart-grid">
 <figure class="risk-chart" id="risk-cash-chart" aria-labelledby="risk-cash-title">
-<h3 id="risk-cash-title">扣掉两项已知支出，还剩多少？</h3>
-<p class="risk-note">从 2026 年 9 月末头寸起算。棕色段是扣掉的金额，虚线段是仍需确认能否动用的额度。</p>
+<h3 id="risk-cash-title">已披露头寸与付款情景</h3>
+<p class="risk-note">从 2026 年 9 月末头寸起算，机械扣减后的余额为 2.30–2.81 万亿日元。棕色段是扣掉的金额，虚线段是仍需确认能否动用的额度。</p>
 <div style="--max:5">
   <div class="risk-row"><div class="risk-label"><span>9 月末有效资金头寸</span><strong>4.4591</strong></div><div class="risk-track" aria-hidden="true"><span class="risk-muted" style="--length:4.4591"></span></div></div>
   <div class="risk-row"><div class="risk-label"><span>10 月 1 日已付 OpenAI</span><strong>−1.5796</strong></div><div class="risk-track" aria-hidden="true"><span class="risk-out" style="--start:2.8795;--length:1.5796"></span></div></div>
@@ -423,7 +473,7 @@
   <div class="risk-row"><div class="risk-label"><span>若未提款额度仍能全数动用</span><strong>2.8107</strong></div><div class="risk-track" aria-hidden="true"><span style="--length:2.2993"></span><span class="risk-conditional" style="--start:2.2993;--length:0.5114"></span></div></div>
   <div class="risk-scale" aria-hidden="true"><span>0</span><span>2.5</span><span>5 万亿日元</span></div>
 </div>
-<figcaption><strong>单位为万亿日元。</strong> 这是从期末披露出发的简化测算。银行还本、利息、追保、其他现金流和最低运营现金待补齐，因此不能把图上的余额当作今天能花的钱。债券窗口为 2026 年 10 月至 2027 年 9 月。<br><a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">OpenAI 付款公告</a></figcaption>
+<figcaption><strong>单位为万亿日元。</strong> 这是从期末披露出发的简化测算。银行还本、利息、追保、其他现金流和最低运营现金待补齐，因此不能把图上的余额当作今天能花的钱。债券窗口为 2026 年 10 月至 2027 年 9 月。10 月提前赎回的欧元债在该窗口内，勿再叠加到年度总量上。<br><a href="https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf">软银财报说明 Finance 25–26 页</a> · <a href="https://group.softbank/en/news/press/20261001">OpenAI 付款公告</a></figcaption>
 </figure>
 
 </div>

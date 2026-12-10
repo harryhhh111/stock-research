@@ -1086,13 +1086,13 @@
       "report_type": "company_research",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-09",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-12-05",
+      "market_as_of": "2026-12-08",
       "assets": [],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "7800d965b7577d9ca4a40b9054d1e8dae3a41e94be2e3ec09ac78862dbd1e730"
+      "content_sha256": "ee1d91b0bb333bb9659bfc0cd60faaef140cfec334b19d18387a96c36aba29b5"
     },
     {
       "report_id": "softbank-group-industry",
@@ -1120,13 +1120,13 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-09",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-12-05",
+      "market_as_of": "2026-12-08",
       "assets": [],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "216a5757f477d8aa3bd030c2e99707264c3b65f37246c2beca81bc4d17172cb8"
+      "content_sha256": "fbc7cbe0f7c4c8155597a8af0a11d9435a73145e9de2a3b3480e62f41bce871f"
     },
     {
       "report_id": "mu-memory-cycle",
@@ -1171,15 +1171,15 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-09",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-12-05",
+      "market_as_of": "2026-12-08",
       "assets": [
         "AI泡沫/reports/assets/dashboard.json"
       ],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "cdfc0aec747ce6f128f47b095cae8e7025a052ced8d4acc90fa25a2f647a7507"
+      "content_sha256": "6efa767bd16dcca2291171ee504fdba1ba6dbc1f1f20164a23636cf423496d59"
     },
     {
       "report_id": "nvda-2026-11-27-rubin-nvl72-ssd",
