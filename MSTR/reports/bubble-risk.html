@@ -107,14 +107,42 @@ svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-ser
   thead { display: table-header-group; }
   .chart svg { min-width: 0; }
 }
+ .debt-figure { margin: 1rem 0; padding: 1rem; background: #f4f8fb; border-radius: 10px; break-inside: avoid; }
+ .debt-figure figcaption { text-align: left; color: #163044; }
+ .debt-bar-label { display: flex; justify-content: space-between; gap: .5rem; margin: .7rem 0 .2rem; }
+ .debt-bar { display: flex; position: relative; height: 18px; background: #e4ecf3; }
+ .debt-bar span { display: block; background: #245b87; }
+ .debt-bar .cash-part { background: #14796c; }
+ .debt-bar .debt-part { background: #97452e; }
+ .debt-bar .reserve-part { background: repeating-linear-gradient(135deg,#9cacc0 0 3px,#dbe4ed 3px 6px); }
+ .cash-split { margin: 1rem 0; }
+ .cash-split i { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #172c40; }
+ .debt-figure svg { display: block; width: 100%; height: auto; }
+ #btc-sale-price { max-width: 100%; vertical-align: middle; }
+ @media (max-width: 600px) {
+   #repayment-chart svg text { font-size: 28px; }
+   #repayment-chart svg .chart-date { display: none; }
+ }
 </style></head><body><main>
-<header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Strategy（MSTR）｜泡沫与偿付风险</h1><div class="tags"><span>整理 2026-12-07</span><span>市场 2026-12-04 美东收盘</span><span>财库快照 2026-11-29</span><span>债务底表 2026-09-30</span></div></header>
+<header class="hero"><p class="hero-links"><a href="main.html">返回公司研究首页</a></p><h1>Strategy（MSTR）｜泡沫与偿付风险</h1><div class="tags"><span>更新 2026-12-10</span><span>资产覆盖行情 2026-12-09 美东 15:03</span><span>最新财库快照 2026-12-06</span><span>债务底表 2026-09-30</span></div></header>
 <section id="risk-verdict">
-<p class="answer"><strong>判断</strong> Strategy 曾靠融资扩张放大持币敞口。当前普通股净储备溢价已薄，优先股折价使新增融资变贵。首笔可转债回售有模型缓冲，较早的潜在本金缺口落在 2028 年 3 月。</p>
-<p><strong>最强证据</strong> 3 月 9–15 日募集约 15.76 亿美元并买入 22,337 枚 BTC。11 月 23–29 日没有新增优先股发行，花了 2.271 亿美元回购 STRC，美元资产从 48.18 亿降至 45.26 亿。12 月 4 日 STRC 收于 87.06 美元，明显低于公司约 99–100 美元的交易目标。</p>
-<p><strong>升级条件</strong> 若 2028 年 3 月 1 日前，确认的回售量及应付现金超过母公司可用余额，且无已落实再融资或能按期结算的 BTC 净变现安排，应提高偿付预警。若 2027 年 9 月首笔回售后资金已低于 12 个月支出缓冲，则提前复核 2028 年融资。</p>
-<p><a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526107263/mstr-20260223.htm">3 月 16 日 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm">11 月 30 日 8-K</a> · <a href="https://finance.yahoo.com/quote/STRC/history/">STRC 行情</a></p>
+<p class="answer"><strong>判断</strong> 12 月 9 日行情下，BTC 和美元资产约为债务本金的 7.0 倍。2027 年 9 月首笔回售仍需确认资金用途与到账。<a href="#debt-coverage">看资产覆盖和现金分层</a></p>
+<p><strong>最强证据</strong> 12 月 6 日可灵活调配美元现金为 8.135 亿，低于全额回售本金 10.10 亿。专项储备可经董事会批准用于偿还本金。最新一期普通股净募 3.197 亿美元，其中约 92% 用于回购 STRC，优先股发行额为零。</p>
+<p><strong>升级条件</strong> 如果回售前未落实足够的美元现金、储备调拨或可及时到账的再融资和售币款，提高偿付预警。<a href="#repayment-chart">看 2027–2028 年压力时间线</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm">12 月 7 日 8-K</a></p>
 </section>
+<section id="debt-coverage"><h2>资产够不够还债</h2>
+<p class="answer"><strong>按市价估算，资产足以覆盖全部债务本金。</strong> 85.3 万枚 BTC 与美元资产合计约 470.8 亿美元，为 9 月末 67.54 亿美元债务本金的 7.0 倍。2027 年首笔回售仍要落实可付本金的现金。</p>
+<figure class="debt-figure"><figcaption><strong>资产与债务本金 · 亿美元</strong></figcaption>
+<div class="debt-bar-label"><span>BTC 市值 425.7 ＋ 美元资产 45.10</span><b>470.8</b></div>
+<div class="debt-bar" aria-hidden="true"><span style="width:90.42%"></span><span class="cash-part" style="width:9.58%"></span></div>
+<div class="debt-bar-label"><span>债务本金</span><b>67.54</b></div>
+<div class="debt-bar" aria-hidden="true"><span class="debt-part" style="width:14.34%"></span></div>
+<p class="note">资产与债务共用从零起算的金额刻度。BTC 持仓及美元资产截至 12 月 6 日，BTC 采用 12 月 9 日美东 15:03 报价 49,908 美元。债务本金取三季报可转债面值和有担保债务本金，未把优先股算作债务，也未扣除卖币成本或税费。</p></figure>
+<figure class="debt-figure"><figcaption><strong>45.10 亿美元可用于什么</strong></figcaption>
+<div class="debt-bar cash-split" aria-hidden="true"><span class="cash-part" style="width:18.04%"></span><span class="reserve-part" style="width:81.96%"></span><i style="left:22.39%"></i></div>
+<p>可灵活调配现金 <strong>8.135 亿</strong> · 专项储备约 <strong>36.97 亿</strong>（还本金需董事会批准）</p>
+<p>竖线为 2027 年 9 月 15 日全额回售本金 <strong>10.10 亿</strong>。按当前余额比较，灵活现金单独覆盖时差 <strong>1.965 亿</strong>，实际缺口取决于届时余额、回售量和已落实资金。</p></figure>
+<p><a href="https://www.strategy.com/btc">公司 BTC 行情面板</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm">12 月 7 日 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">三季报债务条款及储备政策</a></p></section>
 <section id="funding-feedback"><h2>泡沫机制在哪一层</h2>
 <p><strong>可验证的正反馈。</strong> 普通股净发行价格高于净储备每股时，发行可提高每股净储备。优先股靠近面值时，大规模融资买 BTC 的成本较低。BTC 上行扩大资产覆盖，为下一轮融资创造空间。2025 年实际买币 224.67 亿美元，主要资金来自普通股、优先股和可转债；2026 年 3 月样本进一步给出同一周发行到买币的链路。公司公告能验证它放大持仓的能力，推动全市场 BTC 价格的幅度仍未知。</p>
 <div class="table-wrap" tabindex="0"><table class="narrative"><caption>两次资金配置对照 · 美元</caption><thead><tr><th>披露区间</th><th>发行</th><th>买币</th><th>回购与美元资产</th></tr></thead><tbody>
@@ -145,6 +173,33 @@ svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-ser
 <p><a href="https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm">三季报附注 6、合同义务及风险</a> · <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526462151/mstr-20261116.htm">12 月已宣派股息</a> · <a href="https://www.strategy.com/press/strategy-announces-digital-credit-capital-framework_06-29-2026">储备与变现政策</a></p>
 </section>
 <section id="stress-test"><h2>什么条件下会出现补资缺口</h2>
+<figure class="debt-figure" id="repayment-chart"><figcaption><strong>再融资受阻时的回售余额 · 亿美元</strong></figcaption>
+<p class="note">12 月 6 日起，假设董事会批准用储备还本金、首次全额回售、无新增融资或卖币。用虚线表示推演，回售之间按模型节点连线。</p>
+<svg viewBox="0 0 760 269" role="img" aria-labelledby="repayment-chart-title" xmlns="http://www.w3.org/2000/svg">
+<title id="repayment-chart-title">从 45.10 亿美元出发，2027 年 9 月回售后剩 24.1 亿，2028 年 3 月首次短缺 2.0 亿，6 月累计短缺 20.3 亿</title>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#163044"><line x1="52" x2="720" y1="47.5" y2="47.5" stroke="#dbe4ed"/><text x="43" y="52.5" text-anchor="end">40</text><line x1="52" x2="720" y1="102.4" y2="102.4" stroke="#dbe4ed"/><text x="43" y="107.4" text-anchor="end">20</text><line x1="52" x2="720" y1="157.3" y2="157.3" stroke="#334155"/><text x="43" y="162.3" text-anchor="end">0</text><line x1="52" x2="720" y1="212.3" y2="212.3" stroke="#dbe4ed"/><text x="43" y="217.3" text-anchor="end">-20</text><polyline points="52.0,33.5 400.1,63.0 400.1,91.1 606.8,107.8 606.8,162.8 720.0,171.9 720.0,213.2" fill="none" stroke="#245b87" stroke-width="3" stroke-dasharray="8 5"/><circle cx="400.1" cy="91.1" r="5" fill="#245b87"/><text x="400.1" y="81.1" text-anchor="middle">+24.1</text><text x="400.1" y="254" class="chart-date" text-anchor="middle">2027-09-15</text><circle cx="606.8" cy="162.8" r="5" fill="#245b87"/><text x="606.8" y="152.8" text-anchor="middle">-2.0</text><text x="606.8" y="254" class="chart-date" text-anchor="middle">2028-03-01</text><circle cx="720.0" cy="213.2" r="5" fill="#245b87"/><text x="720.0" y="203.2" text-anchor="end">-20.3</text><text x="720.0" y="254" class="chart-date" text-anchor="end">2028-06-01</text></g></svg>
+<p>2027-09-15 剩 <strong>24.1 亿</strong> · 2028-03-01 首次缺 <strong>2.0 亿</strong> · 2028-06-01 累计缺 <strong>20.3 亿</strong></p>
+</figure>
+<div class="debt-figure" id="btc-sale-estimate"><h3>现金缺口需要卖多少 BTC</h3>
+<p><label>回售窗口 <select id="btc-sale-window"><option value="198.469">2028 年 3 月</option><option value="2032.644">2028 年 6 月</option></select></label> · <label>假设币价 <input id="btc-sale-price" type="range" min="10000" max="80000" step="1000" value="40000"> <output id="btc-sale-quote" for="btc-sale-price">40,000</output> 美元</label></p>
+<p aria-live="polite">需售约 <strong><output id="btc-sale-coins" for="btc-sale-window btc-sale-price">5,063</output> 枚 BTC</strong>。假设实际卖出净价较市价低 2%，且资金能及时用于付款。</p></div>
+<script>
+(() => {
+  const windowSelect = document.getElementById('btc-sale-window');
+  const price = document.getElementById('btc-sale-price');
+  const quote = document.getElementById('btc-sale-quote');
+  const coins = document.getElementById('btc-sale-coins');
+  const update = () => {
+    quote.value = Number(price.value).toLocaleString('zh-CN');
+    coins.value = Math.ceil(Number(windowSelect.value) * 1000000 / (Number(price.value) * 0.98)).toLocaleString('zh-CN');
+  };
+  windowSelect.addEventListener('change', update);
+  price.addEventListener('input', update);
+  update();
+})();
+</script>
+<p>滚动模型按约 13.40 亿美元年化优先股股息及债息推演，保留有担保债务预留，未纳入日级运营、资本支出或新增回购。3 月缺口及售币估算为情景结果。<a href="https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b1634a880e5414d9047dfdc/MSTR_Investor_Briefing_As_of_2026-12-06.pdf#page=9">12 月 6 日简报</a> · <a href="../factcheck/data/2026-12-10-debt-coverage.json">输入</a> · <a href="../factcheck/2026-12-10-debt-coverage-check.json">复算输出</a></p>
+<h3>11 月末历史压力情景</h3>
 <p>三种情景从 11 月 29 日美元资产 4,526 M 起步，假设董事会允许在需要时动用专门储备支付本金，且无新增融资、售币、净经营现金流或额外回购。基准按法定到期偿付。融资受阻情景假设首个回售日全额现金回售。压力情景把年度预期股息及利息提高到 1,650 M，并在首笔回售日叠加 600 M 净支出。可转债利息按票息日支付，其余预期股息按日平滑。担保贷款在披露窗口预留本金和 2 M 利息。负值为模拟所需补资金额。</p>
 <div class="table-wrap" tabindex="0"><table><caption>各窗口期末余额，单位 M 美元。首次回售日为 2027-09-15。</caption><thead><tr><th>情景</th><th>30 天</th><th>90 天</th><th>180 天</th><th>首次回售</th><th>365 天</th><th>2028-03-01</th><th>2028-06-01</th><th>2028-09-15</th></tr></thead><tbody><tr><th scope="row">法定到期基准</th><td>4,406</td><td>4,154</td><td>3,814</td><td>3,381</td><td>3,104</td><td>2,752</td><td>2,405</td><td>987</td></tr><tr><th scope="row">再融资受阻</th><td>4,406</td><td>4,154</td><td>3,814</td><td>2,371</td><td>2,094</td><td>-258</td><td>-2,102</td><td>-3,910</td></tr><tr><th scope="row">支出与回售压力</th><td>4,384</td><td>4,088</td><td>3,681</td><td>1,556</td><td>1,224</td><td>-1,196</td><td>-3,109</td><td>-4,996</td></tr></tbody></table></div>
 <p><strong>2027 年 9 月。</strong> 无再融资并全额回售后剩约 2,371 M，还可承受约 991 M 额外净支出才低于 12 个月缓冲。若专门储备不获准支付本金，11 月 29 日灵活美元现金较首笔回售本金少约 199 M，尚未扣其他用途。压力情景在首次回售日跌破缓冲。</p>
@@ -153,5 +208,5 @@ svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-ser
 <section id="triggers"><h2>什么证据会改变判断</h2>
 <ul><li>STRC 持续折价且没有优先股净发行时，逐周核对成交、USD Reserve、USD Cash、普通股净融资和回购。缺少同口径可转债信用利差和 CDS 序列，未估算市场隐含违约概率。</li><li>若首笔回售后缓冲趋近 12 个月股息及债息，核对董事会调拨、已落实再融资和已结算卖币。</li><li>STRC 回到目标区间且恢复净融资，或融资／BTC 变现所得能按期覆盖早期回售，都会降低近期压力。</li><li>Hyperliquid 的 <code>xyz:MSTR</code> 价格反映合约交易和资金费，本文估值以普通股现货和公司融资条款为基准。</li></ul>
 </section>
-<section class="review" id="verification"><h2>本轮核验</h2><p>最新核得公司资金快照为 11 月 29 日，11 月 30 日披露；查核时 SEC 发行人列表未见更新的同类 8-K。复算了净储备、发行增厚、回购和 30／90／180／365 天、2028 回售窗口。担保小额贷款的精确付款日、实际可调拨现金、后续回售量仍未知。结论仅覆盖 Strategy。</p><p><a href="../factcheck/data/2026-12-07-bubble-risk-input.json">底表与条件</a> · <a href="../factcheck/2026-12-07-bubble-risk-check.json">复算结果</a> · <a href="../factcheck/verify_bubble_risk.py">离线复算脚本</a> · <a href="cash-capital.html#financing">公司融资模块</a></p></section>
+<section class="review" id="verification"><h2>本轮核验</h2><p>本轮将资产覆盖滚动至 12 月 9 日 BTC 行情及 12 月 6 日持仓和美元资产，复算债务本金倍数、灵活现金差额、回售余额和卖币量。11 月末情景保留用于历史对照。担保小额贷款的精确付款日、回售日实际可调拨现金、董事会授权及回售量仍未知。桌面和 375 像素宽离线复核资产图、时间线与卖币交互，按 4 万／2 万美元抽查所得币数。结论仅覆盖 Strategy。</p><p><a href="../factcheck/data/2026-12-07-bubble-risk-input.json">底表与条件</a> · <a href="../factcheck/2026-12-07-bubble-risk-check.json">复算结果</a> · <a href="../factcheck/verify_bubble_risk.py">离线复算脚本</a> · <a href="cash-capital.html#financing">公司融资模块</a></p></section>
 </main></body></html>

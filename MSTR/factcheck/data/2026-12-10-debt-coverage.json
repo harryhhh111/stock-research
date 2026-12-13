@@ -1,0 +1,19 @@
+{
+  "cash_as_of": "2026-12-06",
+  "market_as_of": "2026-12-09T15:03:00-05:00",
+  "debt_as_of": "2026-09-30",
+  "btc_count": 853000,
+  "btc_price": 49908,
+  "reserve_m": 3696.5,
+  "flexible_cash_m": 813.5,
+  "debt_principal_m": 6753.553,
+  "annual_carry_m": 1340,
+  "chart_dates": ["2027-09-14", "2028-02-29", "2028-05-31"],
+  "sources": {
+    "market": "https://www.strategy.com/btc",
+    "holdings_and_flexible_cash": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm",
+    "dollar_assets_and_carry": "https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b1634a880e5414d9047dfdc/MSTR_Investor_Briefing_As_of_2026-12-06.pdf#page=9",
+    "debt_and_policy": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm"
+  },
+  "rounding": "Dollar reserve is derived as total USD assets less USD Cash. Debt principal is the sum of six convertible notes and other secured debt."
+}

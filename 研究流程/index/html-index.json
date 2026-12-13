@@ -1171,15 +1171,15 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-09",
+      "document_updated_at": "2026-12-10",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-12-08",
+      "market_as_of": "2026-12-09",
       "assets": [
         "AI泡沫/reports/assets/dashboard.json"
       ],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "6efa767bd16dcca2291171ee504fdba1ba6dbc1f1f20164a23636cf423496d59"
+      "content_sha256": "290d6a1ed03e2b67fca30ed777675687c3195e125f1f086d3ebb3814d39ffc4c"
     },
     {
       "report_id": "nvda-2026-11-27-rubin-nvl72-ssd",
@@ -1741,7 +1741,7 @@
       "report_type": "company_research",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-13",
       "financial_as_of": "2026-09-30",
       "market_as_of": "2026-12-04",
       "assets": [],
@@ -1751,7 +1751,7 @@
         "../factcheck/data/2026-12-07-filing-extract.json": "本地复算证据附件，可随工作区查阅。"
       },
       "layout": "standard",
-      "content_sha256": "991df2843e8a6290dffd5c816811acd7a7a1db11ca15bc28d969eeb02073021b"
+      "content_sha256": "3c928b0e3832efd062e0aea5b356bfe3bf1e0096cc28feb651d57bf420a5d139"
     },
     {
       "report_id": "mstr-industry-position",
@@ -1813,7 +1813,7 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-10",
       "financial_as_of": "2026-09-30",
       "market_as_of": "2026-12-04",
       "assets": [],
@@ -1822,7 +1822,7 @@
         "../factcheck/verify_liquidity.py": "本地复算证据附件，可随工作区查阅。"
       },
       "layout": "standard",
-      "content_sha256": "fc1c54d62828db0d23d20e073ddd54e4dab4de926b06d30c8e89d81296c765e4"
+      "content_sha256": "58425d849a6c492064b235e1bd0c7793849eadbf43b1eb10e26ec746f5e96087"
     },
     {
       "report_id": "mstr-governance",
@@ -1959,17 +1959,19 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-10",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-12-04",
+      "market_as_of": "2026-12-09",
       "assets": [],
       "unpublished_links": {
         "../factcheck/data/2026-12-07-bubble-risk-input.json": "本地复算证据，可在工作区查阅。",
         "../factcheck/2026-12-07-bubble-risk-check.json": "本地复算证据，可在工作区查阅。",
-        "../factcheck/verify_bubble_risk.py": "本地复算证据，可在工作区查阅。"
+        "../factcheck/verify_bubble_risk.py": "本地复算证据，可在工作区查阅。",
+        "../factcheck/data/2026-12-10-debt-coverage.json": "本地复算证据，可在工作区查阅。",
+        "../factcheck/2026-12-10-debt-coverage-check.json": "本地复算证据，可在工作区查阅。"
       },
       "layout": "standard",
-      "content_sha256": "82d859e560a805d709a72d5bf3d707e9a282cd1c6efa86e3b04adaa96498eeed"
+      "content_sha256": "9a2a06e9a3873fa2aa73ab63cb27cccc844bb9189be57256df5872832ae5538c"
     }
   ],
   "redirects": []

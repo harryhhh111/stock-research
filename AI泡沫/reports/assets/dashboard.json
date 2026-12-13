@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "topic_id": "topic:ai-bubble",
-  "snapshot_id": "2026-12-09",
+  "snapshot_id": "2026-12-10",
   "overview": {
     "title": "泡沫与信用风险",
     "headline": "软银信用报价上升，Strategy 优先股折价扩大",
@@ -28,7 +28,7 @@
       {
         "id": "strategy-financing",
         "title": "Strategy 的融资信号",
-        "detail": "STRC 收于 87.06 美元，当前分派率对应约 13.78% 收益率。若后续融资与售币均未落实，首个模型补资窗口是 2028 年 3 月可转债回售。",
+        "detail": "STRC 12 月 8 日收于 89.56 美元，仍低于当前发行政策的 100 美元。2027 年 9 月要落实回售资金，2028 年 3 月是本轮模型首次资金短缺的窗口。",
         "source_ids": ["strategy-strc", "strategy-q3"]
       }
     ],
@@ -74,7 +74,7 @@
       "softbank-financials": {"label": "软银半年度财报，第 32、67–68 页", "url": "https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
       "softbank-briefing": {"label": "软银财报说明 Finance 25–26 页", "url": "https://group.softbank/system/files/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf", "published_at": "2026-11-10"},
       "softbank-openai-payment": {"label": "软银 10 月 1 日 OpenAI 付款公告", "url": "https://group.softbank/en/news/press/20261001", "published_at": "2026-10-01"},
-      "strategy-strc": {"label": "STRC 历史收盘价", "url": "https://finance.yahoo.com/quote/STRC/history/", "as_of": "2026-12-04"},
+      "strategy-strc": {"label": "STRC 历史收盘价", "url": "https://chartexchange.com/symbol/nasdaq-strc/historical", "as_of": "2026-12-08"},
       "strategy-q3": {"label": "Strategy 三季报，回售及债务条款", "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm", "as_of": "2026-09-30"}
     }
   },
@@ -163,30 +163,30 @@
       "security": {"market": "US", "mic": "XNAS", "symbol": "MSTR"},
       "report_id": "mstr-bubble-risk",
       "report_anchor": "risk-verdict",
-      "market_as_of": "2026-12-04",
+      "market_as_of": "2026-12-08",
       "financial_as_of": "2026-09-30",
       "market_signal": {"status": "rising", "label": "优先股折价扩大"},
       "market_basis": "STRC 二级价格及条件股息收益率",
-      "market_note": "STRC 从 98.90 跌到 87.06 美元；按当前分派率复算，现金股息收益率由 12.13% 升到 13.78%。",
-      "liquidity_signal": {"status": "unconfirmed", "label": "首笔回售有情景缓冲，延伸到 2028 年出现压力"},
+      "market_note": "STRC 12 月 8 日收于 89.56 美元，按每股 12 美元年化股息复算，收益率约 13.40%。",
+      "liquidity_signal": {"status": "unconfirmed", "label": "资产覆盖约 7 倍，首笔回售仍需落实现金来源"},
       "metrics": [
-        {"id": "strc_close", "label": "STRC 收盘价", "value": "87.06", "unit": "USD", "as_of": "2026-12-04", "status": "reported", "source_ids": ["strategy-strc"]},
-        {"id": "mnav", "label": "普通股净储备倍数", "value": "1.0315", "unit": "ratio", "as_of": "2026-12-04", "status": "derived", "source_ids": ["strategy-brief"]},
-        {"id": "usd_assets", "label": "美元资产", "value": "4.526", "unit": "USD_billion", "as_of": "2026-11-29", "status": "reported", "source_ids": ["strategy-nov29", "strategy-brief"]}
+        {"id": "strc_close", "label": "STRC 收盘价", "value": "89.56", "unit": "USD", "as_of": "2026-12-08", "status": "reported", "source_ids": ["strategy-strc"]},
+        {"id": "asset_coverage", "label": "BTC 与美元资产／债务本金", "value": "6.97", "unit": "ratio", "as_of": "2026-12-09", "status": "derived", "source_ids": ["strategy-btc", "strategy-dec06", "strategy-q3"]},
+        {"id": "usd_assets", "label": "美元资产", "value": "4.510", "unit": "USD_billion", "as_of": "2026-12-06", "status": "reported", "source_ids": ["strategy-dec06", "strategy-brief"]}
       ],
       "cds_observations": [],
       "liquidity_scenario": {
         "status": "partial_scenario",
         "unit": "USD_billion",
-        "opening_as_of": "2026-11-29",
-        "opening_headroom": "4.526",
+        "opening_as_of": "2026-12-06",
+        "opening_headroom": "4.510",
         "known_outflows": [
           {"id": "put_2027", "label": "2028 债券在首个日期全额回售", "value": "1.010", "payment_date": "2027-09-15", "source_ids": ["strategy-q3"]},
-          {"id": "carry_and_secured", "label": "模拟股息和利息以及有担保贷款", "value": "1.145441", "window_start": "2026-11-29", "window_end": "2027-09-15", "source_ids": ["strategy-q3", "strategy-brief"]}
+          {"id": "carry_and_secured", "label": "模拟股息和利息以及有担保贷款", "value": "1.088625", "window_start": "2026-12-06", "window_end": "2027-09-15", "source_ids": ["strategy-q3", "strategy-brief"]}
         ],
         "conditional_undrawn_credit": "0",
-        "source_ids": ["strategy-nov29", "strategy-q3", "strategy-brief"],
-        "coverage_note": "用 11 月末美元资产作为起点，假设董事会准许使用专门储备支付本金、无新增融资及卖币，并在首个日期全额回售。图示为 2027 年 9 月 15 日模拟余额。",
+        "source_ids": ["strategy-dec06", "strategy-q3", "strategy-brief"],
+        "coverage_note": "用 12 月 6 日美元资产作为起点，假设董事会准许使用专门储备支付本金、无新增融资及卖币，并在首个日期全额回售。图示为 2027 年 9 月 15 日模拟余额。",
         "missing": [
           "实际回售量",
           "母公司可用资金",
@@ -194,15 +194,16 @@
         ]
       },
       "watch_items": [
-        {"id": "funding", "label": "融资反馈", "detail": "优先股连续折价、无净发行且美元资产持续消耗时，复核下一笔回售前现金。", "source_ids": ["strategy-strc", "strategy-nov29"]},
-        {"id": "put_2028", "label": "2028 年 3 月窗口", "detail": "若两批债券依次全额回售且无再融资及售币，2028 年 3 月 1 日首次出现约 2.58 亿美元模拟缺口。关注现金是否提前落实。", "source_ids": ["strategy-q3", "strategy-brief"]},
-        {"id": "use_of_reserve", "label": "专门储备与本金", "detail": "公开美元资产包含专门储备。需确认董事会授权以及母公司到账资金。", "source_ids": ["strategy-brief", "strategy-nov29"]}
+        {"id": "funding", "label": "融资反馈", "detail": "优先股连续折价、无净发行且美元资产持续消耗时，复核下一笔回售前现金。", "source_ids": ["strategy-strc", "strategy-dec06"]},
+        {"id": "put_2028", "label": "2028 年 3 月窗口", "detail": "若两批债券依次全额回售且无再融资及售币，2028 年 3 月 1 日首次出现约 2.0 亿美元模拟缺口。关注现金是否提前落实。", "source_ids": ["strategy-q3", "strategy-brief"]},
+        {"id": "use_of_reserve", "label": "专门储备与本金", "detail": "公开美元资产包含专门储备。需确认董事会授权以及母公司到账资金。", "source_ids": ["strategy-brief", "strategy-dec06"]}
       ],
       "sources": {
+        "strategy-btc": {"label": "Strategy 12 月 9 日 BTC 行情", "url": "https://www.strategy.com/btc", "as_of": "2026-12-09"},
         "strategy-q3": {"label": "Strategy 三季报，回售及债务条款", "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm", "as_of": "2026-09-30"},
-        "strategy-nov29": {"label": "Strategy 11 月 30 日 8-K", "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm", "published_at": "2026-11-30"},
-        "strategy-brief": {"label": "Strategy 11 月 29 日投资者简报", "url": "https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-11-29.pdf", "as_of": "2026-11-29"},
-        "strategy-strc": {"label": "STRC 历史收盘价", "url": "https://finance.yahoo.com/quote/STRC/history/", "as_of": "2026-12-04"}
+        "strategy-dec06": {"label": "Strategy 12 月 7 日 8-K", "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm", "published_at": "2026-12-07"},
+        "strategy-brief": {"label": "Strategy 12 月 6 日投资者简报", "url": "https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b0cf6e2cb1a0e554c8a6066/MSTR_Investor_Briefing_As_of_2026-12-06.pdf", "as_of": "2026-12-06"},
+        "strategy-strc": {"label": "STRC 历史收盘价", "url": "https://chartexchange.com/symbol/nasdaq-strc/historical", "as_of": "2026-12-08"}
       }
     }
   ]

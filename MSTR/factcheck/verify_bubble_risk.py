@@ -1,4 +1,5 @@
 """Recompute Strategy's financing sensitivity and dated cash stress in USD millions."""
+import argparse
 import json
 from datetime import date, timedelta
 from pathlib import Path
@@ -9,7 +10,7 @@ CHECKS = ("2026-12-29", "2027-02-27", "2027-05-28", "2027-09-15", "2027-11-29",
           "2028-03-01", "2028-06-01", "2028-09-15")
 
 
-def cash_scenario(data, opening, annual_carry, use_puts, extra_cash_use):
+def cash_scenario(data, opening, annual_carry, use_puts, extra_cash_use, check_dates=CHECKS):
     snapshot = data["snapshot"]
     payments = data["known_payments_and_option_dates"]
     notes = payments["notes"]
@@ -42,7 +43,7 @@ def cash_scenario(data, opening, annual_carry, use_puts, extra_cash_use):
             first_buffer_week = str(day - timedelta(days=day.weekday()))
         if balance < 0 and first_shortfall is None:
             first_shortfall = key
-        if key in CHECKS:
+        if key in check_dates:
             points[key] = round(balance, 3)
     assert points["2027-09-15"] < opening
     return {"opening": opening, "buffer": annual_carry, "dates": points,
@@ -94,5 +95,26 @@ def calculate(data):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--coverage-input", type=Path)
+    args = parser.parse_args()
     data = json.loads(INPUT.read_text())
-    print(json.dumps(calculate(data), ensure_ascii=False, indent=2))
+    if args.coverage_input:
+        snapshot = json.loads(args.coverage_input.read_text())
+        data["opening_date"] = snapshot["cash_as_of"]
+        anchor = date.fromisoformat(snapshot["cash_as_of"])
+        rolling_dates = tuple((anchor + timedelta(days=days)).isoformat() for days in (30, 90, 180, 365))
+        payment_dates = ("2027-09-15", "2028-03-01", "2028-06-01", "2028-09-15")
+        dates = (*rolling_dates, *payment_dates, *snapshot["chart_dates"])
+        opening = snapshot["reserve_m"] + snapshot["flexible_cash_m"]
+        btc_value = snapshot["btc_count"] * snapshot["btc_price"] / 1e6
+        results = {
+            "btc_value_m": btc_value,
+            "combined_assets_m": btc_value + opening,
+            "principal_coverage": (btc_value + opening) / snapshot["debt_principal_m"],
+            "flexible_cash_gap_m": data["known_payments_and_option_dates"]["notes"][0]["principal"] - snapshot["flexible_cash_m"],
+            "cash_scenario": cash_scenario(data, opening, snapshot["annual_carry_m"], True, 0, dates),
+        }
+    else:
+        results = calculate(data)
+    print(json.dumps(results, ensure_ascii=False, indent=2))
