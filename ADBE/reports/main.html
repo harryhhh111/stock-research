@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Adobe（ADBE）公司研究</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 5em;gap:8px;align-items:center}
+.track{background:#e8f0f1;height:12px}.bar{display:block;background:#006556;height:100%}.table{overflow:auto}
+figure{margin:14px 0}figcaption{color:#445c65}.price-chart svg{display:block;width:100%;min-width:0;height:auto}
+@media (max-width:500px){#scenarios th,#scenarios td{padding:7px 4px;min-width:0}.bars li{grid-template-columns:94px 1fr 4.2em}}
+@media print{.bar{print-color-adjust:exact}.table{overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>Adobe（ADBE）公司研究</h1>
+<!-- 在此写本轮主问题或一句摘要。 -->
+<div class="tags"><span>NASDAQ · ADBE</span><span>更新 2026-12-15</span><span>财报期末 2026-11-27</span><span>行情 2026-12-14</span></div>
+</header>
+<section id="judgment"><p class="answer"><strong>我的判断：Adobe 的现金创造力仍强，FY2027 要按创意订阅停滞来评估。</strong> 核心问题是，AI 降低创作成本后，Adobe 能否把付费从个人席位和套件续费，扩展到企业工作流、AI 授权和用量，同时维持现金利润。</p><p>当前研究动作是继续跟踪个人付费转化和现金流，暂不按增长恢复情景定价。<a href="valuation.html#investment-decision">投资决策与复评条件</a></p><figure class="price-chart chart"><figcaption>最近一年日收盘价 · 美元／股</figcaption><svg aria-labelledby="price-title price-desc" role="img" viewbox="0 0 838 264"><title id="price-title">Adobe 最近一年日收盘价</title><desc id="price-desc">251 个交易日，由 351.15 美元跌至 204.93 美元。纵轴 175 至 375 美元。</desc><g fill="#365768" font-size="16"><line stroke="#dae3e8" x1="65" x2="802" y1="225.0" y2="225.0"></line><text text-anchor="end" x="54" y="230.0">175</text><line stroke="#dae3e8" x1="65" x2="802" y1="177.0" y2="177.0"></line><text text-anchor="end" x="54" y="182.0">225</text><line stroke="#dae3e8" x1="65" x2="802" y1="129.0" y2="129.0"></line><text text-anchor="end" x="54" y="134.0">275</text><line stroke="#dae3e8" x1="65" x2="802" y1="81.0" y2="81.0"></line><text text-anchor="end" x="54" y="86.0">325</text><line stroke="#dae3e8" x1="65" x2="802" y1="33.0" y2="33.0"></line><text text-anchor="end" x="54" y="38.0">375</text><text x="65" y="251">2025-12-15</text><text text-anchor="end" x="802" y="251">2026-12-14</text></g><polyline fill="none" points="65.00,55.90 67.95,59.03 70.90,52.53 73.84,51.42 76.79,51.37 79.74,49.77 82.69,54.68 85.64,54.14 88.58,53.35 91.53,53.97 94.48,54.59 97.43,57.01 100.38,73.03 103.32,74.70 106.27,70.45 109.22,68.42 112.17,67.52 115.12,72.41 118.06,78.46 121.01,95.47 123.96,100.74 126.91,101.07 129.86,108.72 132.80,114.24 135.75,110.54 138.70,105.26 141.65,103.97 144.60,100.47 147.54,107.48 150.49,105.40 153.44,113.02 156.39,111.48 159.34,111.36 162.28,131.95 165.23,124.48 168.18,134.39 171.13,135.36 174.08,136.78 177.02,138.92 179.97,146.13 182.92,141.00 185.87,139.59 188.82,142.97 191.76,140.36 194.71,144.16 197.66,144.73 200.61,156.19 203.56,148.04 206.50,145.50 209.45,144.32 212.40,141.09 215.35,142.56 218.30,132.85 221.24,130.80 224.19,122.53 227.14,120.72 230.09,121.86 233.04,128.88 235.98,130.24 238.93,134.01 241.88,153.65 244.83,151.21 247.78,148.97 250.72,156.84 253.67,156.85 256.62,154.78 259.57,155.27 262.52,163.68 265.46,165.24 268.41,161.76 271.36,167.55 274.31,161.52 277.26,159.64 280.20,161.28 283.15,159.80 286.10,158.41 289.05,162.47 292.00,163.26 294.94,172.26 297.89,176.66 300.84,162.49 303.79,166.71 306.74,158.13 309.68,154.77 312.63,158.33 315.58,154.32 318.53,155.71 321.48,147.30 324.42,163.58 327.37,157.38 330.32,163.26 333.27,159.53 336.22,159.17 339.16,156.74 342.11,152.32 345.06,149.20 348.01,147.60 350.96,152.84 353.90,146.75 356.85,150.08 359.80,156.70 362.75,161.80 365.70,166.37 368.64,165.47 371.59,155.30 374.54,147.59 377.49,148.21 380.44,149.76 383.38,158.66 386.33,158.03 389.28,162.13 392.23,164.29 395.18,161.22 398.12,144.16 401.07,129.93 404.02,141.37 406.97,147.01 409.92,144.92 412.86,151.62 415.81,157.81 418.76,164.64 421.71,168.96 424.66,182.95 427.60,197.14 430.55,194.89 433.50,193.97 436.45,204.57 439.40,205.65 442.34,205.90 445.29,203.47 448.24,204.29 451.19,207.33 454.14,198.38 457.08,194.83 460.03,196.18 462.98,190.46 465.93,182.07 468.88,183.65 471.82,180.32 474.77,180.90 477.72,179.26 480.67,178.31 483.62,171.61 486.56,181.05 489.51,177.42 492.46,167.10 495.41,165.24 498.36,167.65 501.30,174.93 504.25,183.37 507.20,189.32 510.15,176.89 513.10,164.76 516.04,153.79 518.99,140.11 521.94,155.02 524.89,152.61 527.84,151.71 530.78,145.81 533.73,144.05 536.68,143.17 539.63,138.40 542.58,130.96 545.52,139.84 548.47,144.60 551.42,133.33 554.37,139.54 557.32,149.12 560.26,140.39 563.21,131.43 566.16,131.67 569.11,128.71 572.06,127.78 575.00,130.04 577.95,130.47 580.90,115.42 583.85,113.14 586.80,111.92 589.74,118.36 592.69,124.40 595.64,118.68 598.59,137.15 601.54,146.03 604.48,148.33 607.43,154.12 610.38,150.86 613.33,138.02 616.28,145.55 619.22,152.52 622.17,150.44 625.12,154.04 628.07,153.46 631.02,164.28 633.96,161.94 636.91,163.63 639.86,166.95 642.81,171.23 645.76,169.16 648.70,162.66 651.65,161.37 654.60,164.82 657.55,163.76 660.50,164.40 663.44,169.54 666.39,161.59 669.34,160.42 672.29,164.39 675.24,166.17 678.18,161.95 681.13,151.40 684.08,157.61 687.03,155.79 689.98,146.54 692.92,148.14 695.87,133.27 698.82,139.73 701.77,144.72 704.72,154.57 707.66,153.23 710.61,154.80 713.56,152.78 716.51,151.59 719.46,156.71 722.40,154.46 725.35,156.42 728.30,163.27 731.25,165.17 734.20,165.77 737.14,164.90 740.09,164.00 743.04,159.64 745.99,156.84 748.94,166.87 751.88,175.85 754.83,180.19 757.78,184.00 760.73,177.98 763.68,170.20 766.62,169.48 769.57,167.60 772.52,175.63 775.47,178.79 778.42,179.10 781.36,183.90 784.31,183.14 787.26,186.69 790.21,181.24 793.16,193.22 796.10,197.14 799.05,193.43 802.00,196.27" stroke="#006556" stroke-linejoin="round" stroke-width="2.6"></polyline></svg><p>2025-12-15 至 2026-12-14，251 个交易日。$351.15 → $204.93，复算 <strong>-41.64%</strong>。拆股调整的日收盘价格，未计分红再投资；纵轴非零起始。</p><p class="source"><a href="https://closelook.net/indices/stock/adbe/price-history/">Closelook 交易日收盘表</a> · <a href="https://www.stocktitan.net/tools/stock-return-calculator/ADBE">StockTitan 补首日</a> · <a href="https://stockanalysis.com/stocks/adbe/history/">Stock Analysis 末日复核</a></p></figure></section>
+<!-- 上市公司在此放最近一年日收盘曲线，注明区间、涨跌幅、口径和来源。 -->
+<nav aria-label="六项研究模块" class="nav-grid" id="contents"><a class="card" href="industry-position.html"><strong>行业与竞争</strong><span class="question">公司站在哪一环，跟谁竞争？</span><span>Figma 付费扩张强，Canva 年内增长承压，尚缺重叠业务的份额分母。</span></a><a class="card" href="business-model.html"><strong>业务模式与客户</strong><span class="question">谁付钱，为什么续费？</span><span>创意订阅占收入 44.6%，企业工作流和个人转化要分开看。</span></a><a class="card" href="revenue-profit.html"><strong>营收与盈利质量</strong><span class="question">增长来自哪里，利润质量怎样？</span><span>FY2027 按 52 周可比营收约增 3.15%，创意订阅预计持平。</span></a><a class="card" href="cash-capital.html"><strong>现金、融资与资本配置</strong><span class="question">现金去哪里，还能否覆盖回购？</span><span>FY2026 自由现金流 102.18 亿美元，回购占约 87%。</span></a><a class="card" href="governance.html"><strong>主体沿革与治理</strong><span class="question">谁控制、承担和兑现风险？</span><span>CEO 交接与创意指引重置，Semrush 并表贡献须区分。</span></a><a class="card" href="valuation.html"><strong>估值与反证</strong><span class="question">现价需要哪项业务在哪几年兑现？</span><span>FY2027 GAAP 指引中点约 9.60 倍，推迟一年使示意现值低于现价。</span></a></nav>
+<!-- 采用独立行业研究时，将对应行业报告链接放在卡片旁。 -->
+<section class="lookup" id="next-question">
+<h2>接下来最值得追问</h2>
+<p>如果 FY2027 Creativity 持平，Productivity 和 CXO 能否在保持利润率的情况下覆盖个人付费增长缺口？季度优先复核创意订阅、企业续约和现金流，并区分 AI-first 收入增长与原订阅被替代的金额。</p>
+</section>
+<section class="review" id="verification">
+<h2>本轮核验</h2>
+<p>2026-12-15 · 按完整公司研究重建六个模块。Adobe 合并口径，年度 FY2024–FY2026，单季 FY2026 Q1–Q4，最新财年截至 2026-11-27。<a href="revenue-profit.html#module-review">营收及盈利核验</a>、<a href="cash-capital.html#module-review">现金流核验</a>及现金桥、<a href="valuation.html#module-review">估值核验</a>分别可查。</p>
+<p>旧稿 §1–2、§6 对应业务与客户，§3–4 对应营收和现金，§5–7 对应行业与竞争，§8 对应现金与估值，§9 对应治理，§10–12 对应判断与跟踪。旧稿中未核行业份额未作为定量结论，历史回购、AI、管理层与视频调研要点保留证据定位。12 月财报更新作为事件快照，研究正文以本首页所列模块为准。</p>
+<p>验收通过：六张卡片及模块返回路径、投资决策直链、三年四季营收和现金流覆盖、Q4 现金桥零差额、一年 251 个交易日完整性、桌面和 375 CSS 像素估值两列无需横滑、七个 HTML 页面的离线打印关键内容。<br/>剩余缺口包括 FY2026 10-K 附注的债务到期和 Q4 并购现金明细、同口径行业份额、单产品付费数据，以及待用户确认的估值模型输入。研究库旧入口仍提取 Markdown 历史稿，当前 HTML 首页经报告索引读取。</p><p>2026-12-15 竞争专题补核。已按 Adobe 新披露的 Creativity 与 Figma 财报复算近似季比较和 Figma 账户增速；Canva 私营口径及共同市场分母保留缺口。结论已回写行业、客户护城河、估值跟踪与首页入口，暂无足够证据修订估值假设。<a href="industry-position.html#peer-growth">同行数据及证据</a></p></section>
+<section class="sources" id="sources">
+<h2>来源与口径</h2>
+<p>标的为 Nasdaq 普通股 Adobe Inc.，美元。Semrush 自 2026-04-28 交割后纳入合并。主要数据源分别标注在各模块，实绩、公司指引及研究推演分列。</p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4 业绩公告，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Q4 电话会讲稿，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">投资者数据表，2026-12-09</a></p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm">FY2025 审计年报</a></p></section>
+</main>
+</body>
+</html>

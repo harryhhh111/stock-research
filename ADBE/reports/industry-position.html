@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Adobe｜行业与竞争</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 5em;gap:8px;align-items:center}
+.track{background:#e8f0f1;height:12px}.bar{display:block;background:#006556;height:100%}.table{overflow:auto}
+figure{margin:14px 0}figcaption{color:#445c65}.price-chart svg{display:block;width:100%;height:auto}
+@media (max-width:500px){#scenarios th,#scenarios td{padding:7px 4px;min-width:0}.bars li{grid-template-columns:94px 1fr 4.2em}}
+@media print{.bar{print-color-adjust:exact}.table{overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+<h1>Adobe｜行业与竞争</h1>
+<p class="dek">公司站在哪个环节，行业景气怎样，跟谁可比？</p>
+<div class="tags"><span>更新 2026-12-15</span><span>财报期末 2026-11-27</span><span>行情 2026-12-14</span></div>
+</header>
+<p class="answer">Adobe 位于数字内容的创作、编辑和交付环节，另经营文档与企业营销软件。创意工具仍有专业客户基础，生成模型和在线设计平台正在争夺从初稿到交付的工作。</p>
+<section id="market-position"><h2>行业地位、生态位与市场份额</h2><p>研究边界是全球商用创意、文档和营销软件，按产品用途与付费客户群切分。核心竞争重叠在创意生产，FY2026 Creativity 订阅 118.9 亿美元，占集团营收 44.6%。这是公司收入暴露，不能当作 Adobe 的市场份额。公开资料缺少可匹配的全球同口径付费席位和营收分母，旧稿给 Figma 或 Adobe 的份额估计没有沿用。Adobe 称企业和各类商业客户占 Creativity 业务规模过半，提供了向专业工作流竞争的直接线索。</p>
+<p>上游模型与算力提供生成能力，中间软件保留图层、排版、审校、同步、品牌资产和交付，下游是个人创作者、营销团队、广告代理商及企业。Adobe Stock 的授权素材可被生成内容替换，Creative Cloud 的图层、工程文件、审校和交付逐环节面临替代。</p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4 业绩公告，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Q4 电话会讲稿，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">投资者数据表，2026-12-09</a></p></section>
+<section id="industry"><h2>行业景气与公司暴露</h2><p><strong>研究方法。</strong> 从客户交付量与质量要求看需求，从同任务可用率、返工时间和客户总支出看供给。利润由付费席位、套餐结构、续费与服务成本决定。Adobe 财报用来核对付费表现，工具厂商文件用来核实功能上线，厂商演示仅证明有相应功能。若模型一次生成漂亮，但客户每次修改仍需要专业工具，替代局限于素材和初稿。</p>
+<p>模型进步已延伸到多轮编辑。Google 在 12 月发布 Nano Banana 3，并在 Flow 提供分层处理和局部修改。Adobe 同时确认 Firefly 是首发伙伴之一。在 Adobe 内使用可维护原工作流，在 Flow 或 Canva 内完成则可能减少 Adobe 席位。模型本身的领先地位不再是唯一变量。Q4 个人获客与企业扩张低于计划、FY2027 Creativity 预期持平，显示 Adobe 的付费增长落后于模型能力扩张。该信号来自公司整体披露，无法独立量化行业增长率。</p><p class="source"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google 模型发布</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/">Google Flow 编辑</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Adobe Q4 电话会</a></p><p>外部交叉核验采用两类材料。富国银行 10 月的 CIO 调研转述提示 Adobe 面临 AI 预算竞争，花旗 11 月的分析转述强调套餐与获客变化。两者是机构观点的二手转述，未取得抽样底表，不能量化市场份额。12 月 Q4 公告其后证实个人获客转化和企业扩张不及内部目标，尚未披露客户的替代去向。 <a href="https://www.investing.com/news/stock-market-news/wells-fargo-cuts-adobe-to-underweight-says-ai-survey-shows-budget-share-loss-4944352">富国银行调研转述</a> · <a href="https://www.investing.com/news/stock-market-news/citi-cuts-adobe-rating-on-rising-risk-of-a-hard-reset-4998517">花旗分析转述</a></p></section>
+<section id="competition"><h2>同行基准与限制</h2><div class="table-wrap" tabindex="0"><table id="comparison"><thead><tr><th scope="col">市场与可比对象</th><th scope="col">已落地功能与收费机制</th><th scope="col">对 Adobe 的影响</th></tr></thead><tbody><tr><th scope="row">大众营销设计 · Canva</th><td>对话设计和可编辑版式；免费入口及付费品牌、团队与 AI 功能</td><td>争夺 Express、轻量 Photoshop/Illustrator 任务及新用户</td></tr><tr><th scope="row">专业图像、矢量、排版 · Affinity</th><td>免费核心桌面工具，Canva 合资格套餐内使用生成填充、扩图等</td><td>通过桌面替代和套件价格挤压提价</td></tr><tr><th scope="row">协作设计 · Figma</th><td>画布内选择模型改图，配合设计组件与协作，按套餐或 AI 额度使用</td><td>网页及产品团队可减少跨应用操作，不能直接替代全部出版、剪辑和精修</td></tr><tr><th scope="row">视频后期 · Resolve</th><td>AI 搜索、跟踪、重构图和调色；免费版与 Studio 并存</td><td>挑战 Premiere 和部分高阶制作环节</td></tr><tr><th scope="row">文档与企业营销 · Foxit / Salesforce 等</th><td>分别对比 PDF 批注签署、营销自动化与数据编排，采购对象不同</td><td>合同、合规与数据迁移成本较高，无法用创意模型排名推算增长</td></tr><tr><th scope="row">生成模型 · Google / OpenAI / FLUX / Seedream</th><td>部分能力进入 Adobe，厂商直达用户或提供给第三方工作流</td><td>可同时降低 Adobe 的模型劣势，并提高替代产品能力</td></tr></tbody></table></div><p class="source"><a href="https://www.canva.com/newsroom/news/canva-create-2026-ai/">Canva AI 2.0</a> · <a href="https://www.affinity.studio/get-affinity">Affinity 会员与能力</a> · <a href="https://help.figma.com/hc/en-us/articles/24004542669463-Generate-and-edit-images-with-Figma-AI">Figma 原生改图</a> · <a href="https://www.blackmagicdesign.com/products/davinciresolve/whatsnew">Resolve 21</a> · <a href="https://helpx.adobe.com/creative-cloud/apps/generative-ai/non-adobe-models-in-adobe-products.html">Adobe 模型清单</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm">Adobe 年报市场与竞争</a></p>
+<h3 id="peer-growth">竞争对手增长能否解释 Adobe 的表现</h3>
+<p>核对日 2026-12-15。重点比较 Adobe Creativity（不含 Productivity、CXO）、Figma 和 Canva／Affinity。前两者的 Q3 期末相差约一个月，Canva 的最新资料是年化数字。三者的集团或业务分类均未范围匹配，表中数字用于识别竞争趋势。</p>
+<div class="table-wrap" tabindex="0"><table aria-label="Adobe 创意业务、Figma 和 Canva 增长对照">
+<thead><tr><th scope="col">主体与口径</th><th scope="col">前值 → 当期</th><th scope="col">增速与判定</th><th scope="col">比较限制</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adobe Creativity 订阅收入，FY2026 Q3／Q4</th><td>27.5 → 29.9 亿美元<br/>28.4 → 30.1 亿美元</td><td>同比 +8.7%／+6.0%，净增 2.4／1.7 亿美元，✅ 复算</td><td>包括图像、视频等多类创意产品，单品拆分未披露。Adobe FY2027 指引大致持平。</td></tr>
+<tr><th scope="row">Figma 集团收入，2026 Q3</th><td>2.74173 → 3.91415 亿美元</td><td>同比 +42.8%，净增约 1.17 亿美元，✅ 复算</td><td>含 UI/UX 席位、跨岗位协作和新产品收入；部分需求与 Illustrator、Photoshop 重叠。</td></tr>
+<tr><th scope="row">Canva ARR／年化收入，2025 年末至 2026 年 10 月</th><td>创始人披露 2025 年末 ARR 40 亿美元。Sacra 估计 2026 年 10 月约 40 亿美元；AFR 二手报道同月不含税年化约 36.9 亿美元</td><td>Sacra 同源估计年内大致持平；⚠️ 无法复算可比同比</td><td>未取得完整财年可比数据。Canva 官方 2025 年 35 亿美元为当年收入，不能和年末 ARR 或 10 月年化相减。</td></tr>
+</tbody></table></div>
+<p class="source"><a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">Adobe Q4 数据表，2026-12-09</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Adobe FY2027 指引</a> · <a href="https://investor.figma.com/news-events/news/news-details/2026/Figma-Announces-Third-Quarter-2026-Financial-Results/default.aspx">Figma 财报，2026-11-04</a> · <a href="https://techcrunch.com/2026/02/18/canva-gets-to-4b-in-revenue-as-llm-referral-traffic-rises/">Canva COO 访谈，2026-02-18</a> · <a href="https://sacra.com/research/canva-at-0-ytd-arr-growth/">Sacra 估计，2026 年 11 月</a> · <a href="https://www.afr.com/street-talk/canva-revenue-stuck-in-mud-confidential-data-shows-job-cuts-loom-20261103-p61aw5">AFR 付费报道摘要，2026-11-03</a> · <a href="https://www.canva.com/newsroom/news/canva-2025-wrap/">Canva 2025 官方回顾</a></p>
+<p><strong>Figma 正在扩大已有客户的付费，也在增加付费账户。</strong> 其 Q3 在此前 ARR 超 1 万美元客户群的净收入留存率为 131%，与上年同期一样；该门槛以上的付费账户从 12,910 增至 16,566（+28.3%），超 10 万美元账户从 1,262 增至 1,717（+36.1%），均已复算。这些数字支持团队设计和协作的商业化，但公司未拆出替换 Adobe 的收入。历史上英国 CMA 已找到部分客户在产品设计任务中以 Figma 替代 Illustrator，对 Photoshop 的替代程度较低。该 2023 年临时调查结果是任务重叠的证据，不能外推为 2026 年份额。</p>
+<p class="source"><a href="https://s206.q4cdn.com/973901332/files/content_files/Q3-26-Figma-10-Q.pdf">Figma 2026 Q3 10-Q，关键指标定义</a> · <a href="https://www.gov.uk/government/news/adobe-figma-deal-could-harm-uk-digital-design-sector">CMA 临时调查摘要</a></p>
+<p><strong>Canva 对定价的压力可以早于营收加速。</strong> Canva 的 Cora 把改图和版式调整放在编辑器里，旗下 Affinity 核心专业工具免费，生成填充等随符合条件的 Canva 会员提供。客户即使保留部分 Adobe 席位，也可能把更多日常任务和新增席位放在更便宜的组合里。Affinity 未独立披露营收或用户迁移，不能把 Canva 整体增长代替 Affinity 的影响。</p>
+<p class="source"><a href="https://www.canva.com/help/edit-designs-with-ask-cora/">Canva Cora 编辑帮助</a> · <a href="https://www.affinity.studio/get-affinity">Affinity 官方产品与收费说明</a></p>
+<h3 id="share-test">检验份额与护城河</h3>
+<p>同范围收入份额 = 公司同口径收入 ÷ 市场收入。新份额 ÷ 旧份额 =（1＋公司增速）÷（1＋市场增速）。仅作演示，若共同市场增长 15%、Adobe 增长 9%，原先 40% 的份额会降至 37.9%，减少 2.1 个百分点。这个算式需要同一产品、付费用户、地区、期间和币种的数据。只知道 Figma 增长 42.8%，即使远超 Adobe，也不能据此反推共同市场增长率。</p>
+<ul>
+<li><strong>存量护城河：</strong>专业团队继续用 Adobe 维护原工程、修改图层、交付和审校。看同一批客户的续费、降档、席位变化及其保留哪些工作。</li>
+<li><strong>增量护城河：</strong>新团队、新设计师和营销团队把首份付费预算给谁。看同一类客户的新增付费、竞品替换、初稿到最终交付的平台。</li>
+<li><strong>判别条件：</strong>若同一批团队的 Adobe 续订仍稳，但新增席位及同类任务支出连续流向竞品，说明存量粘性仍在，新增份额正在流失。若各家共同放缓，同时 Adobe 留存与份额稳定，则行业需求或预算放缓的解释更强。</li>
+</ul>
+</section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>已核厂商功能和公司经营暴露；市场份额、同任务完成质量及用户迁移率仍未核实。旧视频工作流调研保留为历史证据。下次复核用真实商品图、广告版式、分层修图的连续修改通过率和全流程成本来检验替代程度。</p></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Adobe｜估值与反证</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 5em;gap:8px;align-items:center}
+.track{background:#e8f0f1;height:12px}.bar{display:block;background:#006556;height:100%}.table{overflow:auto}
+figure{margin:14px 0}figcaption{color:#445c65}.price-chart svg{display:block;width:100%;height:auto}
+@media (max-width:500px){#scenarios th,#scenarios td{padding:7px 4px;min-width:0}.bars li{grid-template-columns:94px 1fr 4.2em}}
+@media print{.bar{print-color-adjust:exact}.table{overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+<h1>Adobe｜估值与反证</h1>
+<p class="dek">现价要求哪项业务在哪几年兑现？</p>
+<div class="tags"><span>更新 2026-12-15</span><span>财报期末 2026-11-27</span><span>行情 2026-12-14</span></div>
+</header>
+<p class="answer">以 12 月 14 日 $204.93 收盘为基准，FY2027 GAAP 指引隐含约 9.60 倍 PE。低倍数已经允许增长放缓，能否覆盖创意业务停滞和利润下滑仍取决于其他业务补位与真实缩股。</p>
+<section id="valuation"><h2>价格、净债务与资本工具</h2><p>12 月 9 日收盘 $208.10，常规交易时段跌 5.66%，早于盘后财报。12 月 10 日首个完整交易日收 $204.02，复算 -1.96%。12 月 14 日收 $204.93，对应 FY2026 GAAP EPS 约 11.22 倍、FY2027 GAAP 指引中点约 9.60 倍。短线变化无法单独识别 AI 担忧的贡献。<a href="https://stockanalysis.com/stocks/adbe/history/">行情</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a></p><p>以 2026-09-18 披露普通股 389.2 M 股为近似股本，估算股权市值 797.59 亿美元。加 FY2026 末不含经营租赁净债务 1.45 亿美元，EV 约 799.04 亿美元。FY2026 FCF 102.18 亿美元对应股权 FCF 收益率 12.81%，其中 CFO 将股权激励作为非现金加回，收购和回购另计。这组股权和现金流数据存在时点差，实际股本待 10-K 更新。 </p><p class="source"><a href="https://stockanalysis.com/stocks/adbe/history/">行情，2026-12-14</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Q3 10-Q 封面股数</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4 期末现金和债务</a></p></section>
+<section id="scenarios"><h2>估值情景与敏感性</h2><p>以 10% 年回报、11 倍期末 GAAP PE 作研究者示意，股价 $204.93 需要 FY2027 EPS 达 $20.49。若用公司指引的 3.65 亿稀释股折算，净利润须约 74.80 亿美元。用剔除额外一周后的营收指引中点作尺度，对应约 27.2% 净利率，接近 FY2026 的 27.4%。这是量级对照，未从 FY2027 EPS 指引中扣除额外一周的盈利贡献。维持 FY2026 净利率时，所需营收约 273.3 亿美元。核心创意业务若停滞，能否达到该尺度取决于 Productivity 和 CXO 补位、利润率以及实际稀释股数。假设未由用户确认，未运行 implied-valuation 技能求正式目标，现金分配仅经 EPS 和期末倍数体现。</p><div class="table" tabindex="0"><table id="valuation-cases"><thead><tr><th scope="col">示意情景</th><th scope="col">每股现值</th><th scope="col">相对 12/14 收盘</th></tr></thead><tbody><tr><th scope="row">FY2027 按指引中点</th><td>$213.50</td><td>+4.18%</td></tr><tr><th scope="row">FY2028 才达到相同 EPS</th><td>$194.09</td><td>-5.29%</td></tr><tr><th scope="row">FY2027 EPS 低于中点一成</th><td>$192.15</td><td>-6.24%</td></tr><tr><th scope="row">FY2027 退出倍数收缩</th><td>$174.68</td><td>-14.76%</td></tr></tbody></table></div><p>计算为 EPS × 期末 PE ÷ 1.10<sup>年数</sup>，以一年和两年近似财年期限，未计中间分红。终值倍数和回报率为情景假设，结果不代表市场共识。<a href="https://stockanalysis.com/stocks/adbe/history/">行情</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Q4讲稿</a></p><div class="table-wrap" tabindex="0"><table id="implied-thresholds"><thead><tr><th scope="col">在现价下所需业绩</th><th scope="col">所需 GAAP EPS（美元）</th><th scope="col">所需净利润（亿美元）</th><th scope="col">按 FY26 净利率所需收入（亿美元）</th></tr></thead><tbody><tr><th scope="row">FY2027</th><td>20.49</td><td>74.80</td><td>273.25</td></tr><tr><th scope="row">FY2028 延后一年</th><td>22.54</td><td>82.28</td><td>300.57</td></tr><tr><th scope="row">FY2027 倍数下调</th><td>25.05</td><td>91.42</td><td>333.97</td></tr></tbody></table></div><p>输入为 $204.93、回报 10%、目标摊薄股数 365 M、期末 PE 9 或 11。所需 EPS＝价格×1.10<sup>年数</sup>÷期末 PE；利润＝EPS×目标股数；收入＝利润÷27.37%。FY2028 股数在示意中固定以凸显延迟成本。当前 FCF 收益率不与回购收益率相加。上述门槛用于判断 FY2027 Creative 停滞时，其余业务和利润率能否填补缺口。</p></section>
+<section id="risks"><h2>主要风险</h2><ul><li>模型进入替代工作流，个人获客和提价能力继续减弱，最先影响 Creativity 收入和订阅交付利润。</li><li>企业减少扩张额度，RPO 增速、递延收入和 CFO 弱于当前指引。</li><li>AI 点数变现无法抵消推理成本，营业利润率进一步下滑。</li><li>回购抬高 EPS 但总利润增长不及预期，或并购消耗现金导致净债务上升。</li></ul></section>
+<section id="tracking"><h2>跟踪指标</h2><div class="table-wrap" tabindex="0"><table id="comparison"><thead><tr><th scope="col">指标</th><th scope="col">当前证据（2026-12-09）</th><th scope="col">怎样复评</th></tr></thead><tbody><tr><th scope="row">Creativity 订阅</th><td>Q4 30.1 亿美元，FY2027 预计同比大致持平</td><td>连续两季好于该基准且付费转化改善，才上调创意收入路径</td></tr><tr><th scope="row">集团 ARR、RPO</th><td>ARR +9.5%，FY2027 约 +3%；Q4 RPO +4%</td><td>ARR 预计改年度更新，季度看订阅和 cRPO；若先于收入继续走弱，下调增长</td></tr><tr><th scope="row">利润、AI 变现、现金</th><td>FY2026 FCF 102.18 亿；AI-first 收入 &gt;4.5 亿美元</td><td>看收入增量是否转化成利润和现金；分开跟踪 AI-first 收入与 ARR</td></tr><tr><th scope="row">回购与股数</th><td>FY2026 回购 3,420 万股；FY2027 假设摊薄股数 365 M</td><td>以实际股本验证 EPS 指引对缩股的依赖</td></tr></tbody></table></div><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4 业绩公告，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Q4 电话会讲稿，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">投资者数据表，2026-12-09</a></p><p>竞争反证按同客群追踪。若 Adobe 创意订阅持续落后于有可比口径的共同市场，并伴随同类客户新增席位偏向竞品或降档，调低创意复苏情景。Figma 全公司增长与 Canva 年化估计仅作背景。<a href="industry-position.html#peer-growth">同行增长证据</a></p></section>
+<section id="gaps"><h2>待验证问题与交付边界</h2><p>缺独立的 AI 盈利、单品客户流失和降档率、最新时点普通股实数。估值条件反推技能的正式输入要求用户确认回报率、退出 PE 和目标股数，现有情景是可复算的研究者示意。</p></section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>估值价格与公开行情核对，实绩用 FY2026 Q4 公告。逐一复算 9 倍、11 倍和延后一年；以 375 像素宽验每股现值和相对价格。模型不推断市场唯一预期。</p></section>
+<section id="investment-decision">
+<h2>投资决策</h2>
+<p><strong>现在怎么做？</strong> 研究判断为继续跟踪。个人付费转化和利润率是否稳定，还缺少实绩。</p><p><strong>为什么是现在？</strong> $204.93 已反映相当一部分增长压力。FY2027 指引中点在 11 倍、10% 回报的示意下支持约 $213.50。若同样盈利延后一年，现值就降到约 $194.09。</p><p><strong>什么会改变决定？</strong> 若 Creativity 持续超过持平指引，同时付费转化和集团现金流不弱于基准，重新评估恢复增长情景。若降档或推理成本拖累指引利润率，按较低 EPS 和较低倍数重估。</p></section>
+</main>
+</body>
+</html>

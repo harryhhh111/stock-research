@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Adobe｜主体沿革与治理</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 5em;gap:8px;align-items:center}
+.track{background:#e8f0f1;height:12px}.bar{display:block;background:#006556;height:100%}.table{overflow:auto}
+figure{margin:14px 0}figcaption{color:#445c65}.price-chart svg{display:block;width:100%;height:auto}
+@media (max-width:500px){#scenarios th,#scenarios td{padding:7px 4px;min-width:0}.bars li{grid-template-columns:94px 1fr 4.2em}}
+@media print{.bar{print-color-adjust:exact}.table{overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+<h1>Adobe｜主体沿革与治理</h1>
+<p class="dek">谁控制、承担风险、分享回报？</p>
+<div class="tags"><span>更新 2026-12-15</span><span>财报期末 2026-11-27</span><span>行情 2026-12-14</span></div>
+</header>
+<p class="answer">创始时代与订阅转型后的经营权已交给 Anil Chakravarthy。Narayen 留任执行董事长，换帅、个人转化放慢与创意增长重置同时发生。</p>
+<section id="transaction-bridge"><h2>主体及重大交易沿革</h2><div class="table-wrap" tabindex="0"><table id="comparison"><thead><tr><th scope="col">事件</th><th scope="col">核实事项和资本影响</th></tr></thead><tbody><tr><th scope="row">订阅转型</th><td>过往 Adobe Creative Suite 转向 Creative Cloud，形成可续费订阅。当前应分别观察留存、获客、回购和利润率。</td></tr><tr><th scope="row">Figma · 2023 年终止</th><td>原交易未交割，1,000 M 美元终止费进入 FY2024 利润及经营现金流。历史低基数须标明。</td></tr><tr><th scope="row">Semrush · 2026-04-28 交割</th><td>每股现金 $12。购置对价约 18.7 亿美元，已付现金扣被收购方现金约 15.6 亿美元，约 12.5 亿美元进入商誉。该项贡献纳入 CXO，限制同比可比。</td></tr><tr><th scope="row">2026 年 CEO 和创意业务交接</th><td>Narayen 12 月从 CEO 转执行董事长，Anil 接任。Wadhwani 已通知辞去创意与生产力业务总裁，报告期后战略及岗位安排继续跟踪。</td></tr></tbody></table></div><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm">FY2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1831840/000114036126017299/ef20071354_8k.htm">Semrush 交割 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Adobe Q3 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm">Adobe 治理 8-K</a></p></section>
+<section id="governance"><h2>控制、激励与监督</h2><p>Adobe Inc. 为美国上市公司，2026 代理文件按普通股披露投票和主要持股，主要持股人中未显示控股股东。公司由董事会监督，旧 CEO 转为执行董事长并保留管理连续性。Q4 财报仍由临时 CFO Steve Day 负责财务说明。应观察 FY2027 管理层激励有没有约束付费转化、单位经济性和股数，而非仅以用户数衡量。</p>
+<p>订阅取消与费用透明度影响长期留存的质量。FTC 记录显示，针对提前解约费披露及取消流程的案件已于 2026 年 4 月录入经同意的终局禁令和判决。应以命令及整改结果衡量影响，不能把控诉等同于全体订户行为。2026 年 Q3 同期公司收购和回购继续进行，现金用途和商誉已有披露，管理层交接本身不能解释财务变动。</p><p class="source"><a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-2026-proxy.pdf">2026 Adobe 代理文件</a> · <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/litigation-status-report-june-2026.pdf#page=53">FTC 2026 诉讼状态报告</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Adobe Q4 电话会</a></p></section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>控制与角色按最近已核代理文件、交接 8-K 和 Q4 电话会核查。新财年激励实际达成、整改后的续约变化和 Semrush 投资回报尚无可归因实绩。</p></section>
+</main>
+</body>
+</html>

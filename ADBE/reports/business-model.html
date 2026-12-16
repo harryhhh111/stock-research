@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Adobe｜业务模式与客户</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 5em;gap:8px;align-items:center}
+.track{background:#e8f0f1;height:12px}.bar{display:block;background:#006556;height:100%}.table{overflow:auto}
+figure{margin:14px 0}figcaption{color:#445c65}.price-chart svg{display:block;width:100%;height:auto}
+@media (max-width:500px){#scenarios th,#scenarios td{padding:7px 4px;min-width:0}.bars li{grid-template-columns:94px 1fr 4.2em}}
+@media print{.bar{print-color-adjust:exact}.table{overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+<h1>Adobe｜业务模式与客户</h1>
+<p class="dek">公司做什么，谁付钱，怎样赚钱？</p>
+<div class="tags"><span>更新 2026-12-15</span><span>财报期末 2026-11-27</span><span>行情 2026-12-14</span></div>
+</header>
+<p class="answer">设计师、摄影师和企业创意团队为可反复修改、协作和交付的图片、视频与排版工程付订阅费。文档团队为阅读、编辑和签署付费，营销团队为管理客户数据、投放及追踪效果签约。</p>
+<section id="business"><h2>谁付钱，为什么付</h2><div class="table-wrap" tabindex="0"><table id="comparison"><thead><tr><th scope="col">FY2026 订阅分类</th><th scope="col">主要付款者和产品</th><th scope="col">收费／交付机制</th><th scope="col">收入和占集团收入</th></tr></thead><tbody><tr><th scope="row">Creativity</th><td>个人、制作团队及企业；Photoshop、Illustrator、Premiere、Firefly</td><td>应用或套件订阅、席位、生成点数及企业授权</td><td>118.9 亿美元 · 44.6%</td></tr><tr><th scope="row">Productivity</th><td>个人、知识工作者及企业；Acrobat、文档服务</td><td>个人转付费、企业许可证和订阅，价值来自 PDF 编辑、协作及合规</td><td>74.9 亿美元 · 28.1%</td></tr><tr><th scope="row">CXO</th><td>企业营销、数据与电商团队；Experience Platform、GenStudio、Semrush</td><td>以企业合约交付数据、内容编排和营销能力，按套餐／合同约定收费</td><td>63.9 亿美元 · 24.0%</td></tr></tbody></table></div><p>三类是管理层订阅分类，不能据此推算单个产品或各类利润率。合计 257.7 亿美元，与集团 266.42 亿美元差 8.72 亿美元，主要是上述分组外的订阅、产品和服务，含披露舍入。</p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4 业绩公告，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Q4 电话会讲稿，2026-12-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">投资者数据表，2026-12-09</a></p></section>
+<section id="customers"><h2>客户、订单与回款</h2><h3>真实客户：迪士尼与宝洁</h3><p>迪士尼与 Adobe 在 11 月宣布多年合作，创意团队在 Firefly、Firefly Foundry、Premiere 和 Photoshop 中把专有模型接到制作流程，由 Adobe 提供配套工程支持。宝洁与 Adobe 共创包装自动化，目的是在品牌标准下调整不同市场、语言和规格的 Illustrator 原稿。两项均为公司披露的合作，金额、付费率和量化节省未披露。可推演企业为权限、原文件可编辑、合规和批量交付付费。</p>
+<p><strong>合约与现金：</strong>合同签订后，已签未确认部分进入 RPO，已收到或已到期应收而未履约的部分记递延收入。回款取决于账单和信用条款。Q4 RPO 233.6 亿美元，同比增长约 4%，当前部分同比约 +5%。余额并非新增订单；它与 ARR 不可相加。Q4 已知企业扩张规模低于内部目标，未单列客户集中度的最新变化、个人获客数量及续约分布。</p><p class="source"><a href="https://news.adobe.com/news/2026/11/adobe-and-the-walt-disney-company-alliance">迪士尼公告，2026-11-09</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">宝洁案例与 RPO，2026-12-09</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">财务附注，2026-09-22</a></p></section>
+<section id="moat"><h2>竞争优势的证据</h2><p>Adobe 的优势来自可编辑工程文件、用户技能、跨软件与企业审核交付。反证是 Canva 将静态图片拆成可编辑元素，Nano Banana 3 提供分层及对象修改，新用户的学习成本下降。Adobe 明确表示 Q4 个人转化弱于目标，证明产品使用并不自动变成付费。FY2026 AI-first 收入超过 4.5 亿美元，披露下限相当于集团收入的 1.7%，计量口径与 Q3 AI-first ARR 的 6.5 亿美元不同。</p><p>旧稿对初中级设计人群的敞口仍是未知项。FY2027 优先看 Creativity 时序、付费转化、企业续约和 Firefly 净新增收入，及模型成本能否被订阅或点数回收。</p><p class="source"><a href="https://www.canva.com/newsroom/news/canva-create-2026-ai/">Canva AI 2.0</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Nano Banana 3</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Adobe Q4 讲稿</a></p><p>把工程文件与企业续订带来的<strong>存量粘性</strong>和争取首次购买、获得新增席位的能力分开。Q4 已出现个人获客弱于预期的信号，未有按可比客户队列量化留存或判断流向。<a href="industry-position.html#share-test">竞争份额检验</a></p></section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>已核分组、付款场景和合约指标。产品级利润、个体付费留存、迪士尼与宝洁收入规模均未披露。订阅合同的金额、履约义务与到款分开观察。</p></section>
+</main>
+</body>
+</html>

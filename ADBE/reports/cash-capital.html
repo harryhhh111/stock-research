@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Adobe｜现金、融资与资本配置</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 5em;gap:8px;align-items:center}
+.track{background:#e8f0f1;height:12px}.bar{display:block;background:#006556;height:100%}.table{overflow:auto}
+figure{margin:14px 0}figcaption{color:#445c65}.price-chart svg{display:block;width:100%;height:auto}
+@media (max-width:500px){#scenarios th,#scenarios td{padding:7px 4px;min-width:0}.bars li{grid-template-columns:94px 1fr 4.2em}}
+@media print{.bar{print-color-adjust:exact}.table{overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+<h1>Adobe｜现金、融资与资本配置</h1>
+<p class="dek">投入花到哪里，现金能否覆盖？</p>
+<div class="tags"><span>更新 2026-12-15</span><span>财报期末 2026-11-27</span><span>行情 2026-12-14</span></div>
+</header>
+<p class="answer">FY2026 经营现金流 104.48 亿美元，现金资本开支 2.30 亿美元，自由现金流 102.18 亿美元。回购使用约 87% 自由现金流，年末从净现金转为小额净债务。</p>
+<section id="cash-capital"><h2>现金来源、用途和余额</h2>
+<p>FY2026 自由现金流同比 +3.71%，而 Q4 同比 -11.96%、环比 +12.88%。Q4 经营现金流同比减少 358 M，主要是递延收入和其他经营资产负债同比贡献减少，非现金调整抵消部分影响。两项营运资金合并解释 634 M 的拖累，具体收款和付款归因待年报。<a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a></p>
+<div class="table" tabindex="0"><table id="cfo-change"><thead><tr><th scope="col">Q4 经营现金流同比变化</th><th scope="col">M 美元</th></tr></thead><tbody><tr><th scope="row">净利润</th><td>9</td></tr><tr><th scope="row">折旧摊销</th><td>44</td></tr><tr><th scope="row">股权激励</th><td>31</td></tr><tr><th scope="row">其他非现金调整</th><td>192</td></tr><tr><th scope="row">递延收入变动</th><td>-261</td></tr><tr><th scope="row">其他经营资产负债变动</th><td>-373</td></tr></tbody></table></div>
+<figure id="cash-flow-chart"><figcaption>Adobe Q4 FY2026 现金及等价物变化 · M 美元。绿色为增加或合计，橙色为减少。</figcaption><ul class="bars flow"><li><span>期初现金</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:0.0000%;width:60.8714%;background:#006556"></span></span><b>+4,359</b></li><li><span>经营现金流</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:60.8714%;width:39.1286%;background:#006556"></span></span><b>+2,802</b></li><li><span>投资净现金流</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:96.2994%;width:3.7006%;background:#a64228"></span></span><b>-265</b></li><li><span>融资净现金流</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:66.2757%;width:30.0237%;background:#a64228"></span></span><b>-2,150</b></li><li><span>汇率影响</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:65.9964%;width:0.2793%;background:#a64228"></span></span><b>-20</b></li><li><span>期末合计</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:0.0000%;width:65.9964%;background:#006556"></span></span><b>+4,726</b></li></ul></figure><p>两图采用静态瀑布式条形，按同图金额线性缩放。集团层面的披露可勾稽，但未拆分各业务利润和现金流，无法把集团成本或资金用途分摊到三类业务。现金图用净投资、净融资和汇率变动保留实际符号。</p><div class="table" tabindex="0"><table id="cash-bridge"><thead><tr><th scope="col">FY2026 Q4 现金及等价物桥</th><th scope="col">M 美元</th></tr></thead><tbody><tr><th scope="row">期初现金</th><td>4,359</td></tr><tr><th scope="row">经营现金流</th><td>2,802</td></tr><tr><th scope="row">投资净现金流</th><td>-265</td></tr><tr><th scope="row">融资净现金流</th><td>-2,150</td></tr><tr><th scope="row">汇率影响</th><td>-20</td></tr><tr><th scope="row">期末现金</th><td>4,726</td></tr></tbody></table></div>
+<p>Q4 CFO 2,802 M，资本开支 50 M 后余 2,752 M。单季另付回购 2,024 M、并购净现金 296 M、偿债 250 M。FY2026 回购现金 8,845 M（九个月 6,821 + Q4 2,024），占 FCF 86.6%，全年回购约 3,420 万股。实际回购、股权激励和加权股数是不同口径。期末现金及短投合计 5,947 M，债务 6,092 M（其中短期 1,349 M），净债务 145 M（不含租赁）；经营租赁负债 451 M，股东权益 12,161 M。FY2025 同口径为现金及短投 6,595 M、债务 6,210 M、净现金 385 M、租赁负债 438 M、权益 11,623 M。年末逐年到期表和 Q4 并购明细待 FY2026 10-K。<a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Q3 10-Q</a></p><p>FY2026 年度现金桥（M 美元）：期初 5,431 ＋经营 10,448 −投资 2,173 −融资 8,964 −汇率 16 ＝期末 4,726。投资净额包括前九个月 Semrush 净现金支出 1,560 及 Q4 公告列示并购净额 296。融资包含回购 8,845。经营支出已进入 CFO，现金归因不能把当期研发、云成本或 SBC 再当独立现金流出重复扣除。Q3 后台数据中心及 AI 推理费用以经营成本出现，不能视作资产或承诺开支。</p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Q3 累计现金流</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4 单季现金流</a></p></section>
+<section id="financing"><h2>融资、偿债与股本变化</h2><div class="table-wrap" tabindex="0"><table id="balance"><thead><tr><th scope="col">指标（M 美元）</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">现金及等价物</th><td>7613</td><td>5431</td><td>4726</td></tr><tr><th scope="row">短期投资</th><td>273</td><td>1164</td><td>1221</td></tr><tr><th scope="row">计息债务（不含租赁）</th><td>5,628</td><td>6,210</td><td>6,092</td></tr><tr><th scope="row">净债务（负数为净现金）</th><td>-2,258</td><td>-385</td><td>145</td></tr><tr><th scope="row">现金回购支付</th><td>9500</td><td>11281</td><td>8845</td></tr><tr><th scope="row">回购占 FCF</th><td>120.7%</td><td>114.5%</td><td>86.6%</td></tr><tr><th scope="row">短期计息债务</th><td>1,499</td><td>0</td><td>1,349</td></tr><tr><th scope="row">长期计息债务</th><td>4,129</td><td>6,210</td><td>4,743</td></tr><tr><th scope="row">经营租赁负债</th><td>428</td><td>438</td><td>451</td></tr><tr><th scope="row">股东权益</th><td>14,105</td><td>11,623</td><td>12,161</td></tr><tr><th scope="row">期末净债务／年度 CFO</th><td>−28.0%</td><td>−3.8%</td><td>1.4%</td></tr></tbody></table></div><p>FY2024 至 FY2026 回购 95.00、112.81、88.45 亿美元，前两年超过 FCF，FY2026 落到 FCF 内。FY2025 年报列示约 3,080 万股回购，FY2026 升至约 3,420 万股，按现金支出除回购股数推得约 $259／股。金额受付款与交割时间影响。FY2026 Q4 GAAP 摊薄加权股数约 3.88 亿，FY2025 Q4 约 4.17 亿；FY2027 管理层采用全年约 3.65 亿作为 EPS 指引假设。FY2026 年末短债 13.49 亿美元、长债 47.43 亿美元、租赁负债 4.51 亿美元。期末股本待 10-K 重新确认；二级行情暂沿用 9 月 18 日 3.892 亿实际普通股。</p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm">FY2025 审计年报</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">FY2026 Q4 公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">FY2026 Q3 10-Q</a></p></section>
+<section id="cash-base"><h2>现金底表与期间对照</h2><p>单位 M 美元。FY2026 即最新 TTM（四季合计）。CFO 为经营现金流，自由现金流为 CFO 减现金购建物业设备支出，未扣并购、回购及股权激励的经济成本。FY2026 用 Q3 10-Q 九个月累计加 Q4 公告单季，Q1 用九个月减 Q2 和 Q3 单季。<a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000045/adbe2025annualreporta.pdf">FY2025年报</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Q3 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000109/adbeex991q226.htm">Q2公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm">Q3公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a></p><div class="table" tabindex="0"><table id="annual-cash-flow"><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">经营现金流</th><td>8,056</td><td>10,031</td><td>10,448</td></tr><tr><th scope="row">现金资本开支</th><td>183</td><td>179</td><td>230</td></tr><tr><th scope="row">自由现金流</th><td>7,873</td><td>9,852</td><td>10,218</td></tr></tbody></table></div><div class="table" tabindex="0"><table id="quarter-cash-flow"><thead><tr><th scope="col">指标</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">2026 Q4</th></tr></thead><tbody><tr><th scope="row">经营现金流</th><td>2,958</td><td>2,165</td><td>2,523</td><td>2,802</td></tr><tr><th scope="row">现金资本开支</th><td>37</td><td>58</td><td>85</td><td>50</td></tr><tr><th scope="row">自由现金流</th><td>2,921</td><td>2,107</td><td>2,438</td><td>2,752</td></tr></tbody></table></div><p>季度 CFO 从 2,958 M、2,165 M、2,523 M 至 2,802 M，Q4 环比 +11.1%、同比 −11.3%。季度 FCF 从 2,921 M、2,107 M、2,438 M 至 2,752 M。年度 FCF 7,873 M、9,852 M、10,218 M，对营收比率 36.6%、41.4%、38.4%。FY2024 CFO 受当年 Figma 终止费拖累。FY2026 Q4 现金流下降的可核对贡献见上表；收款付款动作的更细拆解待 10-K。</p></section>
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>现金流脚本按原始披露验 FY2024–26 和 FY2026 四季。已复算 Q4 现金桥无差额。2024 年财务结构采用 2025 年报比较列；债务分年到期、Q4 并购付款明细和年末普通股实数待 FY2026 10-K。</p></section>
+</main>
+</body>
+</html>

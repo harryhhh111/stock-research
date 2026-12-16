@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Adobe｜营收与盈利质量</title>
+<style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 5em;gap:8px;align-items:center}
+.track{background:#e8f0f1;height:12px}.bar{display:block;background:#006556;height:100%}.table{overflow:auto}
+figure{margin:14px 0}figcaption{color:#445c65}.price-chart svg{display:block;width:100%;height:auto}
+@media (max-width:500px){#scenarios th,#scenarios td{padding:7px 4px;min-width:0}.bars li{grid-template-columns:94px 1fr 4.2em}}
+@media print{.bar{print-color-adjust:exact}.table{overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+<h1>Adobe｜营收与盈利质量</h1>
+<p class="dek">增长从哪来，利润质量如何？</p>
+<div class="tags"><span>更新 2026-12-15</span><span>财报期末 2026-11-27</span><span>行情 2026-12-14</span></div>
+</header>
+<p class="answer">FY2026 营收增长 12.09%，净利润仅增 2.29%。FY2027 剔除额外一周，营收指引中点约增 3.15%；年底 ARR 指引约增 3%，创意订阅预计大致持平。</p>
+<div id="revenue"><section id="revenue-overview"><h2>最新实绩、增长来源与指引</h2>
+<p>Q4 营收 68.66 亿美元，同比 +10.85%、环比 +1.57%，高于 68.50 亿美元指引上限；调整后 EPS 6.38 美元，高于 6.35 美元上限。FY2026 营收 266.42 亿美元，同比增长 +12.09%，净利润只增长 +2.29%。以下金额均为 M 美元（100 万美元），每股收益以美元计。<a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">Q4数据表</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm">Q3公告</a></p>
+<figure id="income-flow"><figcaption>Adobe Q4 FY2026 从营收到营业利润 · M 美元。绿色为增加或合计，橙色为减少。</figcaption><ul class="bars flow"><li><span>集团营收</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:0.0000%;width:100.0000%;background:#006556"></span></span><b>+6,866</b></li><li><span>营业成本</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:88.1590%;width:11.8410%;background:#a64228"></span></span><b>-813</b></li><li><span>营业费用</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:35.2170%;width:52.9420%;background:#a64228"></span></span><b>-3,635</b></li><li><span>期末合计</span><span class="track" style="position:relative"><span class="bar" style="position:absolute;left:0.0000%;width:35.2170%;background:#006556"></span></span><b>+2,418</b></li></ul></figure><p>Q4 经营现金流 2,802 M，扣已付资本开支 50 M 得自由现金流 2,752 M，其后另付回购 2,024 M。<a href="cash-capital.html#cash-flow-chart">现金来源和用途</a> · <a href="cash-capital.html#cash-bridge">精确现金桥</a></p><h3>FY2027 公司指引</h3><p>全年营收 279–281 亿美元，以中点同比 +5.10%。FY2027 有 53 周，多出的一周在 Q1，管理层估算贡献 5.20 亿美元。扣除该项后中点为 274.80 亿美元，按 52 周比较约 +3.15%。Q1 指引 73.0–73.5 亿美元，中点剔除多一周后同比 +6.36%。全年 GAAP EPS $21.25–21.45、调整后 EPS $28.00–28.20、调整后营业利润率约 45%，稀释股数约 3.65 亿。Creativity 持平、Productivity 增长高个位数、CXO 增长低双位数，均为订阅收入指引。<a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf">Q4讲稿</a></p>
+</section><section id="financials"><h2>历史营收与利润底表</h2><h3>三年营收底表</h3><div class="table" tabindex="0"><table id="annual-revenue"><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>21,505<br/><small>同比 +10.80% · 占比 100.0%</small></td><td>23,769<br/><small>同比 +10.53% · 占比 100.0%</small></td><td>26,642<br/><small>同比 +12.09% · 占比 100.0%</small></td></tr><tr><th scope="row">Creativity 订阅</th><td>9,890<br/><small>同比 — · 占比 46.0%</small></td><td>10,890<br/><small>同比 +10.11% · 占比 45.8%</small></td><td>11,890<br/><small>同比 +9.18% · 占比 44.6%</small></td></tr><tr><th scope="row">Productivity 订阅</th><td>5,660<br/><small>同比 — · 占比 26.3%</small></td><td>6,500<br/><small>同比 +14.84% · 占比 27.3%</small></td><td>7,490<br/><small>同比 +15.23% · 占比 28.1%</small></td></tr><tr><th scope="row">CXO 订阅</th><td>4,860<br/><small>同比 — · 占比 22.6%</small></td><td>5,410<br/><small>同比 +11.32% · 占比 22.8%</small></td><td>6,390<br/><small>同比 +18.11% · 占比 24.0%</small></td></tr></tbody></table></div>
+<h3>过去四个单季营收底表</h3><div class="table" tabindex="0"><table id="quarter-revenue"><thead><tr><th scope="col">指标</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">2026 Q4</th></tr></thead><tbody><tr><th scope="row">集团营收</th><td>6,398<br/><small>同比 +11.97% · 占比 100.0%</small></td><td>6,618<br/><small>同比 +12.69% · 占比 100.0%</small></td><td>6,760<br/><small>同比 +12.89% · 占比 100.0%</small></td><td>6,866<br/><small>同比 +10.85% · 占比 100.0%</small></td></tr><tr><th scope="row">Creativity 订阅</th><td>2,920<br/><small>同比 +11.03% · 占比 45.6%</small></td><td>2,980<br/><small>同比 +10.78% · 占比 45.0%</small></td><td>2,990<br/><small>同比 +8.73% · 占比 44.2%</small></td><td>3,010<br/><small>同比 +5.99% · 占比 43.8%</small></td></tr><tr><th scope="row">Productivity 订阅</th><td>1,780<br/><small>同比 +16.34% · 占比 27.8%</small></td><td>1,850<br/><small>同比 +15.62% · 占比 28.0%</small></td><td>1,910<br/><small>同比 +15.76% · 占比 28.3%</small></td><td>1,950<br/><small>同比 +13.37% · 占比 28.4%</small></td></tr><tr><th scope="row">CXO 订阅</th><td>1,470<br/><small>同比 +13.08% · 占比 23.0%</small></td><td>1,560<br/><small>同比 +17.29% · 占比 23.6%</small></td><td>1,670<br/><small>同比 +21.90% · 占比 24.7%</small></td><td>1,690<br/><small>同比 +19.86% · 占比 24.6%</small></td></tr></tbody></table></div>
+<p>FY2024 新分类同比缺少 FY2023 同口径回溯。三类为投资者数据表回列的客户组订阅分类，FY2027 起按这三类报告；用集团营收作占比分母。年度三类加总 25,770 M，距集团营收 872 M，含其他订阅、产品及服务等，细项有舍入。FY2026 集团营收净增 2,873 M，其中 Creativity +1,000 M、Productivity +990 M、CXO +980 M，余项 −97 M。固定汇率集团增长 11%，报告增速 12%，两者的近似差反映汇率。CXO 含 Semrush 并表，单独贡献及完整量价桥待进一步披露。<a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">Q4数据表</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Q3 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000045/adbe2025annualreporta.pdf">FY2025年报</a></p>
+<h3>利润与利润率</h3><div class="table" tabindex="0"><table id="annual-profit"><thead><tr><th scope="col">指标</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">GAAP 毛利</th><td>19,147<br/><small>89.04%</small></td><td>21,218<br/><small>89.27%</small></td><td>23,687<br/><small>88.91%</small></td></tr><tr><th scope="row">GAAP 营业利润</th><td>6,741<br/><small>31.35%</small></td><td>8,706<br/><small>36.63%</small></td><td>9,428<br/><small>35.39%</small></td></tr><tr><th scope="row">GAAP 净利润</th><td>5,560<br/><small>25.85%</small></td><td>7,130<br/><small>30.00%</small></td><td>7,293<br/><small>27.37%</small></td></tr><tr><th scope="row">GAAP 摊薄 EPS（美元）</th><td>12.36</td><td>16.7</td><td>18.27</td></tr></tbody></table></div><div class="table" tabindex="0"><table id="quarter-profit"><thead><tr><th scope="col">指标</th><th scope="col">2026 Q1</th><th scope="col">2026 Q2</th><th scope="col">2026 Q3</th><th scope="col">2026 Q4</th></tr></thead><tbody><tr><th scope="row">GAAP 毛利</th><td>5,734<br/><small>89.62%</small></td><td>5,903<br/><small>89.20%</small></td><td>5,997<br/><small>88.71%</small></td><td>6,053<br/><small>88.16%</small></td></tr><tr><th scope="row">GAAP 营业利润</th><td>2,418<br/><small>37.79%</small></td><td>2,238<br/><small>33.82%</small></td><td>2,354<br/><small>34.82%</small></td><td>2,418<br/><small>35.22%</small></td></tr><tr><th scope="row">GAAP 净利润</th><td>1,889<br/><small>29.52%</small></td><td>1,712<br/><small>25.87%</small></td><td>1,827<br/><small>27.03%</small></td><td>1,865<br/><small>27.16%</small></td></tr><tr><th scope="row">GAAP 摊薄 EPS（美元）</th><td>4.6</td><td>4.25</td><td>4.62</td><td>4.8</td></tr></tbody></table></div>
+<p>旧稿 FY2023 历史基线为营收 19,409 M、净利润 5,428 M，作为 FY2024 同比基期与历史比较。公司 Q4 数据表的订阅分类回列自 FY2024；现行分组覆盖不延伸到 FY2023。</p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm">FY2025 10-K</a> · <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf">2026-12-09 数据表</a></p></section><section id="profit-bridge"><h2>利润变化与异常解释</h2><p>Q4 营业利润同比 +6.94%、环比 +2.72%，净利润同比 +0.48%、环比 +2.08%。Q4 营收增加 672 M，成本增加 164 M（其中订阅成本 +159 M），毛利增加 508 M，营业费用增加 351 M，营业利润增加 157 M。Q3 10-Q 确认订阅成本包含 AI 推理，Q4 公告未单列其贡献。FY2024 利润和现金流基数含 1,000 M Figma 终止费。FY2026 GAAP 净资产收益率为 7,293 ÷ [(11,623+12,161)÷2] = 61.33%，回购缩小权益基数。<a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Q3 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000045/adbe2025annualreporta.pdf">FY2025年报</a></p>
+<div class="table" tabindex="0"><table id="profit-bridge-table"><thead><tr><th scope="col">Q4 同比净利润桥</th><th scope="col">M 美元</th></tr></thead><tbody><tr><th scope="row">上年 Q4 净利润</th><td>1856</td></tr><tr><th scope="row">营业利润变化</th><td>157</td></tr><tr><th scope="row">非经营净损益变化</th><td>-45</td></tr><tr><th scope="row">所得税费用增加</th><td>-103</td></tr><tr><th scope="row">本年 Q4 净利润</th><td>1865</td></tr></tbody></table></div>
+<p>年度增量桥可复算。营收 +2,873 M，收入成本 +404 M，毛利 +2,469 M；运营费用 +1,747 M，营业利润 +722 M；其后非经营损益转差 63 M、税费增加 496 M，净利润增加 163 M。FY2026 营业利润率 35.39%，FY2025 为 36.63%。Q2 还有 70 M Publishing &amp; Advertising 商誉减值，经营费用当期确认、无同额现金支出。</p><p class="source"><a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm">Q4 公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm">Q3 10-Q 的商誉附注</a></p></section></div>
+
+
+<section class="review" id="module-review"><h2>本模块核验与下一问</h2><p>营收覆盖脚本核对最终 HTML 的 FY2024–26 与 FY2026 四季，集团营收、利润与费用桥加总相符。FY2024 新分类同比缺可比基期，FY2026 并购／量价与 AI 成本缺独立拆分。现金流和估值已同步至对应模块。</p></section>
+</main>
+</body>
+</html>
