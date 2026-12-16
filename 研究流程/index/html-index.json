@@ -1741,17 +1741,22 @@
       "report_type": "company_research",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-13",
+      "document_updated_at": "2026-12-15",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-12-04",
-      "assets": [],
+      "market_as_of": "2026-12-14",
+      "assets": [
+        "MSTR/reports/assets/mstr-one-year-close.svg"
+      ],
       "unpublished_links": {
         "../factcheck/2026-12-07-cash-check.json": "本地复算证据附件，可随工作区查阅。",
         "../factcheck/2026-12-07-revenue-check.json": "本地复算证据附件，可随工作区查阅。",
-        "../factcheck/data/2026-12-07-filing-extract.json": "本地复算证据附件，可随工作区查阅。"
+        "../factcheck/data/2026-12-07-filing-extract.json": "本地复算证据附件，可随工作区查阅。",
+        "../factcheck/results/2026-12-04-btc-mstr-equity.csv": "股价图复算证据，可随工作区查阅。",
+        "../factcheck/data/mstr-close-2026-12-07-to-12-14.csv": "股价图复算证据，可随工作区查阅。",
+        "../factcheck/render_share_price.py": "股价图复算证据，可随工作区查阅。"
       },
       "layout": "standard",
-      "content_sha256": "3c928b0e3832efd062e0aea5b356bfe3bf1e0096cc28feb651d57bf420a5d139"
+      "content_sha256": "ad4b9a2716ab8285776513d8f39df4dc2fc9ea4b12b048db9f0c10383b7441df"
     },
     {
       "report_id": "mstr-industry-position",
