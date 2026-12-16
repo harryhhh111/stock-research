@@ -1585,13 +1585,13 @@
       "report_type": "company_research",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-06",
+      "document_updated_at": "2026-12-14",
       "financial_as_of": "2026-09-27",
-      "market_as_of": null,
+      "market_as_of": "2026-12-11",
       "assets": [],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "3edc2131977d5e5c6037014113cd3059d5365419aba0a3e4cb3ce308e12205e3"
+      "content_sha256": "cc404a42033c5d4c8386e9cf6d37fc8d81c23f5a972078c4afe6eea4b72a9ef0"
     },
     {
       "report_id": "lrcx-industry-position",
@@ -1983,6 +1983,23 @@
       "content_sha256": "9a2a06e9a3873fa2aa73ab63cb27cccc844bb9189be57256df5872832ae5538c"
     },
     {
+      "report_id": "lrcx-business-model",
+      "entity_id": "company:lam-research",
+      "project_dir": "LRCX",
+      "title": "Lam Research｜业务模式与客户",
+      "entry_path": "LRCX/reports/business-model.html",
+      "report_type": "topic",
+      "status": "ready",
+      "content_status": "partial",
+      "document_updated_at": "2026-12-14",
+      "financial_as_of": "2026-09-27",
+      "market_as_of": null,
+      "assets": [],
+      "unpublished_links": {},
+      "layout": "standard",
+      "content_sha256": "f50ffe42660067717c529b699da4c99e367e728e5430ee798a2a8bbdd3b9ca42"
+    },
+    {
       "report_id": "dell-business-model",
       "entity_id": "company:dell",
       "project_dir": "DELL",
@@ -1998,6 +2015,23 @@
       "unpublished_links": {},
       "layout": "standard",
       "content_sha256": "62a97b043edb4c07d2adf044dfd8ae4704c169161406ff7e592bf01f86aab6c9"
+    },
+    {
+      "report_id": "lrcx-2026-12-14-price-drawdown",
+      "entity_id": "company:lam-research",
+      "project_dir": "LRCX",
+      "title": "Lam Research｜近半年股价回撤",
+      "entry_path": "LRCX/reports/2026-12-14-price-drawdown.html",
+      "report_type": "update",
+      "status": "ready",
+      "content_status": "partial",
+      "document_updated_at": "2026-12-14",
+      "financial_as_of": "2026-09-27",
+      "market_as_of": "2026-12-11",
+      "assets": [],
+      "unpublished_links": {},
+      "layout": "standard",
+      "content_sha256": "5996c11a87755bfb2d9ff1ed4803f5d0c0064d5270d633d9da3544642b9d691b"
     }
   ],
   "redirects": []

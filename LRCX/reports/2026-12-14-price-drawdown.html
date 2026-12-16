@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lam Research｜近半年股价回撤</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+<h1>Lam Research｜近半年股价回撤</h1>
+<div class="tags"><span>核对日 2026-12-14</span><span>美股常规收盘截至 2026-12-11</span><span>财报期末 2026-09-27</span></div>
+</header>
+<p class="answer">近半年 LRCX 下跌 49.75%，从 6 月 30 日期间收盘高点下跌 57.97%。板块调整解释了同向走势，10 月财报后的超额下跌还对应 Lam 的短期交付与中国收入结构风险。8–9 月曾反弹约 12%。</p>
+<section id="prices">
+<h2>分段对照</h2>
+<div class="table-wrap"><table><caption>2026 年常规时段收盘至收盘的价格变动（不含分红）</caption>
+<thead><tr><th scope="col">窗口</th><th scope="col">LRCX</th><th scope="col">SOXX</th><th scope="col">AMAT</th><th scope="col">ASML</th></tr></thead>
+<tbody>
+<tr><th scope="row">近半年<br>06-11 → 12-11</th><td>-49.75%</td><td>-31.63%</td><td>-43.93%</td><td>-30.87%</td></tr>
+<tr><th scope="row">6 月高点至 7 月底<br>06-30 → 07-31</th><td>-32.38%</td><td>-21.20%</td><td>-29.78%</td><td>-18.12%</td></tr>
+<tr><th scope="row">8–9 月反弹<br>07-31 → 09-30</th><td>+12.11%</td><td>+12.63%</td><td>+0.73%</td><td>+11.21%</td></tr>
+<tr><th scope="row">9 月底至 12 月 11 日<br>09-30 → 12-11</th><td>-44.55%</td><td>-29.44%</td><td>-39.41%</td><td>-27.52%</td></tr>
+<tr><th scope="row">10 月财报次日<br>10-21 → 10-22</th><td>-11.76%</td><td>-6.80%</td><td>-8.16%</td><td>-6.93%</td></tr>
+<tr><th scope="row">11 月芯片股抛售<br>11-04 → 11-05</th><td>-16.36%</td><td>-12.15%</td><td>-13.58%</td><td>-9.33%</td></tr>
+<tr><th scope="row">12 月加息后<br>12-09 → 12-10</th><td>-7.22%</td><td>-5.02%</td><td>-8.92%</td><td>-4.75%</td></tr>
+</tbody></table></div>
+<p class="source">涨跌幅 = 期末收盘价 ÷ 起始收盘价 − 1。近半年 LRCX 由 362.52 美元降至 182.15 美元，6 月 30 日为 433.33 美元。SOXX 是板块参照，AMAT 与 ASML 是设备同行。横向差值只描述相对表现。<a href="https://chartexchange.com/symbol/nasdaq-lrcx/historical/">LRCX</a> · <a href="https://chartexchange.com/symbol/nasdaq-soxx/historical/">SOXX</a> · <a href="https://chartexchange.com/symbol/nasdaq-amat/historical/">AMAT</a> · <a href="https://chartexchange.com/symbol/nasdaq-asml/historical/">ASML</a></p>
+</section>
+<section id="catalysts"><h2>哪几次下跌可以找到对应事件</h2>
+<ul>
+<li><strong>7 月初，板块先调整。</strong> 6 月 30 日至 7 月 2 日 Lam 跌 18.90%，SOXX 跌 11.62%。当时报道提到半导体获利回吐与美国就业数据引发的宏观不确定性。7 月大部分调整发生在 Lam 7 月 29 日公布创纪录的 6 月季业绩前。<a href="https://ca.investing.com/news/stock-market-news/why-is-lam-research-stock-sliding-today-93CH-4718551">7 月 2 日同期报道</a> · <a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000033/lrcx_exhibitx991xq4x2026.htm">7 月业绩公告</a></li>
+<li><strong>10 月 22 日，公司自身因素最清楚。</strong> 10 月 21 日公布的 9 月季营收 82.19 亿美元，同比约增 54%。12 月季指引中点是 86 亿美元，环比约增 4.6%。CFO 表示零部件供应压低指引，部分交付可能移至 3 月季。中国收入占比由 26% 升至 35% 后，管理层预计 12 月季明显回落。次日 Lam 跌 11.76%，SOXX 跌 6.80%。<a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm">业绩与指引</a> · <a href="https://investor.lamresearch.com/content/dam/investor/image/LRCX-USQ_Transcript_2026-10-21.pdf">电话会</a></li>
+<li><strong>11–12 月，行业风险继续释放。</strong> 11 月 5 日 Reuters 报道芯片股普跌，市场重新评估 AI 基建支出。Lam 跌 16.36%，SOXX 跌 12.15%。12 月 9 日美联储加息 25 个基点，次日 Lam 跌 7.22%，SOXX 跌 5.02%。同期冲击支持板块层面的解释，个股跌幅中各因素贡献无法精确估算。<a href="https://www.fidelity.com/news/article/international/202611051653RTRSNEWSCOMBINED_L2N46M1HS_1">Reuters · 11 月 5 日</a> · <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">美联储</a> · <a href="https://apnews.com/article/2a6a615c765132b891b83eb692974919">AP · 12 月市场</a></li>
+</ul></section>
+<section id="earnings"><h2>盈利上升，股价对应的倍数下降</h2>
+<p>按当时可见 GAAP 稀释 EPS 近似计算，6 月 30 日为 3.95 + 1.35 = 5.30 美元，收盘 433.33 美元对应 81.8 倍。12 月 11 日为 5.76 − 1.24 + 2.19 = 6.71 美元，182.15 美元对应 27.1 倍。滚动 EPS 是用披露期间替换的近似值，未重新计算滚动加权稀释股数。这一对照量化了倍数压缩，无法据此还原市场的远期盈利预期。<a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000022/lrcx-20260329.htm">3 月季 10-Q</a> · <a href="https://newsroom.lamresearch.com/2025-07-30-Lam-Research-Corporation-Reports-Financial-Results-for-the-Quarter-Ended-June-29%2C-2025">上年 6 月季</a> · <a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm">FY2026 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm">9 月季 10-Q</a></p>
+<p>需求端仍有反证。SEMI 12 月发布的年末预测把 2026 年 WFE 销售从 1,439 亿美元上调至 1,567 亿美元。后续最有区分力的是 12 月季递延交付是否在 3 月季兑现，以及中国收入回落能否被其他地区抵消。<a href="https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports">SEMI 年末预测</a></p>
+</section>
+<section class="review" id="verification"><h2>核验记录</h2><p>核对范围为股价、板块与公司事件；已复算 7 个窗口、4 项证券收盘收益率及两点滚动倍数。起止与事件日原始报价保存在 LRCX/factcheck/data/2026-12-14-drawdown-event-closes.csv。未做计量归因，设备需求预测不视为订单。</p></section>
+</main>
+</body>
+</html>

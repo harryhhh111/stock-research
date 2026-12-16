@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lam Research｜业务模式与客户</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+  <h1>Lam Research｜业务模式与客户</h1>
+  <p class="dek">晶圆厂为什么买 Lam 的设备，装机后又为什么继续付钱？</p>
+  <div class="tags"><span>核对日 2026-12-14</span><span>FY2027 Q1 · 期末 2026-09-27</span></div>
+</header>
+<p class="answer">Lam 给晶圆厂卖加工设备。设备在晶圆上铺一层材料、按图案挖出孔槽，或把加工残留洗掉。制程工程师用这些设备提高成品率和产量。晶圆厂买下设备后，还会按需要采购替换零件、维修和工艺升级。</p>
+<section id="business">
+<h2>谁付钱，为什么付</h2>
+<h3>一条真实采购链路：三星买刻蚀腔体</h3>
+<p>三星要在晶圆上的绝缘材料中刻出接触孔和互连结构。光刻先定义位置，Lam 的 Exelan 刻蚀腔体再按图案刻掉指定材料，后续步骤才能填充或连接。Lam 于 1999 年 2 月公告拿到三星多套设备订单，涵盖介质等刻蚀设备；2000 年 6 月披露已向三星运出第 100 个 Exelan 介质刻蚀腔体，并描述其量产用途。这是客户反复装机的历史证据，腔体与整台设备是不同计数单位。</p>
+<p>从晶圆厂角度推演，采购和制程团队要同时算每小时能加工多少合格晶圆、停机多久、每片成本多少。便宜的机台如果良率低或停机多，最终可能更贵。该案例的单价、付款条款、收款记录和量产良率对照未公开。<a href="#s3">三星订单与出货公告</a></p>
+<h3>两类收入共享同一批工厂</h3>
+<div class="table-wrap"><table>
+<caption>Lam 合并收入的业务构成 · 金额为亿美元，占比以各期合并收入复算</caption>
+<thead><tr><th scope="col">披露类别</th><th scope="col">FY2026<br>2026-06-28</th><th scope="col">FY2027 Q1<br>2026-09-27</th></tr></thead>
+<tbody>
+<tr><th scope="row">系统</th><td>148.855（64.1%）</td><td>57.329（69.7%）</td></tr>
+<tr><th scope="row">客户支持相关及其他</th><td>83.472（35.9%）</td><td>24.865（30.3%）</td></tr>
+<tr><th scope="row">合计</th><td>232.327</td><td>82.194</td></tr>
+</tbody>
+</table></div>
+<p><strong>系统。</strong> 新的先进刻蚀、沉积、清洗和其他晶圆加工设备。比如 Akara 刻导电材料，Cryo 处理 3D NAND 深孔；Aether 在 EUV 曝光前后形成及显影干式光刻胶。晶圆厂按合同购买工具及相关交付，设备平台、腔体和工艺配置影响成交方案。公开披露缺平均成交价、配置折扣、各产品收入和毛利。<a href="#s1">年报业务与会计政策</a> · <a href="#s5">Aether 公告</a></p>
+<p><strong>客户支持业务（CSBG）。</strong> 备件按产品销售，服务按协议交付，升级可以帮助旧设备处理新工艺，Reliant 产品线则面向成熟制程出售设备。FY2027 Q1 支持相关及其他收入同比增长 40.0%，10-Q 主要归因于成熟制程设备与备件。支持分类因此包含周期性设备交易，纯服务、合同续约和分项利润仍无法量化。<a href="#s2">10-Q · MD&amp;A</a></p>
+<p>集团只有一个可报告分部，覆盖晶圆加工设备制造和服务。Lam 与合并子公司收入已含在上表，CSBG 是运营业务，Reliant 是产品线；三星、美光、台积电是客户侧主体，IBM 和 imec 的联合研发列为合作。公司只披露集团层面可比利润，FY2027 Q1 GAAP 毛利率为 52.3%，无法用上表占比推导两类利润贡献。<a href="#s1">10-K · Note 2、19</a> · <a href="#s2">10-Q · Gross Margin</a></p>
+</section>
+<section id="customers">
+<h2>客户、订单与回款</h2>
+<ul>
+<li><strong>美光，当前可证的前道设备客户。</strong> 美光将 2026 年前道资本设备供应商奖授予 Lam。Lam 在 2025 年获奖说明中将合作指向美光先进 DRAM 和 NAND 产线的良率及设备性能。具体机型、订单和当期收入未公开。<a href="#s4">美光及 Lam 披露</a></li>
+<li><strong>台积电，当前可证的生产支持关系。</strong> 台积电 2026-11-17 公告认可 Lam 的技术、生产支持与全球化支持。未公开对应节点、产品配置和采购额，多个设备商同时获奖。<a href="#s6">台积电采购方公告</a></li>
+<li><strong>匿名先进存储客户。</strong> Lam 2025-01-29 公告 Aether 获选作先进 DRAM 的量产基准设备。2026-10-21 又称 Aether 已在采用低数值孔径 EUV 的 HBM 相关量产中爬坡。两次披露均未点名，现有证据不足以认定两者对应同一家厂或推算追加台数。<a href="#s5">采用公告与电话会</a></li>
+<li><strong>IBM 与 imec，工艺研发。</strong> IBM 和 Lam 于 2026-03-10 公布五年合作，验证先进逻辑的干胶、刻蚀与沉积工艺；Lam 于 2026-10-27 公布和 imec 扩大研发。公开公告确定了参与方及技术范围，量产采购和商业收入没有可核金额。<a href="#s7">研发公告</a></li>
+</ul>
+<p><strong>客户集中度。</strong> FY2026 四家匿名客户分别占合并营收约 16%、15%、12%、12%，相加约 55%。FY2025 跨过 10% 门槛的两家合计约 32%。披露门槛内的集中度上升，客户身份与跨年连续性未知。FY2026 期末五家各占应收账款约 20%、16%、15%、11%、10%，合计约 72%。应收账款集中度也会受各家出货、开票和付款时点影响。<a href="#s1">10-K · Note 9、19</a></p>
+<h3>从签约到收现</h3>
+<ol>
+<li><strong>开发和认证。</strong> Lam 先做研发、试片、工艺验证与客户现场支持，通过良率、缺陷率、稳定性和吞吐要求后，客户才具备向量产线复制的条件。认证、意向与已下采购单各处于不同阶段。</li>
+<li><strong>合同与交货。</strong> 合同对价可含固定与可变部分，按履约义务分配。系统和备件通常在出货或送达、控制权转移时一次确认，日本客户以验收转移控制权。合同可能含安装、服务与保修，标准保修随设备总价，服务随履约进度或一般不超过一年的合同期确认。</li>
+<li><strong>回款。</strong> 公司称履约转移和付款一般相隔不超过一年，典型合同无重大融资成分。客户可能先预付，也可能在开票后形成应收。单笔预付款比例、普遍账期及取消条件未单独披露。</li>
+</ol>
+<p>截至 2026-09-27，递延收入 26.612 亿美元，另有约 4.683 亿美元的日本已发货待验收预计收入，后者排除在递延收入外。递延收入反映已开票或收款但仍待履约的金额。上季末的递延收入中，有 9.012 亿美元在本季转为收入，约占上季末余额的 37%。年报对短于一年的合同采用剩余履约义务（RPO）披露豁免，剩余期限超过一年的合同在 FY2026 期末不重大。公开口径不足以构建全量订单、取消和逐季兑现的桥。<a href="#s1">10-K · Revenue Recognition</a> · <a href="#s2">10-Q · Note 3 及业绩公告</a></p>
+</section>
+<section id="moat">
+<h2>护城河靠什么持续</h2>
+<ul>
+<li><strong>量产认证提高转换成本。</strong> 同一节点同一工序换供应商，要重做配方和生产验证并承担良率风险。三星的历史重复出货说明认证可以带来复制，Aether 的披露说明新一代工艺仍能打开装机机会。现有资料无法衡量过去三至五年整体客户留存或涨价能力。每一代新工艺都可能重新竞争，TEL 已报告下一代 NAND 低温刻蚀的量产订单进展。<a href="#s1">年报竞争章节</a> · <a href="industry-position.html#competition">同行证据</a></li>
+<li><strong>装机扩大售后机会。</strong> Lam 披露 2024 年末约 9.6 万个已装机腔体，FY2026 年报股东信称超过 10 万个，显示覆盖的设备变多。备件、升级和维护可依附既有工艺与设备。独立备件商和客户自维会分走支出，低利用率也会减少更换需求。按表现计费的服务合同已有匿名存储客户，具体定价、渗透率和续约率仍未知。<a href="#s8">装机披露</a> · <a href="#s5">电话会</a></li>
+</ul>
+</section>
+<section class="review" id="module-review">
+<h2>本轮核验与未决问题</h2>
+<p>已核对实名历史交易和两家现有供应关系、匿名量产进展、收入确认与报表口径；用披露原值重算占比、支持收入同比和集中度。FY2026 14,885.488 + 8,347.202 = 23,232.690，FY2027 Q1 5,732.907 + 2,486.511 = 8,219.418，单位为百万美元；支持分类同比使用 1,776.608 百万美元作分母。两类收入及集团毛利可核，产品利润、纯售后规模和合同兑现日期仍有披露缺口。</p>
+<p>本专题的关键未决问题是：24.865 亿美元季度支持相关收入里，有多少随既有装机和使用率持续产生，有多少来自成熟设备采购和阶段性升级？后续营收专题可用多年支持收入、装机、客户利用率与公司分项说明交叉验证。</p>
+</section>
+<section class="sources" id="sources">
+<h2>原始来源</h2>
+<ol>
+<li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm">Lam FY2026 10-K</a>，2026-08-07。Business、MD&amp;A、收入确认及客户集中度。</li>
+<li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm">Lam FY2027 Q1 10-Q</a>，2026-10-22。<a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm">10 月 21 日业绩公告</a>另列日本待验收预计收入。</li>
+<li id="s3"><a href="https://newsroom.lamresearch.com/1999-02-24-Lam-Receives-A-Significant-Order-For-Multiple-Systems-From-Samsung">三星订单</a>，1999-02-24。<a href="https://newsroom.lamresearch.com/2000-06-21-Lam-Research-Corporation-Ships-100th-ExelanTM-Dielectric-Etch-Chamber-To-Samsung-Electronics">第 100 个 Exelan 刻蚀腔体出货</a>，2000-06-21。</li>
+<li id="s4"><a href="https://www.micron.com/about/company/suppliers/supplier-day">美光 2026 供应商奖</a>及 <a href="https://newsroom.lamresearch.com/lam-earns-2025-micron-top-supplier-award?blog=true">Lam 2025-12-08 获奖说明</a>。</li>
+<li id="s5"><a href="https://newsroom.lamresearch.com/content/dam/newsroom/press_release_pdfs/2025-01-29-Breakthrough-EUV-Dry-Photoresist-Technology-from-Lam-Research-Adopted-by-Leading-Memory-Manufacturer.pdf">Aether 先进 DRAM 采用</a>，2025-01-29。<a href="https://investor.lamresearch.com/content/dam/investor/image/LRCX-USQ_Transcript_2026-10-21.pdf">Lam 2026-10-21 电话会</a>，量产及服务合同进展。</li>
+<li id="s6"><a href="https://pr.tsmc.com/japanese/news/3355">台积电 2026 供应链论坛公告</a>，2026-11-17。</li>
+<li id="s7"><a href="https://newsroom.lamresearch.com/2026-03-10-IBM-and-Lam-Research-Announce-Collaboration-to-Advance-Sub-1nm-Logic-Scaling?asPDF=">IBM 联合公告</a>，2026-03-10。<a href="https://newsroom.lamresearch.com/lam-imec-3d-integration-dry-resist-ai-semiconductor-scaling">imec 研发公告</a>，2026-10-27。</li>
+<li id="s8"><a href="https://www.lamresearch.com/wp-content/uploads/2025/07/Lam-Research-2024-Global-Impact-Report.pdf#page=17">2024 Global Impact Report</a>及 <a href="https://www.sec.gov/Archives/edgar/data/707549/000114036126037568/ef20082688_ars.pdf#page=4">FY2026 年报股东信</a>。</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
