@@ -118,7 +118,15 @@ svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-ser
   thead { display: table-header-group; }
   .chart svg { min-width: 0; }
 }
-  </style>
+    .price-summary { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0 12px; }
+  .price-summary div { flex: 1 1 125px; }
+  .price-summary dt { color: var(--muted); font-size: .85rem; }
+  .price-summary dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .price-history { margin: 0; }
+  .price-history img { display: block; width: 100%; height: auto; }
+  .price-history figcaption { margin-top: 6px; }
+  @media print { #share-price { break-inside: avoid; } .price-history img { max-height: 55mm; object-fit: contain; } }
+</style>
 </head>
 <body>
 <main>
@@ -126,25 +134,37 @@ svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-ser
 
   <h1>Qualys（QLYS）公司研究</h1>
   <p class="dek">客户合并采购漏洞管理与修复工具时，Qualys 能否拿到更多预算？</p>
-  <div class="tags"><span>整理 2026-12-08</span><span>纳斯达克 · 财报截至 2026-09-30</span><span>行情 2026-12-07 美股收盘</span></div>
+  <div class="tags"><span>整理 2026-12-09</span><span>纳斯达克 · 财报截至 2026-09-30</span><span>股价截至 2026-12-08 美股收盘</span></div>
 </header>
 
 <section id="judgment">
-  <p class="answer">【我的推演】Qualys 的核心价值在持续掌握企业设备暴露并推动整改。AI 的近期直接冲击集中在源码安全，核心扫描业务面临的是一体化套件和同行更快整合模型。2026Q3 营收增长 10.7%，GAAP 营业利润率 35.3%。现价约 38 倍滚动 GAAP 利润。在 10% 年化回报和 25 倍终值 PE 下，FY2029 需约 4.34 亿美元 GAAP 净利润，相当于 FY2025 的 2.19 倍。</p>
+  <p class="answer">【我的推演】Qualys 的核心价值在持续掌握企业设备暴露并推动整改。AI 的近期直接冲击集中在源码安全，核心扫描业务面临的是一体化套件和同行更快整合模型。2026Q3 营收增长 10.7%，GAAP 营业利润率 35.3%。12 月 8 日收盘价约为 41.1 倍滚动 GAAP 利润。估值页的情景反推以 12 月 7 日收盘为基准。</p>
+</section>
+<section id="share-price" aria-labelledby="share-price-title">
+  <h2 id="share-price-title">最近一年股价</h2>
+  <dl class="price-summary">
+    <div><dt>最新收盘 · 2026-12-08</dt><dd>251.35 美元</dd></div>
+    <div><dt>一年涨跌幅</dt><dd>+67.84%</dd></div>
+    <div><dt>期间最低收盘 · 2026-04-10</dt><dd>76.20 美元</dd></div>
+  </dl>
+  <figure class="price-history">
+    <img src="assets/qlys-one-year-price.png" width="1160" height="465" alt="QLYS 日收盘曲线。2025 年 12 月 8 日收于 149.76 美元，2026 年 4 月 10 日跌至区间最低收盘 76.20 美元，之后回升至 12 月 8 日的 251.35 美元。">
+    <figcaption class="source">QLYS · 美元／股 · 2025-12-08 至 2026-12-08 · 252 个交易日的正常时段收盘。价格涨跌幅为 251.35 ÷ 149.76 − 1，期间收盘和复权收盘在已核样本上一致。<a href="https://www.quiverquant.com/stock/QLYS/historical-prices/">Quiver 历史行情</a> · <a href="https://stockanalysis.com/stocks/qlys/history/">Stock Analysis 补齐 11 月 25 日并核对最新收盘</a> · <a href="https://finance.yahoo.com/quote/QLYS/history/">Yahoo Finance 最新收盘</a> · <a href="../factcheck/data/qlys-daily-close-2026-12-08.csv">逐日数据（本地）</a></figcaption>
+  </figure>
 </section>
 <nav class="nav-grid" id="contents" aria-label="已完成的研究模块">
   <a class="card" href="industry-position.html"><strong>行业与竞争</strong><span class="question">Qualys 在漏洞与暴露管理处于什么位置？</span><span>历史份额排名第二，修复模块在新订单中的占比高于其在总订单中的占比。</span></a>
-<a class="card" href="business-model.html"><strong>业务模式与客户</strong><span class="question">企业为什么续费和购买更多模块？</span><span>Cintas 使用原有 VMDR 后加购补丁、资产管理与 TruRisk。</span></a>
+<a class="card" href="business-model.html"><strong>业务模式与客户</strong><span class="question">企业为什么续费和购买更多模块？</span><span>Cintas 复用原有扫描代理下发补丁，并检查哪些设备修好了。</span></a>
 <a class="card" href="revenue-profit.html"><strong>营收与盈利质量</strong><span class="question">增长来自哪些地区、渠道和客户？</span><span>2026Q3 渠道贡献全部净增营收。</span></a>
 <a class="card" href="cash-capital.html"><strong>现金、融资与资本配置</strong><span class="question">现金流和回购如何影响每股回报？</span><span>滚动 FCF 324.437 百万美元，披露股数较年初下降。</span></a>
 <a class="card" href="governance.html"><strong>主体沿革与治理</strong><span class="question">谁控制公司，管理层凭什么获得激励？</span><span>董事长独立，季度奖励衡量订单、收入和非 GAAP EPS。</span></a>
-<a class="card" href="valuation.html"><strong>估值与反证</strong><span class="question">现价需要怎样的业绩，什么证据会改变判断？</span><span>现价约 38 倍滚动 GAAP 利润。</span></a>
+<a class="card" href="valuation.html"><strong>估值与反证</strong><span class="question">现价需要怎样的业绩，什么证据会改变判断？</span><span>以 12 月 7 日收盘作为估值情景的计算基准。</span></a>
 </nav>
 <p><strong>Anthropic 与 OpenAI 的冲击。</strong>Qualys 已参与两家的安全研究计划，ETM 也有 Claude Security 结果导入。竞争力仍取决于能否用生产资产清单推动整改，以及客户愿为这套流程付多少。<a href="industry-position.html#model-integrations">看合作、产品接入与竞争边界</a></p>
 <p>行业参照见<a href="../../行业研究/漏洞与暴露管理/reports/vulnerability-management.html">漏洞与暴露管理行业研究</a>。</p>
 <section class="lookup" id="next-question">
   <h2>接下来最值得追问</h2>
-  <p>现在继续跟踪。12 月 7 日以 232.26 美元收盘。FY2031 平台增购情景每股现值约 209.87 美元，较该收盘价低 9.6%。重点比较 QFlex 和补丁附加销售能否提高合同净额，以及核心扫描覆盖或续约折扣是否恶化。<a href="valuation.html#investment-decision">查看投资决策和复评条件</a></p>
+  <p>现在继续跟踪。估值模块采用 12 月 7 日收盘价 232.26 美元。FY2031 平台增购情景每股现值约 209.87 美元，较该收盘价低 9.6%。重点比较 QFlex 和补丁附加销售能否提高合同净额，以及核心扫描覆盖或续约折扣是否恶化。<a href="valuation.html#investment-decision">查看投资决策和复评条件</a></p>
 </section>
 <section class="review" id="verification">
   <h2>本轮核验</h2>
@@ -153,6 +173,8 @@ svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-ser
   <p>2026-12-08 复算 Qualys 与 Tenable 同季的毛利和各经营费率。最大差异来自销售与营销；仅加回股权薪酬后仍有 21.43 个百分点差距。<a href="industry-position.html#peer-margin">同行利润率桥</a></p>
   <p>2026-12-08 专题补核 Qualys 对两家安全研究计划的参与，区分模型研发访问、扫描结果导入与产品内置模型，并同步摘要。<a href="industry-position.html#model-integrations">原始披露与产品文档</a></p>
   <p>2026-12-08 核对 12 月 7 日正常时段收盘，按已确认的条件重算估值、业绩情景及延迟测试，更新首页和估值页。<a href="valuation.html#module-review">行情来源与复算口径</a></p>
+  <p>2026-12-09 补核 Cintas 实际采用场景，区分案例成效、增购理由和未披露的交易条款。<a href="business-model.html#customer-scenario">查看客户场景</a></p>
+  <p>2026-12-09 新增一年股价图，核对 252 个交易日、期初期末、最低收盘和涨跌幅。图截至 12 月 8 日，估值情景日期见估值页。</p>
   <p>七页已检查 1100／375 像素离线布局、键盘打开各模块、跨页锚点及 A4 打印。索引的全公司结构检查通过。证据见 QLYS/factcheck/visual/。</p>
   <p>本项目以 HTML 索引建立入口。无历史 Markdown 主文档，HTML 未接入旧 Markdown 章节提取。</p>
 </section>

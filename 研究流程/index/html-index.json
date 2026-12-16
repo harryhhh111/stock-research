@@ -1636,13 +1636,17 @@
       "report_type": "company_research",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-08",
+      "document_updated_at": "2026-12-09",
       "financial_as_of": "2026-09-30",
-      "market_as_of": "2026-12-07",
-      "assets": [],
-      "unpublished_links": {},
+      "market_as_of": "2026-12-08",
+      "assets": [
+        "QLYS/reports/assets/qlys-one-year-price.png"
+      ],
+      "unpublished_links": {
+        "../factcheck/data/qlys-daily-close-2026-12-08.csv": "逐日报价来源记录供本地复核"
+      },
       "layout": "standard",
-      "content_sha256": "c4f3d9e52d796bc4321b4753f9f4e906dc28370673d560f20d03cacfef9b48d6"
+      "content_sha256": "b204ae3efff112297999569fcb4f02e902949aece84df44bfff68041621c5220"
     },
     {
       "report_id": "qlys-industry-position",
@@ -1875,13 +1879,13 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-09",
       "financial_as_of": "2026-09-30",
       "market_as_of": null,
       "assets": [],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "50c17543faa5203bb78c4076c6f64c0d76433746cdfed284fc3474c5150ee570"
+      "content_sha256": "6d0f1cd53dbde187653a16a78aefbe010d3c02776e8fc824ef225c3123e37b26"
     },
     {
       "report_id": "qlys-revenue-profit",
