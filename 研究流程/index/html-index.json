@@ -1711,13 +1711,13 @@
       "report_type": "company_research",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-14",
       "financial_as_of": "2026-10-30",
       "market_as_of": null,
       "assets": [],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "f927ff0dc946a2381c62b0a60fae06edf1dada6b87d1c7f2582ecd7f091c0b61"
+      "content_sha256": "2f2c91bfe57fa52ca646e302e9a3fd26f4e434b63c9dae2a8e6c4e95f45aee8e"
     },
     {
       "report_id": "dell-industry-position",
@@ -1728,13 +1728,13 @@
       "report_type": "topic",
       "status": "ready",
       "content_status": "partial",
-      "document_updated_at": "2026-12-07",
+      "document_updated_at": "2026-12-14",
       "financial_as_of": "2026-10-30",
       "market_as_of": null,
       "assets": [],
       "unpublished_links": {},
       "layout": "standard",
-      "content_sha256": "b090863fdc684e35109e65ebd3c1cd3570fc64b199b7f97f8bff09a846f2d4de"
+      "content_sha256": "2c96c855fe761202e18d61101f0d9923f8a080459dfbf295d5cf38d6f96e3e9f"
     },
     {
       "report_id": "mstr-main",
@@ -1981,6 +1981,23 @@
       },
       "layout": "standard",
       "content_sha256": "9a2a06e9a3873fa2aa73ab63cb27cccc844bb9189be57256df5872832ae5538c"
+    },
+    {
+      "report_id": "dell-business-model",
+      "entity_id": "company:dell",
+      "project_dir": "DELL",
+      "title": "Dell Technologies · 业务模式与客户",
+      "entry_path": "DELL/reports/business-model.html",
+      "report_type": "topic",
+      "status": "ready",
+      "content_status": "partial",
+      "document_updated_at": "2026-12-14",
+      "financial_as_of": "2026-10-30",
+      "market_as_of": null,
+      "assets": [],
+      "unpublished_links": {},
+      "layout": "standard",
+      "content_sha256": "62a97b043edb4c07d2adf044dfd8ae4704c169161406ff7e592bf01f86aab6c9"
     }
   ],
   "redirects": []

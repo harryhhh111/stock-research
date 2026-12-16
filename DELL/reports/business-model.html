@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dell Technologies · 业务模式与客户</title>
+  <style>
+:root {
+  --ink: #20313d;
+  --muted: #60717c;
+  --blue: #194e72;
+  --line: #dce3e7;
+  --paper: #fff;
+  --bg: #f2f5f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 1150px; margin: auto; padding: 54px 62px 80px; background: var(--paper); }
+h1 { margin: 10px 0; line-height: 1.3; }
+h2 { margin: 32px 0 20px; padding-bottom: 9px; border-bottom: 2px solid var(--blue); font-size: 26px; line-height: 1.4; }
+h3 { margin: 27px 0 10px; font-size: 19px; }
+p { margin: 12px 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:is(h2, h3, section)[id] { scroll-margin-top: 20px; }
+a:focus-visible, .table-wrap[tabindex]:focus-visible, .chart[tabindex]:focus-visible {
+  outline: 2px solid #267c9a;
+  outline-offset: 3px;
+}
+.hero {
+  background: #173c4c;
+  color: #fff;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.hero h1 { font-size: clamp(26px, 4.5vw, 39px); }
+.hero .dek, .hero a { color: #d7eff4; }
+.hero .dek { max-width: 64ch; font-size: 17px; }
+.hero-links { margin: 0 0 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.tags span {
+  background: #234d60;
+  color: #fff;
+  border: 1px solid #668893;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.answer, .warn { border-left: 4px solid var(--blue); padding: 12px 16px; margin: 18px 0; background: #eef6f8; }
+.warn { border-color: #b47742; background: #fbf4ec; }
+.review, .lookup { margin: 20px 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.nav-grid .card {
+  display: block;
+  padding: 16px;
+  text-decoration: none;
+  background: #f5f9fa;
+  border: 1px solid #c9dce3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.nav-grid a.card:hover, .nav-grid a.card:focus-visible { background: #e7f2f5; }
+.nav-grid strong { color: var(--blue); display: block; font-size: 17px; }
+.nav-grid .question { display: block; color: var(--ink); font-weight: 650; margin: 5px 0; }
+.nav-grid .card > :last-child, .note, .foot { color: var(--muted); font-size: 13px; }
+.table-wrap, .chart { overflow-x: auto; margin: 14px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: #3a545f; margin-bottom: 8px; }
+th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; min-width: 92px; }
+thead th { background: #edf3f6; font-weight: 600; }
+tbody th { text-align: left; background: #fafbfc; min-width: 165px; }
+td:first-child, table.narrative :is(td, thead th) { text-align: left; }
+.chart { padding: 16px; background: #f8fafb; border: 1px solid var(--line); border-radius: 5px; }
+.chart h3 { margin: 0 0 10px; font-size: 16px; }
+.chart svg { display: block; width: 100%; min-width: 740px; height: auto; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: var(--ink); }
+.source, .sources li { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sources li { margin-bottom: .65em; }
+.formula { background: #f1f4f5; padding: 15px; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 790px) {
+  main { padding: 26px 18px 50px; }
+  h2 { font-size: 22px; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: 9px 8px; }
+}
+@media screen and (max-width: 505px) {
+  .nav-grid { grid-template-columns: 1fr; }
+  .hero { border-radius: 7px; }
+  .nav-grid .card { padding: 14px; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  body { background: white; font-size: 10pt; line-height: 1.6; }
+  main { max-width: none; padding: 0; }
+  .hero h1 { font-size: 24pt; }
+  h2 { font-size: 17pt; margin-top: 24pt; }
+  h2, h3, caption { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .hero { background: white; color: #172f39; padding: 0; border-radius: 0; }
+  .hero .dek, .hero a, .hero .tags span { background: white; color: #172f39; }
+  .hero .tags span { border-color: #ccd3d7; }
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .answer, .warn, .chart, tr { break-inside: avoid; }
+  .table-wrap, .chart { overflow: visible; }
+  table, .source, caption { font-size: 8pt; }
+  th, td { padding: 5px 4px; min-width: 0; overflow-wrap: anywhere; }
+  thead { display: table-header-group; }
+  .chart svg { min-width: 0; }
+}
+  </style>
+</head>
+<body><main>
+<header class="hero">
+  <p class="hero-links"><a href="main.html">返回公司研究首页</a></p>
+  <h1>Dell Technologies · 业务模式与客户</h1>
+  <p class="dek">从一台办公电脑到一柜 AI 服务器，客户为什么付钱？</p>
+  <div class="tags"><span>更新 2026-12-14</span><span>FY27 Q3 截至 2026-10-30</span></div>
+</header>
+<p class="answer">Dell 帮企业配齐员工办公和数据中心需要的设备。员工用 Dell 的电脑，IT 部门用它的服务器跑应用、用存储系统保存数据。需要建 AI 集群时，云厂商也能向 Dell 采购装好 GPU、网络和散热配套的系统，再加购集成、保修或运维支持。Dell 收设备和服务的钱，也可以为客户提供租赁或分期融资。</p>
+<section id="customer-example">
+<h2>一个客户场景：IREN 建 AI 算力集群</h2>
+<p>微软需要可用的专用 GPU 算力，IREN 要在得州机房部署并运营集群。IREN 子公司向 Dell Marketing L.P. 采购约 58 亿美元 GPU 及配套产品和服务，约定按批次发货后 30 日内付款。IREN 的季报确认，首期 Horizon 1 于 2026 年 8 月获微软验收并投入服务。两份合同对应两笔生意：IREN 向 Dell 采购设备，微软向 IREN 采购算力服务。设备合同总额、按批次到期的货款和微软的云服务收入各有自己的时点。Dell 对这笔交易确认了多少收入、实际收了多少钱，公开披露未提供。<a href="https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_8k.htm">IREN 2025-11-03 8-K</a> · <a href="https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1878848%2F000187884826000066%2Firen-20260930.htm">IREN FY27 Q1 10-Q</a></p>
+<p>同一客户还展示了卖整套系统的边界。IREN 2026 年 5 月披露，另以约 16 亿美元向 Dell 购买风冷 Blackwell 系统，用于履行与 NVIDIA 的算力服务合同。采购价涵盖 GPU、服务器、存储、网络、集成及保修。IREN FY27 Q1 10-Q 另列两份约 67 亿美元的采购订单，计划自 2027 年下半年分批交货，发货后 30 日内分批付款并有有限调价条款。各订单的附加服务价格和 Dell 利润未披露。<a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000030/irentrgts44bninarrwithbl.htm">IREN 2026-05-26 公告</a> · <a href="https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1878848%2F000187884826000066%2Firen-20260930.htm">IREN FY27 Q1 10-Q</a></p>
+</section>
+<section id="revenue-model">
+<h2>卖什么，谁付钱</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Dell 业务与收入表"><table class="narrative">
+<caption>FY27 Q3 业务结构 · 亿美元 · 份额以集团收入 549.37 亿为分母</caption>
+<thead><tr><th scope="col">业务</th><th scope="col">主要客户与用途</th><th scope="col">当季营收</th></tr></thead><tbody>
+<tr><th scope="row">AI 优化服务器</th><td>GPU 云、云厂商和大型组织买加速服务器或整柜，用于训练及推理，可随设备采购集成和支持。</td><td>220.31（40.1%）</td></tr>
+<tr><th scope="row">传统服务器与网络</th><td>企业和服务商买 CPU 服务器及网络设备，用于运行数据库、应用、虚拟机和部分 AI 工作负载。</td><td>150.13（27.3%）</td></tr>
+<tr><th scope="row">存储</th><td>企业 IT 买存储系统、数据保护和配套服务，用于管理数据库、文件、训练数据及备份。</td><td>49.30（9.0%）</td></tr>
+<tr><th scope="row">商用客户端</th><td>企业、政府、学校直接或通过渠道批量买笔记本、台式机、工作站、显示器和支持服务。</td><td>113.00（20.6%）</td></tr>
+<tr><th scope="row">消费客户端</th><td>个人通过直销和零售渠道购置家用或游戏电脑与外设。</td><td>15.86（2.9%）</td></tr>
+</tbody></table></div>
+<p>前三项属于基础设施解决方案集团（ISG），合计营收 419.74 亿美元、分部经营利润 71.18 亿、利润率 17.0%。后两项属于客户端解决方案集团（CSG），合计营收 128.86 亿、分部经营利润 7.04 亿、利润率 5.5%。公司与其他收入 0.77 亿，补足集团口径。ISG 与 CSG 是集团分部，Dell Inc. 是全资子公司，Dell Financial Services（DFS）是集团融资业务。服务和融资随集团合并披露，无法用上表余额倒推单项利润。<a href="https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000054/dell-20261030.htm">Dell 2026-12-08 10-Q，附注 4、13</a></p>
+</section>
+<section id="collection">
+<h2>从订单到 Dell 收现</h2>
+<p>产品一般在控制权转移时确认收入，支持等持续履约的服务通常随提供服务确认。硬件订单金额要覆盖 GPU、CPU、内存、整柜集成、测试和物流等投入。先发货后付款的项目在收现前会形成应收，DFS 提供租赁或贷款时，Dell 还可能先垫付资金并承担信用和融资成本。不能用 IREN 给微软的验收日期推定 Dell 确认收入的日期。<a href="https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000008/dell-20260130.htm">Dell FY26 10-K，会计政策</a> · <a href="https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000054/dell-20261030.htm">FY27 Q3 10-Q，附注 4</a></p>
+<p>电话会披露当季 AI 服务器新增订单 602 亿美元，期末积压订单 1,323 亿美元。10-Q 另披露集团剩余履约义务（RPO，即分配给尚未完成履约的合同收入）约 1,740 亿美元，公司预期约 83% 在未来 12 个月确认，对应约 1,444 亿美元。集团 RPO 包含递延收入及未开票金额，排除可取消且无实质解约罚款的合同，并有按开票权确认服务的例外。两种口径覆盖不同，公开材料未给对账、AI 积压取消权明细或客户分布，不能相加。10-Q 同时披露，迄今 AI 服务器的大部分收入来自少数大客户和云服务商，IREN 的当期收入和排名未披露。<a href="https://investors.delltechnologies.com/financial-information/financial-results">FY27 Q3 电话会</a> · <a href="https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000054/dell-20261030.htm">FY27 Q3 10-Q，附注 9 与信用风险</a></p>
+</section>
+<section id="advantage">
+<h2>Dell 的竞争优势在哪里</h2>
+<p>【我的推演】AI 项目中，采购规模、跨部件验证和整柜交付能减少客户协调多个供应商的成本。IREN 的 16 亿美元合同证明多项产品和服务确实能卖到同一客户手里。企业存储的迁移、备份及支持流程可能增加更换成本，商用 PC 的逐台部署和后续支持有助于争取续购。优势边界在于大型客户可向代工厂直采或采用其他品牌，单独的 AI 服务器利润、附加率、续购率和各项优势的三至五年变化缺少同口径数据，当前判断仍是条件性的。<a href="industry-position.html#competition">同行比较与竞争约束</a></p>
+</section>
+<section id="module-review" class="review">
+<h2>本轮核验与下一问</h2>
+<p>已核对 10-Q 分部收入、利润率、RPO 条款及客户集中度，并以 IREN 披露核对采购金额、付款触发条件和微软验收阶段。集团及分部数字已复算。待核项目为单客户的确认收入、回款、附加销售贡献及 GPU 系统独立利润。下一轮可把两类服务器的增长拆成台数、配置、价格，再看增长是否伴随应收或存货占用增加。</p>
+</section>
+<p><a href="main.html">返回 Dell 公司研究首页</a></p>
+</main></body></html>
